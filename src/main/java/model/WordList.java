@@ -10,7 +10,6 @@ import java.util.Map;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import utils.WordListHelper;
 
 /**
  * Classe représentant une liste de mot dans laquelle seront tirés les mots lors de la partie
