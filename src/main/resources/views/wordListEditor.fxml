@@ -10,7 +10,6 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="421.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
     <children>
         <SplitPane dividerPositions="0.4105351170568562" prefHeight="400.0" prefWidth="600.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
@@ -38,6 +37,7 @@
                                 <Button mnemonicParsing="false" onAction="#onImportButtonClicked" text="Importer depuis un fichier texte" />
                                 <Button mnemonicParsing="false" onAction="#onExportButtonClicked" text="Exporter vers un fichier texte" />
                                 <Button mnemonicParsing="false" onAction="#onSaveButtonClicked" text="Sauvegarder" />
+                        <Button mnemonicParsing="false" onAction="#onBackButtonClicked" text="Retour" />
                                 <HBox>
                                     <children>
                                         <Label text="Nombre de mots :" />

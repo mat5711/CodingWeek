@@ -1,5 +1,6 @@
 package controllers;
 
+import common.PopupUtil;
 import gameInterface.MainApp;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
@@ -76,6 +77,14 @@ public class WordlistEditorController {
 
     @FXML
     void onTitleModified(ActionEvent event) {
+
+    }
+
+    @FXML
+    void onBackButtonClicked(ActionEvent event) {
+        if (PopupUtil.sureToContinue()) {
+            mainApp.setSceneContent(views.WordlistPickerView.create(mainApp));
+        }
 
     }
 }
