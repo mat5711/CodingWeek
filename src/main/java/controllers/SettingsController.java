@@ -87,7 +87,9 @@ public class SettingsController {
 
     @FXML
     void onNextPage(ActionEvent event) {
-
+        GameParameters gameParameters = new GameParameters();
+        Game game = new Game(gameParameters);
+        mainApp.setSceneContent(views.MasterModeGameView.create(mainApp, game));
     }
 
 }

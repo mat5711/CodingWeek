@@ -14,8 +14,8 @@ public class PlayerModeGameView implements Observer {
         System.out.println("PlayerModeGameView.update");
     }
 
-    public static Parent create(MainApp mainApp) {
-        return SceneLoader.loadFXML("playerModeGameView.fxml", new PlayerModeGameController(mainApp));
+    public static Parent create(MainApp mainApp, Game game) {
+        return SceneLoader.loadFXML("playerModeGameView.fxml", new PlayerModeGameController(mainApp, game));
     }
 }
 

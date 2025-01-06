@@ -10,9 +10,11 @@ public class MasterModeGameController {
 
 
     private MainApp mainApp;
+    private Game game;
 
-    public MasterModeGameController(MainApp mainApp) {
+    public MasterModeGameController(MainApp mainApp, Game game) {
         this.mainApp = mainApp;
+        this.game = game;
     }
 
     @FXML
@@ -25,8 +27,8 @@ public class MasterModeGameController {
 
     @FXML
     void onPlayerTurnClicked() {
-        if (PopupUtil.showConfirmationDialog("Tour des joueurs", "Passer aux joueurs de l'équipe [todo]", "Confirmez lorsque les joueurs ont l'ordinateur en main.")) {
-            mainApp.setSceneContent(views.PlayerModeGameView.create(mainApp));
+        if (PopupUtil.showConfirmationDialog("Tour des joueurs", "Passer aux joueurs de l'équipe " + game.getPlayingTeam(), "Confirmez lorsque les joueurs ont l'ordinateur en main.")) {
+            mainApp.setSceneContent(views.PlayerModeGameView.create(mainApp, game));
 
         }
 
