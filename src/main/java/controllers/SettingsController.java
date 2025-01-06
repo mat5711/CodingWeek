@@ -12,6 +12,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import model.Game;
 
+import common.SceneLoader;
 
 public class SettingsController {
 
@@ -40,13 +41,16 @@ public class SettingsController {
     private Button previousPageButton;
 
     @FXML
-    private ComboBox<?> themeList;
+    private ComboBox<String> themeList;
 
     @FXML
     private CheckBox timeLimit;
 
     @FXML
     private HBox invinsibleHbox;
+
+    @FXML
+    private TextField reflexionTime;
 
     @FXML
     public void initialize() {
@@ -89,8 +93,27 @@ public class SettingsController {
 
     @FXML
     void onNextPage(ActionEvent event) {
-        GameParameters gameParameters = new GameParameters();
-        Game game = new Game(gameParameters);
+
+        //Récupération des champs pour les envoyer dans GameParameters lorsqu'on appuie sur le bouton Next
+        String numberPlayersText = this.numberPlayers.getText();
+        String gridSizeText = this.gridSize.getText();
+        String themeListText = this.themeList.getValue();
+        boolean checkBoxClicked = this.timeLimit.isSelected();
+        String reflexionTimeText = checkBoxClicked ? reflexionTime.getText() : "N/A";
+
+        int numberPlayersInt = Integer.parseInt(numberPlayersText);
+        int gridSizeInt = Integer.parseInt(gridSizeText);
+
+        Integer reflexionTimeInt;
+        if (checkBoxClicked) {
+            reflexionTimeInt = Integer.parseInt(reflexionTimeText);
+        }
+        else{
+            reflexionTimeInt = null;
+        }
+
+        GameParameters parameters = new GameParameters(numberPlayersInt, gridSizeInt, themeListText, checkBoxClicked, reflexionTimeInt);
+        Game game = new Game(parameters);
         mainApp.setSceneContent(views.MasterModeGameView.create(mainApp, game));
     }
 
