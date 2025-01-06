@@ -3,9 +3,14 @@ package controllers;
 import common.PopupUtil;
 import gameInterface.MainApp;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.GridPane;
 import model.Game;
+import model.GameGrid;
 import views.MasterModeGameView;
 
 public class PlayerModeGameController {
@@ -17,14 +22,31 @@ public class PlayerModeGameController {
     public PlayerModeGameController(MainApp mainApp, Game game) {
         this.mainApp = mainApp;
         this.game = game;
+
     }
 
     @FXML
     ImageView hourglassImageView;
 
     @FXML
+    GridPane gameGridPane;
+
+    @FXML
     public void initialize() {
         hourglassImageView.setImage(new Image(getClass().getResource("/assets/sablier.jpg").toString()));
+        GameGrid grid = game.getGrid();
+        for (int i = 0; i < grid.getRows(); i++) {
+            for (int j = 0; j < grid.getCols(); j++) {
+                final int row = i;
+                final int col = j;
+                Button button = new Button(grid.getCell(i, j).getWord());
+                gameGridPane.add(button, j, i);
+                button.setOnAction(event -> {
+                    game.onPlayerClicked(row, col);
+                });
+            }
+        }
+        game.notifyObservers();
     }
 
 
@@ -33,7 +55,10 @@ public class PlayerModeGameController {
         game.switchPlayingTeam();
         if (PopupUtil.showConfirmationDialog("Tour des espions", "Passer aux espions", "Confirmez lorsque les espsions ont l'ordinateur en main.")) {
             MasterModeGameView masterModeGameView = new MasterModeGameView(mainApp, game);
+            game.spyTurn();
             mainApp.setSceneContent(masterModeGameView.create());
+            game.notifyObservers();
+
         }
 
     }

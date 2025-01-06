@@ -140,7 +140,17 @@ public class GameGrid {
 
     public GameCard getCell(int row, int col) {return grid.get(row).get(col);}
 
-
+    public List<GameCard> getCardByType(CardType type) {
+        List<GameCard> cards = new ArrayList<>();
+        for (List<GameCard> row : grid) {
+            for (GameCard card : row) {
+                if (card.getCardType() == type) {
+                    cards.add(card);
+                }
+            }
+        }
+        return cards;
+    }
 
 
 

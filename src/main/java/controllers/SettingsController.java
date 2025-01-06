@@ -13,7 +13,10 @@ import javafx.scene.layout.VBox;
 import model.Game;
 
 import common.SceneLoader;
+import utils.WordListManager;
 import views.MasterModeGameView;
+
+import java.util.List;
 
 public class SettingsController {
 
@@ -60,6 +63,10 @@ public class SettingsController {
             invinsibleHbox.setVisible(newValue);
             invinsibleHbox.setManaged(newValue);
         });
+
+        // remplir la liste déroulante des thèmes
+        List<String> themes = WordListManager.getInstance().getTitles();
+        themeList.getItems().addAll(themes);
     }
 
     @FXML

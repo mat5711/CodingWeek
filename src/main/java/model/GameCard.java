@@ -8,7 +8,7 @@ public class GameCard {
     private String word;
     private Image image;
     private CardType cardType;
-    private boolean isSelected;
+    private boolean isChosen; // true si la carte a été choisie, et validée à un tour
 
 
 
@@ -20,7 +20,7 @@ public class GameCard {
         this.word = word;
         this.cardType = cardType;
         this.image = null;
-        this.isSelected = false;
+        isChosen = false;
     }
 
     public int getRow() {return row;}
@@ -38,7 +38,6 @@ public class GameCard {
     public Image getImage() {return image;}
     public void setImage(Image image) {this.image = image;}
 
-    public boolean isSelected() {return isSelected;}
-    public void setSelected(boolean isSelected) {this.isSelected = isSelected;}
-
+    public boolean getIsChosen() {return isChosen;}
+    public void setIsChosen(boolean isChosen) {this.isChosen = isChosen;}
 }

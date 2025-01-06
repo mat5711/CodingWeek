@@ -1,5 +1,7 @@
 package model;
 
+import java.util.HashMap;
+
 public class InterfaceConfiguration {
     private static InterfaceConfiguration shared;
 
@@ -25,5 +27,18 @@ public class InterfaceConfiguration {
     public String getGameTitle() {return Game.GAME_TITLE;}
 
 
+    public String getStringColorBasedOnCardType(CardType type) {
+        HashMap<CardType, String> mapper = new HashMap<>();
+        mapper.put(CardType.BLUE_AGENT, "#0000ff");
+        mapper.put(CardType.RED_AGENT, "#ff0000");
+        mapper.put(CardType.ASSASSIN, "#eeeeee");
+        mapper.put(CardType.NEUTRAL, "#555555");
+
+        if (mapper.containsKey(type)) {
+            return mapper.get(type);
+        } else {
+            return "#000000";
+        }
+    }
 
 }
