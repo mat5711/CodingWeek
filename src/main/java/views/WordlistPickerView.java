@@ -6,10 +6,7 @@ import controllers.WordlistPickerController;
 import gameInterface.MainApp;
 import javafx.scene.Parent;
 import javafx.scene.control.ListView;
-import model.WordListManager;
-
-import java.util.ArrayList;
-import java.util.List;
+import utils.WordListManager;
 
 public class WordlistPickerView implements SubjectObserver {
 

@@ -1,4 +1,7 @@
-package model;
+package utils;
+
+import model.Observable;
+import model.WordList;
 
 import java.io.File;
 import java.util.ArrayList;

@@ -5,7 +5,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.ListView;
 import model.WordList;
-import model.WordListManager;
+import utils.WordListManager;
 import views.WordlistEditorView;
 
 /**

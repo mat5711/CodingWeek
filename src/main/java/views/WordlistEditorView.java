@@ -2,16 +2,11 @@ package views;
 
 import common.SceneLoader;
 import common.SubjectObserver;
-import controllers.MasterModeGameController;
 import controllers.WordlistEditorController;
 import javafx.scene.Parent;
 import gameInterface.MainApp;
-import model.Game;
 import model.WordList;
-import model.WordListManager;
-
-import java.util.ArrayList;
-import java.util.List;
+import utils.WordListManager;
 
 /**
  * Vue représentant l'éditeur des wordlistes
