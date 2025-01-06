@@ -1,10 +1,8 @@
 package controllers;
 
-
-
-
 import common.SceneLoader;
 import gameInterface.MainApp;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -21,21 +19,34 @@ public class MainMenuController {
     private Label gameTitle;
 
     @FXML
+    private Button editButton;
+
+    @FXML
+    private Button exitButton;
+
+    @FXML
     private Button playButton;
-
-    @FXML
-    private Button settingsButton;
-
-    @FXML
-    private Button creditsButton;
-
-    @FXML
-    private Button quitButton;
 
     @FXML
     public void initialize() {
 
-        creditsButton.setOnAction(e -> mainApp.setSceneContent(views.WordlistEditorView.create(mainApp)));
-        quitButton.setOnAction(e -> System.exit(0));
+        //quitButton.setOnAction(e -> System.exit(0));
     }
+
+    @FXML
+    public void onPlay(ActionEvent event) {
+        mainApp.setSceneContent(views.GameModeView.create(mainApp));
+    }
+
+    @FXML
+    public void onExitButton() {
+        System.exit(0);
+    }
+
+    @FXML
+    public void onEdit() {
+        mainApp.setSceneContent(views.WordlistEditorView.create(mainApp));
+        //mainApp.setSceneContent(views.WordlistEditorView.create(mainApp));
+    }
+
 }
