@@ -1,12 +1,13 @@
 package gameInterface;
 
 
-
 import javafx.application.Application;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
+
 
 public class MainApp extends Application {
 
@@ -14,15 +15,33 @@ public class MainApp extends Application {
 
     @Override
     public void start(Stage primaryStage) {
+
+        try {
+            // Charger la police personnalisée
+            Font customFont = Font.loadFont(getClass().getResourceAsStream("/assets/CodenameCoderFree4F-Bold.ttf"), 20);
+            if (customFont == null) {
+                System.err.println("Impossible de charger la police personnalisée");
+            }
+        } catch (Exception e) {
+            System.err.println("Erreur lors du chargement de la police: " + e.getMessage());
+            e.printStackTrace();
+        }
+
         this.primaryStage = primaryStage;
         primaryStage.setTitle("Game Interface");
 
+        // Charger et définir le contenu de la scène avec le CSS
         setSceneContent(views.MainMenuView.create(this));
         primaryStage.show();
     }
 
     public void setSceneContent(Parent parent) {
         Scene scene = new Scene(parent);
+
+        // Ajouter le fichier CSS
+        String cssPath = getClass().getResource("/styles/Styles.css").toExternalForm();
+        scene.getStylesheets().add(cssPath);
+
         primaryStage.setScene(scene);
     }
 
@@ -30,4 +49,3 @@ public class MainApp extends Application {
         launch(args);
     }
 }
-
