@@ -13,6 +13,7 @@ import javafx.scene.layout.VBox;
 import model.Game;
 
 import common.SceneLoader;
+import views.MasterModeGameView;
 
 public class SettingsController {
 
@@ -114,7 +115,8 @@ public class SettingsController {
 
         GameParameters parameters = new GameParameters(numberPlayersInt, gridSizeInt, themeListText, checkBoxClicked, reflexionTimeInt);
         Game game = new Game(parameters);
-        mainApp.setSceneContent(views.MasterModeGameView.create(mainApp, game));
+        MasterModeGameView gameView = new MasterModeGameView(mainApp, game);
+        mainApp.setSceneContent(gameView.create());
     }
 
 }

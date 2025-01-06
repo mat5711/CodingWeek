@@ -9,12 +9,20 @@ import model.Game;
 
 public class MasterModeGameView implements SubjectObserver {
 
+    private Game game;
+    private Parent root;
+    public MasterModeGameView(MainApp mainApp, Game game) {
+        this.game = game;
+        game.addObserver(this);
+        root = SceneLoader.loadFXML("masterModeGameView.fxml", new MasterModeGameController(mainApp, game));
+    }
+
     public void update() {
         System.out.println("MasterModeGameView.update");
     }
 
-    public static Parent create(MainApp mainApp, Game game) {
-        return SceneLoader.loadFXML("masterModeGameView.fxml", new MasterModeGameController(mainApp, game));
+    public Parent create() {
+        return root;
     }
 }
 

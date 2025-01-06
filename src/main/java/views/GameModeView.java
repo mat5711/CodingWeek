@@ -8,6 +8,7 @@ import javafx.scene.Parent;
 
 public class GameModeView implements SubjectObserver {
 
+
     public void update() {
         System.out.println("GameModeView.update");
     }

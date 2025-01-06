@@ -6,6 +6,7 @@ import javafx.fxml.FXML;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import model.Game;
+import views.PlayerModeGameView;
 
 public class MasterModeGameController {
 
@@ -29,7 +30,8 @@ public class MasterModeGameController {
     @FXML
     void onPlayerTurnClicked() {
         if (PopupUtil.showConfirmationDialog("Tour des joueurs", "Passer aux joueurs de l'équipe " + game.getPlayingTeam(), "Confirmez lorsque les joueurs ont l'ordinateur en main.")) {
-            mainApp.setSceneContent(views.PlayerModeGameView.create(mainApp, game));
+            PlayerModeGameView playerModeGameView = new PlayerModeGameView(mainApp, game);
+            mainApp.setSceneContent(playerModeGameView.create());
 
         }
 
