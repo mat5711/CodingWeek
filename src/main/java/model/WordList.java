@@ -63,6 +63,12 @@ public class WordList {
     }
 
     /**
+     * Permet d'ajouter des mots dans la liste de mots
+     * @param words la liste de mots que l'on souhaite ajouter
+     */
+    public void addWords(List<String> words) {this.words.addAll(words);}
+
+    /**
      * Permet de retirer un mot dans la liste
      * @param word Le mot que l'on souhaite retirer de la wordlist
      * @throws IllegalArgumentException Si le mot n'est pas dans la liste
