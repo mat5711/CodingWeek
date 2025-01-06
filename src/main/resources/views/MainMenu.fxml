@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+
+      alignment="CENTER" spacing="20">
+    <Label fx:id="gameTitle" text="Game Title" style="-fx-font-size: 32px; -fx-font-weight: bold;" />
+    <Button fx:id="playButton" text="Play" />
+    <Button fx:id="settingsButton" text="Settings" />
+    <Button fx:id="creditsButton" text="Credits" />
+    <Button fx:id="quitButton" text="Quit" />
+</VBox>
+
