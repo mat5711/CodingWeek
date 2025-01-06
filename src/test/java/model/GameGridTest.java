@@ -23,6 +23,7 @@ class GameGridTest {
         // Initialisation d'une grille avec des dimensions 4x4 et une thématique "TestThematic"
         wordList = WordList.loadWordList("src/main/resources/wordlists/Animaux.json");
         gameGrid = new GameGrid(4, 4, "Animaux");
+        gameGrid.displayCards();
 
 
     }
