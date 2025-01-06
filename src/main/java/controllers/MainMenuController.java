@@ -35,7 +35,7 @@ public class MainMenuController {
     @FXML
     public void initialize() {
 
-        creditsButton.setOnAction(e -> mainApp.setSceneContent(views.CreditsView.create(mainApp)));
+        creditsButton.setOnAction(e -> mainApp.setSceneContent(views.WordlistEditorView.create(mainApp)));
         quitButton.setOnAction(e -> System.exit(0));
     }
 }

@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.*?>
 
 <VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
-      
+
       alignment="CENTER" spacing="20">
     <Label fx:id="gameTitle" text="Game Title" style="-fx-font-size: 32px; -fx-font-weight: bold;" />
     <Button fx:id="playButton" text="Play" />
