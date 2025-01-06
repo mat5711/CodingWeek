@@ -28,7 +28,9 @@ public class GameGrid {
         this.grid = new ArrayList<>();
 
         initializeCards();
+
         distributeCards();
+
 
 
     }
@@ -45,8 +47,10 @@ public class GameGrid {
         int redAgents = calculateTeamAgents(totalCards, true); // Agent rouge (~30% par défaut).
         int blueAgents = calculateTeamAgents(totalCards, false); // Agent bleu (~30% par défaut).
         int neutrals = calculateNeutrals(totalCards);
-        //TODO: get words from thematic
+
+
         List<String> words = WordListManager.getInstance().getWordList(thematic).getWords();
+
 
         // Création des cartes
         for (int i = 0; i < redAgents; i++) {
