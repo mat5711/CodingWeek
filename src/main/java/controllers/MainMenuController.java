@@ -45,7 +45,7 @@ public class MainMenuController {
 
     @FXML
     public void onEdit() {
-        mainApp.setSceneContent(views.WordlistEditorView.create(mainApp));
+        mainApp.setSceneContent(views.WordlistPickerView.create(mainApp));
         //mainApp.setSceneContent(views.WordlistEditorView.create(mainApp));
     }
 
