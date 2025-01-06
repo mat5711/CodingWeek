@@ -8,7 +8,6 @@ public class GameCard {
     private String word;
     private Image image;
     private CardType cardType;
-    private boolean isSelected;
 
 
 
@@ -20,7 +19,6 @@ public class GameCard {
         this.word = word;
         this.cardType = cardType;
         this.image = null;
-        this.isSelected = false;
     }
 
     public int getRow() {return row;}
@@ -37,8 +35,5 @@ public class GameCard {
 
     public Image getImage() {return image;}
     public void setImage(Image image) {this.image = image;}
-
-    public boolean isSelected() {return isSelected;}
-    public void setSelected(boolean isSelected) {this.isSelected = isSelected;}
 
 }

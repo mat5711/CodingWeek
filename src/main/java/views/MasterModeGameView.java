@@ -6,6 +6,9 @@ import controllers.MasterModeGameController;
 import gameInterface.MainApp;
 import javafx.scene.Parent;
 import model.Game;
+import model.GameCard;
+
+import java.util.List;
 
 /**
  * Vue représentant le jeu lorsque c'est au tour des maitres de jouer
@@ -35,6 +38,7 @@ public class MasterModeGameView implements SubjectObserver {
 
     public void update() {
         System.out.println("MasterModeGameView.update");
+
     }
 
     public Parent create() {
