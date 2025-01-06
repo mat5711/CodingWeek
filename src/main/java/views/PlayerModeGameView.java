@@ -8,11 +8,26 @@ import gameInterface.MainApp;
 import javafx.scene.Parent;
 import model.Game;
 
+/**
+ * Vue représentant la vue du jeu lorsque c'est au joueur qui doit trouver les mots à trouver
+ */
 public class PlayerModeGameView implements SubjectObserver {
 
+    /**
+     * Le jeu
+     */
     private Game game;
+
+    /**
+     * Le parent
+     */
     private Parent root;
 
+    /**
+     * Constructeur par défaut
+     * @param mainApp L'application principale
+     * @param game Le jeu
+     */
     public PlayerModeGameView(MainApp mainApp, Game game) {
         this.game = game;
         game.addObserver(this);

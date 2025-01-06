@@ -7,10 +7,26 @@ import gameInterface.MainApp;
 import javafx.scene.Parent;
 import model.Game;
 
+/**
+ * Vue représentant le jeu lorsque c'est au tour des maitres de jouer
+ */
 public class MasterModeGameView implements SubjectObserver {
 
+    /**
+     * Le jeu
+     */
     private Game game;
+
+    /**
+     * Le parent
+     */
     private Parent root;
+
+    /**
+     * Le constructeur par défaut
+     * @param mainApp L'application principale
+     * @param game Le jeu
+     */
     public MasterModeGameView(MainApp mainApp, Game game) {
         this.game = game;
         game.addObserver(this);
