@@ -5,8 +5,10 @@ import common.SubjectObserver;
 import controllers.MasterModeGameController;
 import gameInterface.MainApp;
 import javafx.scene.Parent;
+import javafx.scene.layout.GridPane;
 import model.Game;
 import model.GameCard;
+import model.InterfaceConfiguration;
 
 import java.util.List;
 
@@ -20,6 +22,9 @@ public class MasterModeGameView implements SubjectObserver {
      */
     private Game game;
 
+    private GridPane gameGridPane;
+
+
     /**
      * Le parent
      */
@@ -32,12 +37,30 @@ public class MasterModeGameView implements SubjectObserver {
      */
     public MasterModeGameView(MainApp mainApp, Game game) {
         this.game = game;
+        // remove any observe that is of MasterModeGameViewClass
+        game.removeObserverByClass(this.getClass());
         game.addObserver(this);
         root = SceneLoader.loadFXML("masterModeGameView.fxml", new MasterModeGameController(mainApp, game));
+        gameGridPane = (GridPane) root.lookup("#gameGridPane");
+
     }
 
     public void update() {
         System.out.println("MasterModeGameView.update");
+
+        // Couleur des cartes déjà choisies
+        for (List<GameCard> row : game.getGrid().getGrid()) {
+            for (GameCard gameCard : row) {
+                if (gameCard.getIsChosen()) {
+                    int rowNumber = gameCard.getRow();
+                    int colNumber = gameCard.getCol();
+                    // change the color of the border of the button
+                    String newColor = InterfaceConfiguration.getShared().getStringColorBasedOnCardType(gameCard.getCardType());
+                    gameGridPane.getChildren().get(rowNumber * game.getGrid().getCols() + colNumber).setStyle("-fx-background-color: "+newColor+";");
+
+                }
+            }
+        }
 
     }
 

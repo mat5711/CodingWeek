@@ -64,4 +64,18 @@ public class Game extends Observable {
         return grid;
     }
 
+
+    /**
+     * Quand c'est le tour de l'espion, les cartes sélectionnées passent de la couleur qu'elles doivent être
+     */
+    public void spyTurn() {
+        if (playedCards.isEmpty()) return;
+        for (GameCard gameCard : playedCards) {
+            //CardType currentTeam = playingTeam == 1 ? CardType.BLUE_AGENT : CardType.RED_AGENT;
+            //if (grid.getCardByType(currentTeam).contains())
+            gameCard.setIsChosen(true);
+        }
+        notifyObservers();
+    }
+
 }

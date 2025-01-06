@@ -46,6 +46,7 @@ public class PlayerModeGameController {
                 });
             }
         }
+        game.notifyObservers();
     }
 
 
@@ -54,6 +55,7 @@ public class PlayerModeGameController {
         game.switchPlayingTeam();
         if (PopupUtil.showConfirmationDialog("Tour des espions", "Passer aux espions", "Confirmez lorsque les espsions ont l'ordinateur en main.")) {
             MasterModeGameView masterModeGameView = new MasterModeGameView(mainApp, game);
+            game.spyTurn();
             mainApp.setSceneContent(masterModeGameView.create());
         }
 

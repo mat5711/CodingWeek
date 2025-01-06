@@ -3,6 +3,7 @@ package model;
 import common.SubjectObserver;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 
 /**
  * Classe héritée par les différentes classe qui forment le modèle afin de mettre à jour les vues
@@ -37,6 +38,19 @@ public abstract class Observable {
         observators.remove(observator);
     }
 
+    /**
+     * Retire tous les observateurs ayant une certaine classe
+     * @param la classe en question
+     */
+    public void removeObserverByClass(Class<?> clazz) {
+        Iterator<SubjectObserver> iterator = observators.iterator();
+        while (iterator.hasNext()) {
+            SubjectObserver observator = iterator.next();
+            if (clazz.isInstance(observator)) {
+                iterator.remove();
+            }
+        }
+    }
     /**
      * Notifie les observateurs
      */
