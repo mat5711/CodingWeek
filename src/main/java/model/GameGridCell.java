@@ -7,7 +7,10 @@ public class GameGridCell {
     private int col;
     private String word;
     private Image image;
+    private CardType cardType;
     private boolean isSelected;
+
+
 
 
 
@@ -15,6 +18,7 @@ public class GameGridCell {
         this.row = row;
         this.col = col;
         this.word = word;
+        this.cardType = null;
         this.image = null;
         this.isSelected = false;
     }

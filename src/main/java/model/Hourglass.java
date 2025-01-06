@@ -55,17 +55,11 @@ public class Hourglass {
     }
 
 
-    public boolean isActive() {
-        return active;
-    }
+    public boolean isActive() {return active;}
 
 
-    public void setDuration(long durationInMilliSeconds) {
-        this.duration = durationInMilliSeconds;
-    }
+    public void setDuration(long durationInMilliSeconds) {this.duration = durationInMilliSeconds;}
 
 
-    public long getDuration() {
-        return duration;
-    }
+    public long getDuration() {return duration;}
 }
