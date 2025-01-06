@@ -20,7 +20,7 @@
       </ToolBar>
    </top>
    <center>
-      <VBox fx:id="centerVbox" alignment="CENTER" prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
+      <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
          <children>
             <HBox prefHeight="63.0" prefWidth="600.0">
                <children>
@@ -49,7 +49,7 @@
             <HBox fx:id="invinsibleHbox" managed="false" prefHeight="100.0" prefWidth="200.0" visible="false">
                <children>
                   <Label text="Temps de réflexion (en secondes) : " />
-                  <TextField prefHeight="20.0" prefWidth="43.0" />
+                  <TextField fx:id="reflexionTime" prefHeight="20.0" prefWidth="43.0" />
                </children>
             </HBox>
             <Button fx:id="nextPageButton" mnemonicParsing="false" onAction="#onNextPage" prefHeight="26.0" prefWidth="63.0" text="Next" />
