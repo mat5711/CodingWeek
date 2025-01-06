@@ -3,6 +3,7 @@ package controllers;
 
 
 
+import common.SceneLoader;
 import gameInterface.MainApp;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -34,7 +35,11 @@ public class MainMenuController {
     @FXML
     public void initialize() {
 
-//        creditsButton.setOnAction(e -> mainApp.setSceneContent(CreditsScene.create(mainApp)));
+        creditsButton.setOnAction(e -> {
+            CreditsController creditsController = new CreditsController(mainApp);
+            mainApp.setSceneContent(SceneLoader.loadFXML("Credits.fxml", creditsController));
+        });
+
         quitButton.setOnAction(e -> System.exit(0));
     }
 }
