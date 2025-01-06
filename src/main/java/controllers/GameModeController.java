@@ -33,7 +33,7 @@ public class GameModeController {
 
     @FXML
     void onBlitzMode(ActionEvent event) {
-
+        mainApp.setSceneContent(views.SettingsView.create(mainApp));
     }
 
     @FXML
@@ -43,7 +43,7 @@ public class GameModeController {
 
     @FXML
     void onNormalMode(ActionEvent event) {
-
+        mainApp.setSceneContent(views.SettingsView.create(mainApp));
     }
 
     @FXML
@@ -54,7 +54,7 @@ public class GameModeController {
 
     @FXML
     void onSoloMode(ActionEvent event) {
-
+        mainApp.setSceneContent(views.SettingsView.create(mainApp));
     }
 
 

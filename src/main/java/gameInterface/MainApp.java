@@ -22,7 +22,7 @@ public class MainApp extends Application {
     }
 
     public void setSceneContent(Parent parent) {
-        Scene scene = new Scene(parent, 800, 600);
+        Scene scene = new Scene(parent);
         primaryStage.setScene(scene);
     }
 
