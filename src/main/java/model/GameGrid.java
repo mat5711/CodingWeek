@@ -11,6 +11,13 @@ public class GameGrid {
     private String thematic;
     private List<GameCard> gameCards;
 
+    /**
+     * Constructeur pour initialiser une grille de jeu avec un nombre de rangées, de colonnes et une thématique spécifique.
+     *
+     * @param rows     Le nombre de rangées de la grille.
+     * @param cols     Le nombre de colonnes de la grille.
+     * @param thematic La thématique du jeu, utilisée pour déterminer les types de cartes.
+     */
     public GameGrid(int rows, int cols, String thematic) {
         this.rows = rows;
         this.cols = cols;
@@ -26,24 +33,15 @@ public class GameGrid {
 
 
 
-    private void distributeCards() {
-        int cardIndex = 0;
-        for (int row = 0; row < rows; row++) {
-            List<GameCard> rowCards = new ArrayList<>();
-            for (int col = 0; col < cols; col++) {
-                GameCard card = gameCards.get(cardIndex++);
-                card.setRow(row);
-                card.setCol(col);
-                rowCards.add(card);
-            }
-            grid.add(rowCards);
-        }
-    }
 
+    /**
+     * Initialise les cartes en fonction de la thématique et du nombre total de cartes nécessaires.
+     * Cette méthode calcule la distribution des agents rouges, agents bleus et neutres.
+     */
     private void initializeCards() {
         int totalCards = rows * cols;
-        int redAgents = calculateTeamAgents(totalCards, true);
-        int blueAgents = calculateTeamAgents(totalCards, false);
+        int redAgents = calculateTeamAgents(totalCards, true); // Agent rouge (~30% par défaut).
+        int blueAgents = calculateTeamAgents(totalCards, false); // Agent bleu (~30% par défaut).
         int neutrals = calculateNeutrals(totalCards);
         //TODO: get words from thematic
         //List<String> words = getWordsFromThematic(thematic, totalCards);
@@ -63,11 +61,42 @@ public class GameGrid {
 //        Collections.shuffle(gameCards);
     }
 
+    /**
+     * Distribue les cartes sur la grille.
+     * Remplit chaque cellule de la grille avec une carte à la position spécifiée.
+     */
+    private void distributeCards() {
+        int cardIndex = 0;
+        for (int row = 0; row < rows; row++) {
+            List<GameCard> rowCards = new ArrayList<>();
+            for (int col = 0; col < cols; col++) {
+                GameCard card = gameCards.get(cardIndex++);
+                card.setRow(row);
+                card.setCol(col);
+                rowCards.add(card);
+            }
+            grid.add(rowCards);
+        }
+    }
 
+
+    /**
+     * Calcule le nombre d'agents d'une équipe sur la grille.
+     *
+     * @param totalCards  Le nombre total de cartes.
+     * @param isFirstTeam  Si c'est la première équipe (agents rouges).
+     * @return Le nombre d'agents pour l'équipe spécifiée.
+     */
     private int calculateTeamAgents(int totalCards, boolean isFirstTeam) {
         return (int)(totalCards * 0.3); // Distribution par défaut ~30%
     }
 
+    /**
+     * Calcule le nombre de cartes neutres.
+     *
+     * @param totalCards Le nombre total de cartes.
+     * @return Le nombre de cartes neutres.
+     */
     private int calculateNeutrals(int totalCards) {
         int assassins = 1;
         int teamAgents = calculateTeamAgents(totalCards, true) +
