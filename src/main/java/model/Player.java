@@ -10,4 +10,9 @@ public class Player {
         this.isSpymaster = isSpymaster;
         this.team = team;
     }
+
+    public String getName() {return name;}
+    public boolean isSpymaster() {return isSpymaster;}
+    public Team getTeam() {return team;}
+    
 }
