@@ -7,6 +7,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.event.ActionEvent;
+import model.WordList;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,12 +20,12 @@ import java.util.List;
  * - Modifier un mot
  */
 public class WordlistEditorController {
-    List<String> wordlist;
     private MainApp mainApp;
+    private WordList wordList;
 
-    public WordlistEditorController(MainApp mainApp, List<String> wordlist) {
-        this.wordlist = wordlist;
+    public WordlistEditorController(MainApp mainApp, WordList wordlist) {
         this.mainApp = mainApp;
+        this.wordList = wordlist;
     }
 
 
@@ -35,7 +36,7 @@ public class WordlistEditorController {
     public void initialize() {
         // Initialisation de la liste des mots
         //wordListListView.getItems().addAll(wordlistFields);
-        for (String word : wordlist) {
+        for (String word : wordList.getWords()) {
             TextField textField = new TextField(word);
             wordListListView.getItems().add(textField);
         }

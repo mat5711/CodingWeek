@@ -18,7 +18,7 @@ public class WordlistPickerView implements SubjectObserver {
     public static Parent create(MainApp mainApp) {
         // Charge le fichier FXML et associe le contrôleur
 
-        return SceneLoader.loadFXML("wordlistPicker.fxml", new WordlistPickerController(mainApp, new ArrayList<>(List.of("liste1", "liste2", "liste3"))));
+        return SceneLoader.loadFXML("wordlistPicker.fxml", new WordlistPickerController(mainApp));
     }
 }
 

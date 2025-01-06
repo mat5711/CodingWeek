@@ -7,6 +7,7 @@ import controllers.WordlistEditorController;
 import javafx.scene.Parent;
 import gameInterface.MainApp;
 import model.Game;
+import model.WordList;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -42,8 +43,14 @@ public class WordlistEditorView implements SubjectObserver {
     }
 
     public static Parent create(MainApp mainApp) {
+        WordList wl = new WordList("Changer nom");
         // Charge le fichier FXML et associe le contrôleur
-        return SceneLoader.loadFXML("wordListEditor.fxml", new WordlistEditorController(mainApp, new ArrayList<>(List.of("mot1", "mot2", "mot3"))));
+        return SceneLoader.loadFXML("wordListEditor.fxml", new WordlistEditorController(mainApp, wl));
+    }
+
+    public static Parent create(MainApp mainApp, WordList wordList) {
+        // Charge le fichier FXML et associe le contrôleur
+        return SceneLoader.loadFXML("wordListEditor.fxml", new WordlistEditorController(mainApp, wordList));
     }
 }
 
