@@ -1,9 +1,7 @@
 package views;
 
-
-import common.Observer;
 import common.SceneLoader;
-import controllers.WordlistEditorController;
+import common.SubjectObserver;
 import controllers.WordlistPickerController;
 import gameInterface.MainApp;
 import javafx.scene.Parent;
@@ -11,7 +9,7 @@ import javafx.scene.Parent;
 import java.util.ArrayList;
 import java.util.List;
 
-public class WordlistPickerView implements Observer {
+public class WordlistPickerView implements SubjectObserver {
 
     public void update() {
         System.out.println("WordlistPickerView.update");

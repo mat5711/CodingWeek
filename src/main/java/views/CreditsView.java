@@ -1,13 +1,13 @@
 package views;
 
 
-import common.Observer;
 import common.SceneLoader;
+import common.SubjectObserver;
 import controllers.CreditsController;
 import javafx.scene.Parent;
 import gameInterface.MainApp;
 
-public class CreditsView implements Observer {
+public class CreditsView implements SubjectObserver {
 
     public void update() {
         System.out.println("CreditsView.update");

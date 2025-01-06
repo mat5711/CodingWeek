@@ -1,9 +1,7 @@
 package views;
 
-
-import common.Observer;
 import common.SceneLoader;
-import controllers.CreditsController;
+import common.SubjectObserver;
 import controllers.WordlistEditorController;
 import javafx.scene.Parent;
 import gameInterface.MainApp;
@@ -11,7 +9,7 @@ import gameInterface.MainApp;
 import java.util.ArrayList;
 import java.util.List;
 
-public class WordlistEditorView implements Observer {
+public class WordlistEditorView implements SubjectObserver {
 
     public void update() {
         System.out.println("WordlistEditorView.update");

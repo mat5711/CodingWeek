@@ -1,15 +1,14 @@
 package views;
 
 
-import common.Observer;
 import common.SceneLoader;
-import controllers.GameModeController;
+import common.SubjectObserver;
 import controllers.PlayerModeGameController;
 import gameInterface.MainApp;
 import javafx.scene.Parent;
 import model.Game;
 
-public class PlayerModeGameView implements Observer {
+public class PlayerModeGameView implements SubjectObserver {
 
     public void update() {
         System.out.println("PlayerModeGameView.update");
