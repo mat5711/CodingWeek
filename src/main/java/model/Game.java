@@ -13,6 +13,17 @@ public class Game extends Observable {
     private GameGrid grid;
     List<GameCard> playedCards; // Cartes déjà sélectionnées au tour actuel
 
+    /**
+     * L'indice courant
+     */
+    private String currentHint;
+
+    /**
+     * Le nombre de mot à deviner grâce à l'indice courant
+     */
+    private int currentHintCount;
+
+
     public Game(GameParameters parameters) {
         super();
         playingTeam = 1;
@@ -23,6 +34,9 @@ public class Game extends Observable {
         grid = new GameGrid(gridSize, gridSize, thematic);
 
         playedCards = new ArrayList<>();
+
+        currentHint = null;
+        currentHintCount = -1;
     }
 
     public int getPlayingTeam() {
@@ -45,6 +59,10 @@ public class Game extends Observable {
         GameCard card = grid.getCell(row, col);
         if (card == null) {
             throw new RuntimeException("Cellule vide en position " + row + ", " + col);
+        }
+
+        if (card.getIsChosen()) {
+            return;
         }
 
         if (playedCards.contains(card)) {
@@ -76,6 +94,20 @@ public class Game extends Observable {
             gameCard.setIsChosen(true);
         }
         playedCards.clear();
+    }
+
+    public void setCurrentHint(String hint, int count) {
+        currentHint = hint;
+        currentHintCount = count;
+        notifyObservers();
+    }
+
+    public String getCurrentHint() {
+        return currentHint;
+    }
+
+    public int getCurrentHintCount() {
+        return currentHintCount;
     }
 
 }

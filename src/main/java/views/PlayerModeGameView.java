@@ -10,6 +10,7 @@ import javafx.scene.layout.GridPane;
 import model.Game;
 import model.GameCard;
 import model.InterfaceConfiguration;
+import javafx.scene.control.Label;
 
 import java.util.List;
 
@@ -80,6 +81,12 @@ public class PlayerModeGameView implements SubjectObserver {
                 gameGridPane.getChildren().get(row * game.getGrid().getCols() + col).setStyle("-fx-border-color: "+newColor+";");
             }
         }
+
+        // Mettre à jour l'indice et le nombre de mot à deviner
+        Label hintLabel = (Label) root.lookup("#hintLabel");
+        Label amountOfWordsLabel = (Label) root.lookup("#amountOfWords");
+        hintLabel.setText(game.getCurrentHint());
+        amountOfWordsLabel.setText(game.getCurrentHintCount() + "");
     }
 
     public Parent create() {
