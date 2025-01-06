@@ -3,13 +3,10 @@ package controllers;
 import gameInterface.MainApp;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
-import javafx.scene.control.TextField;
 import model.WordList;
-import utils.WordListManager;
-
-import java.util.List;
+import model.WordListManager;
+import views.WordlistEditorView;
 
 /**
  * Associé à la vue WordlistEditor.fxml, ce contrôleur permet de gérer l'édition des listes de mots.
@@ -36,21 +33,33 @@ public class WordlistPickerController {
         }
     }
 
+    /**
+     * Permet de récupèrer la WordList qui est sélectionné
+     * @return La WordList sélectionné
+     */
+    public WordList getSelectedWordlist() {
+        String selectedList = wordlistNamesListView.getSelectionModel().getSelectedItem();
+        return WordListManager.getInstance().getWordList(selectedList);
+    }
+
 
     @FXML
     void onDeleteListClicked(ActionEvent event) {
-
+        WordList wordList = getSelectedWordlist();
+        WordListManager.getInstance().deleteWordList(wordList);
     }
 
     @FXML
     void onEditListClicked(ActionEvent event) {
-        String selectedList = wordlistNamesListView.getSelectionModel().getSelectedItem();
-        WordList wordList = WordListManager.getInstance().getWordList(selectedList);
-        mainApp.setSceneContent(views.WordlistEditorView.create(mainApp, wordList));
+        WordList wordList = getSelectedWordlist();
+        WordlistEditorView wordlistEditorView = new WordlistEditorView(mainApp, wordList);
+        mainApp.setSceneContent(wordlistEditorView.create());
     }
 
     @FXML
     void onNewListClicked(ActionEvent event) {
-        mainApp.setSceneContent(views.WordlistEditorView.create(mainApp));
+        WordlistEditorView wordlistEditorView = new WordlistEditorView(mainApp);
+
+        mainApp.setSceneContent(wordlistEditorView.create());
     }
 }

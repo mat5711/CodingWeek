@@ -26,6 +26,7 @@ class WordListTest {
         wl.addWord("Ewan");
         wl.addWord("Lancelot");
         wl.addWord("Marc");
+        wl.saveWordList();
         wl2 = new WordList("Prenoms_copie",wl);
     }
 

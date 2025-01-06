@@ -8,6 +8,7 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.event.ActionEvent;
 import model.WordList;
+import views.WordlistPickerView;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -84,7 +85,8 @@ public class WordlistEditorController {
     @FXML
     void onBackButtonClicked(ActionEvent event) {
         if (PopupUtil.sureToContinue()) {
-            mainApp.setSceneContent(views.WordlistPickerView.create(mainApp));
+            WordlistPickerView wordlistPickerView = new WordlistPickerView(mainApp);
+            mainApp.setSceneContent(wordlistPickerView.create());
         }
 
     }
