@@ -4,7 +4,16 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="31aecdac-189a-4390-a2ff-0ce20aabe367" name="Changes" comment="" />
+    <list default="true" id="31aecdac-189a-4390-a2ff-0ce20aabe367" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/GameModeController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/GameModeController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/MasterModeGameController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/MasterModeGameController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/PlayerModeGameController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/PlayerModeGameController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/controllers/SettingsController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/controllers/SettingsController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/model/Game.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/model/Game.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/views/MasterModeGameView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/views/MasterModeGameView.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/views/PlayerModeGameView.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/views/PlayerModeGameView.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -15,13 +24,30 @@
       <ProjectState />
     </projectState>
   </component>
+  <component name="ExternalProjectsManager">
+    <system id="GRADLE">
+      <state>
+        <projects_view>
+          <tree_state>
+            <expand>
+              <path>
+                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+                <item name="grp03" type="f1a62948:ProjectNode" />
+              </path>
+            </expand>
+            <select />
+          </tree_state>
+        </projects_view>
+      </state>
+    </system>
+  </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "customColor": "",
-  "associatedIndex": 4
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 4
+}</component>
   <component name="ProjectId" id="2rG7lINRcNIXRqCLiKGS1c3UKRE" />
   <component name="ProjectViewState">
     <option name="autoscrollFromSource" value="true" />
@@ -30,8 +56,9 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "Gradle.grp03 [:Main.main()].executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "dev",
+    "git-widget-placeholder": "game",
     "kotlin-language-version-configured": "true",
     "nodejs_package_manager_path": "npm",
     "vue.rearranger.settings.migration": "true"
@@ -67,6 +94,7 @@
       <option name="presentableId" value="Default" />
       <updated>1736173708874</updated>
       <workItem from="1736173710781" duration="5000" />
+      <workItem from="1736176449472" duration="93000" />
     </task>
     <servers />
   </component>

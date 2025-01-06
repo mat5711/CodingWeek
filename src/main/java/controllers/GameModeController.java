@@ -43,8 +43,7 @@ public class GameModeController {
 
     @FXML
     void onNormalMode(ActionEvent event) {
-        mainApp.setSceneContent(views.MasterModeGameView.create(mainApp));
-
+        mainApp.setSceneContent(views.SettingsView.create(mainApp));
     }
 
     @FXML

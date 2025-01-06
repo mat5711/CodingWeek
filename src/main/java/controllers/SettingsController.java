@@ -1,5 +1,6 @@
 package controllers;
 
+import common.GameParameters;
 import gameInterface.MainApp;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -9,6 +10,7 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import model.Game;
 
 
 public class SettingsController {

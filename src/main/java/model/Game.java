@@ -1,5 +1,7 @@
 package model;
 
+import common.GameParameters;
+
 public class Game {
     private int playingTeam;
 

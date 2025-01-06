@@ -7,6 +7,7 @@ import controllers.GameModeController;
 import controllers.PlayerModeGameController;
 import gameInterface.MainApp;
 import javafx.scene.Parent;
+import model.Game;
 
 public class PlayerModeGameView implements Observer {
 
