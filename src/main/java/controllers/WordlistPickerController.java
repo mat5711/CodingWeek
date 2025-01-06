@@ -38,6 +38,15 @@ public class WordlistPickerController {
         }
     }
 
+    @FXML
+    public void onExit(ActionEvent event) {
+        System.exit(0);
+    }
+
+    @FXML
+    public void onPreviousPage(ActionEvent event) {
+        mainApp.setSceneContent(views.MainMenuView.create(mainApp));
+    }
 
     @FXML
     void onDeleteListClicked(ActionEvent event) {
