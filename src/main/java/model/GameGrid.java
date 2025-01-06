@@ -29,6 +29,10 @@ public class GameGrid {
 
     public int getCols() {return cols;}
 
+    public GameGridCell getCell(int row, int col) {return grid.get(row).get(col);}
+
+
+
 
 
 
