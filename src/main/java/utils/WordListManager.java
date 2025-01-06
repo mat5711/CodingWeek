@@ -18,11 +18,6 @@ public class WordListManager extends Observable {
      */
     private List<WordList> wordlists;
 
-    /**
-     * Liste des noms des wordlists
-     */
-    private List<String> wordlistsTitles;
-
     private static WordListManager instance = new WordListManager();
 
     /**
@@ -30,8 +25,20 @@ public class WordListManager extends Observable {
      */
     private WordListManager() {
         wordlists = new ArrayList<>();
-        wordlistsTitles = new ArrayList<>();
         loadAllSavedWordlists();
+        notifyObservers();
+    }
+
+    /**
+     * Permet de récupèrer la liste des titres des wordlists connues par le WordListManager
+     * @return La liste des titres du wordlist manager
+     */
+    public List<String> getTitles(){
+        ArrayList<String> titles = new ArrayList<>();
+        for(WordList wordlist : wordlists){
+            titles.add(wordlist.getTitle());
+        }
+        return titles;
     }
 
     /**
@@ -40,14 +47,6 @@ public class WordListManager extends Observable {
      */
     public static WordListManager getInstance() {
         return instance;
-    }
-
-    /**
-     * Donne la liste des titres des wordlists
-     * @return La liste des titres des wordlists
-     */
-    public List<String> getTitles(){
-        return wordlistsTitles;
     }
 
     /**
@@ -69,7 +68,6 @@ public class WordListManager extends Observable {
             String filePath = wordlistDirectory.getPath() + '/' +  file.getName();
             WordList wl = WordList.loadWordList(filePath);
             wordlists.add(wl);
-            wordlistsTitles.add(wl.getTitle());
         }
         notifyObservers();
     }
@@ -85,8 +83,8 @@ public class WordListManager extends Observable {
             String filePath = wordlistDirectory.getPath() + '/' +  file.getName();
             WordList wl = WordList.loadWordList(filePath);
             wordlists.add(wl);
-            wordlistsTitles.add(wl.getTitle());
         }
+        notifyObservers();
     }
 
     /**
@@ -95,9 +93,8 @@ public class WordListManager extends Observable {
      * @throw IllegalArgumentException S'il existe déjà une wordlsit avec ce nom.
      */
     public void addWordlist(String title){
-        if(!wordlistsTitles.contains(title)){
+        if(!wordlists.contains(title)){
             wordlists.add(new WordList(title));
-            wordlistsTitles.add(title);
             notifyObservers();
         }
         else{
@@ -111,13 +108,23 @@ public class WordListManager extends Observable {
      * @param words Les mots initiaux de la nouvelle wordlist
      */
     public void addWordlist(String title, List<String> words){
-        if(!wordlistsTitles.contains(title)){
+        if(!wordlists.contains(title)){
             wordlists.add(new WordList(title,words));
-            wordlistsTitles.add(title);
             notifyObservers();
         }
         else{
             throw new IllegalArgumentException("Une wordlist avec ce titre existe déjà.");
+        }
+    }
+
+    /**
+     * Ajoute la wordlist dans le WordListManager
+     * @param wordlist La wordlist que l'on veut ajouter
+     */
+    public void addWordlist(WordList wordlist){
+        if(!wordlists.contains(wordlist)){
+            wordlists.add(wordlist);
+            notifyObservers();
         }
     }
 
@@ -128,7 +135,7 @@ public class WordListManager extends Observable {
      * @throw IllegalArgumentException Si aucune wordlist ne correspond au titre donné en paramètre
      */
     public WordList getWordList(String title){
-        if(!wordlistsTitles.contains(title)){
+        if(!wordlists.contains(title)){
             throw new IllegalArgumentException("Il n'y a pas de wordlist avec ce titre.");
         }
         else{
@@ -148,12 +155,12 @@ public class WordListManager extends Observable {
      * @param word Le mot sur lequel on fait les vérifications
      * @return Vrai si le mot est valide, faux sinon
      */
-    public boolean isValidWord(String word){
+    public static boolean isValidWord(String word){
         if(word == null || word.isEmpty()){
             return false;
         }
         else{
-            return word.matches("[a-zA-Z]+");
+            return word.matches("[a-zA-Zéèçàêâô]+");
         }
     }
 
@@ -203,9 +210,12 @@ public class WordListManager extends Observable {
      * fait pas partie de la liste
      */
     public void removeWordlist(String title){
-        if(wordlistsTitles.contains(title)){
-            wordlists.remove(wordlistsTitles.indexOf(title));
-            wordlistsTitles.remove(title);
+        if(wordlists.contains(title)){
+            for(WordList wl : wordlists){
+                if(wl.getTitle().equals(title)){
+                    wordlists.remove(wl);
+                }
+            }
             notifyObservers();
         }
         else{
@@ -219,11 +229,12 @@ public class WordListManager extends Observable {
      * @throw IllegalArgumentException Si la wordlist que l'on veut sauvegarder n'existe pas
      */
     public void saveWordlist(WordList wordlist){
-        if(!wordlistsTitles.contains(wordlist.getTitle())){
+        if(!wordlists.contains(wordlist)){
             throw new IllegalArgumentException("La wordlist que l'on veut sauvegarder n'existe pas.");
         }
         else{
             wordlist.saveWordList();
+            notifyObservers();
         }
     }
 
@@ -248,11 +259,16 @@ public class WordListManager extends Observable {
     }
 
     /**
-     * Retire ce qui est contenu dans les collections de WordListManager.
-     * Utile pour les tests
+     * Met à jour les mots de la wordlist par rapport à celle que le WordListManager connaît
+     * @param wordList La wordlist à partir de laquelle on met à jour ses mots
      */
-    public void clearWordlists(){
-        wordlists.clear();
-        wordlistsTitles.clear();
+    public void updateWordList(WordList wordList){
+        for(WordList wl : wordlists){
+            if(wl.getTitle().equals(wordList.getTitle())){
+                wl.setTitle(wordList.getTitle());
+                wl.setWords(wordList.getWords());
+            }
+        }
+        notifyObservers();
     }
 }

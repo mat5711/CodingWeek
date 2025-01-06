@@ -155,4 +155,13 @@ public class WordList {
             return null;
         }
     }
+
+    /**
+     * Change l'ensemble des mots de la wordlist
+     * @param words Le nouvel ensemble de mots de la wordlist
+     */
+    public void setWords(List<String> words) {
+        this.words.clear();
+        this.words = words;
+    }
 }
