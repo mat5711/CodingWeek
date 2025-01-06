@@ -166,10 +166,10 @@ public class WordListManager {
             throw new IllegalArgumentException("La wordlist dans laquelle on essaie d'ajouter un mot n'existe pas.");
         }
         if(isValidWord(word)){
+            if(wordlist.getWords().contains(word)){
+                throw new IllegalArgumentException("Ce mot est déja présent dans la liste de mot.");
+            }
             wordlist.addWord(word);
-        }
-        if(wordlist.getWords().contains(word)){
-            throw new IllegalArgumentException("Ce mot est déja présent dans la liste de mot.");
         }
         else{
             throw new IllegalArgumentException("Le mot que l'on essaye d'ajouter est invalide.");
