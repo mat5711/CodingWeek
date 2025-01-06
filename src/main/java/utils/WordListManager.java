@@ -16,20 +16,30 @@ public class WordListManager {
     /**
      * Collection des wordlists
      */
-    List<WordList> wordlists;
+    private List<WordList> wordlists;
 
     /**
      * Liste des noms des wordlists
      */
-    List<String> wordlistsTitles;
+    private List<String> wordlistsTitles;
+
+    private static WordListManager instance = new WordListManager();
 
     /**
      * Constructeur par défaut
      */
-    public WordListManager() {
+    private WordListManager() {
         wordlists = new ArrayList<>();
         wordlistsTitles = new ArrayList<>();
         loadAllSavedWordlists();
+    }
+
+    /**
+     * Donne l'instance unique de WordListManager
+     * @return L'instance de WordListManager
+     */
+    public static WordListManager getInstance() {
+        return instance;
     }
 
     /**
