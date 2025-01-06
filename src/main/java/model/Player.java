@@ -14,5 +14,5 @@ public class Player {
     public String getName() {return name;}
     public boolean isSpymaster() {return isSpymaster;}
     public Team getTeam() {return team;}
-    
+
 }
