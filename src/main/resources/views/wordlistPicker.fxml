@@ -21,7 +21,7 @@
                             <children>
                                 <Button mnemonicParsing="false" onAction="#onNewListClicked" text="Nouvelle liste" />
                                 <Button disable="true" mnemonicParsing="false" onAction="#onDeleteListClicked" text="Supprimer liste sélectionnée" />
-                                <Button disable="true" mnemonicParsing="false" onAction="#onEditListClicked" text="Editer liste sélectionnée" />
+                                <Button disable="false" mnemonicParsing="false" onAction="#onEditListClicked" text="Editer liste sélectionnée" />
                             </children>
                         </VBox>
                     </children>

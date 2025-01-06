@@ -6,6 +6,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
+import model.WordList;
+import utils.WordListManager;
 
 import java.util.List;
 
@@ -17,11 +19,9 @@ import java.util.List;
  * - Modifier un mot
  */
 public class WordlistPickerController {
-    List<String> worlistNames;
     private MainApp mainApp;
 
-    public WordlistPickerController(MainApp mainApp, List<String> worlistNames) {
-        this.worlistNames = worlistNames;
+    public WordlistPickerController(MainApp mainApp) {
         this.mainApp = mainApp;
     }
 
@@ -31,9 +31,7 @@ public class WordlistPickerController {
 
     @FXML
     public void initialize() {
-        // Initialisation de la liste des mots
-        //wordListListView.getItems().addAll(wordlistFields);
-        for (String word : worlistNames) {
+        for (String word : WordListManager.getInstance().getTitles()) {
             wordlistNamesListView.getItems().add(word);
         }
     }
@@ -46,7 +44,9 @@ public class WordlistPickerController {
 
     @FXML
     void onEditListClicked(ActionEvent event) {
-
+        String selectedList = wordlistNamesListView.getSelectionModel().getSelectedItem();
+        WordList wordList = WordListManager.getInstance().getWordList(selectedList);
+        mainApp.setSceneContent(views.WordlistEditorView.create(mainApp, wordList));
     }
 
     @FXML
