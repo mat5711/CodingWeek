@@ -38,7 +38,7 @@ public class GameModeController {
 
     @FXML
     void onExit(ActionEvent event) {
-
+        System.exit(0);
     }
 
     @FXML
