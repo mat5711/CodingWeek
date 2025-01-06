@@ -57,6 +57,8 @@ public class PlayerModeGameController {
             MasterModeGameView masterModeGameView = new MasterModeGameView(mainApp, game);
             game.spyTurn();
             mainApp.setSceneContent(masterModeGameView.create());
+            game.notifyObservers();
+
         }
 
     }

@@ -52,6 +52,7 @@ public class MasterModeGameController {
         if (PopupUtil.showConfirmationDialog("Tour des joueurs", "Passer aux joueurs de l'équipe " + game.getPlayingTeam(), "Confirmez lorsque les joueurs ont l'ordinateur en main.")) {
             PlayerModeGameView playerModeGameView = new PlayerModeGameView(mainApp, game);
             mainApp.setSceneContent(playerModeGameView.create());
+            game.notifyObservers();
 
         }
 

@@ -26,9 +26,8 @@ public class PlayerModeGameView implements SubjectObserver {
     /**
      * Le parent
      */
-    private Parent root;
+    private Parent root = null;
 
-    private GridPane gameGridPane;
 
     /**
      * Constructeur par défaut
@@ -43,10 +42,14 @@ public class PlayerModeGameView implements SubjectObserver {
 
         root = SceneLoader.loadFXML("playerModeGameView.fxml", new PlayerModeGameController(mainApp, game));
 
-        gameGridPane = (GridPane) root.lookup("#gameGridPane");
     }
 
     public void update() {
+        if (root == null) {
+            return;
+        }
+        GridPane gameGridPane = (GridPane) root.lookup("#gameGridPane");
+
         System.out.println("PlayerModeGameView.update");
 
         // Cartes déjà jouées
@@ -58,7 +61,7 @@ public class PlayerModeGameView implements SubjectObserver {
                     int colNumber = gameCard.getCol();
                     // change the color of the border of the button
                     String newColor = InterfaceConfiguration.getShared().getStringColorBasedOnCardType(gameCard.getCardType());
-                    gameGridPane.getChildren().get(rowNumber * game.getGrid().getCols() + colNumber).setStyle("-fx-background-color: "+newColor+";");
+                    gameGridPane.getChildren().get(rowNumber * game.getGrid().getCols() + colNumber).setStyle("-fx-border-color: "+newColor+";");
 
                 }
             }

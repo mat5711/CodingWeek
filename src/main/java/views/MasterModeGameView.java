@@ -28,7 +28,7 @@ public class MasterModeGameView implements SubjectObserver {
     /**
      * Le parent
      */
-    private Parent root;
+    private Parent root = null;
 
     /**
      * Le constructeur par défaut
@@ -36,17 +36,22 @@ public class MasterModeGameView implements SubjectObserver {
      * @param game Le jeu
      */
     public MasterModeGameView(MainApp mainApp, Game game) {
+        System.out.println("Initialisation de MasterModeGameView");
         this.game = game;
         // remove any observe that is of MasterModeGameViewClass
         game.removeObserverByClass(this.getClass());
         game.addObserver(this);
         root = SceneLoader.loadFXML("masterModeGameView.fxml", new MasterModeGameController(mainApp, game));
-        gameGridPane = (GridPane) root.lookup("#gameGridPane");
-
+        System.out.println("MasterModeGameView: root = "+root);
     }
 
     public void update() {
-        System.out.println("MasterModeGameView.update");
+        if (root == null) {
+            return;
+        }
+
+        GridPane gameGridPane = (GridPane) root.lookup("#gameGridPane");
+
 
         // Couleur des cartes déjà choisies
         for (List<GameCard> row : game.getGrid().getGrid()) {

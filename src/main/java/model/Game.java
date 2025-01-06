@@ -75,7 +75,7 @@ public class Game extends Observable {
             //if (grid.getCardByType(currentTeam).contains())
             gameCard.setIsChosen(true);
         }
-        notifyObservers();
+        playedCards.clear();
     }
 
 }

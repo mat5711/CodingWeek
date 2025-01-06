@@ -43,11 +43,14 @@ public abstract class Observable {
      * @param la classe en question
      */
     public void removeObserverByClass(Class<?> clazz) {
+        System.out.println("Observable.removeObserverByClass");
         Iterator<SubjectObserver> iterator = observators.iterator();
         while (iterator.hasNext()) {
             SubjectObserver observator = iterator.next();
+            System.out.println("observable class: " + observator.getClass());
             if (clazz.isInstance(observator)) {
                 iterator.remove();
+                System.out.println("removed");
             }
         }
     }
