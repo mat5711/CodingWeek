@@ -6,7 +6,7 @@ Les instructions sur l'organisation et les attendus de la semaine se trouve dans
 
 # Utilisation
 
-Pour lancer le projet, il suffit de lancer la commande suivante :
+Pour compiler et lancer le projet, il suffit de lancer la commande suivante :
 
 ```bash
 ./gradlew run
@@ -14,6 +14,11 @@ Pour lancer le projet, il suffit de lancer la commande suivante :
 
 Depuis le dossier racine du projet.
 
+Pour lancer le jar : 
+
+```bash
+java -jar --module-path $PATH_TO_JAVAFX_SDK/lib --add-modules javafx.controls,javafx.fxml build/libs/grp03.jar
+```
 # Auteurs
 
 - Matthieu BREIT
