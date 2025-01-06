@@ -1,5 +1,7 @@
 package model;
 
+import utils.WordListManager;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -44,21 +46,21 @@ public class GameGrid {
         int blueAgents = calculateTeamAgents(totalCards, false); // Agent bleu (~30% par défaut).
         int neutrals = calculateNeutrals(totalCards);
         //TODO: get words from thematic
-        //List<String> words = getWordsFromThematic(thematic, totalCards);
+        List<String> words = WordListManager.getInstance().getWordList(thematic).getWords();
 
-//        // Création des cartes
-//        for (int i = 0; i < redAgents; i++) {
-//            gameCards.add(new GameCard(-1, -1, words.get(gameCards.size()), CardType.RED_AGENT));
-//        }
-//        for (int i = 0; i < blueAgents; i++) {
-//            gameCards.add(new GameCard(-1, -1, words.get(gameCards.size()), CardType.BLUE_AGENT));
-//        }
-//        gameCards.add(new GameCard(-1, -1, words.get(gameCards.size()), CardType.ASSASSIN));
-//        for (int i = 0; i < neutrals; i++) {
-//            gameCards.add(new GameCard(-1, -1, words.get(gameCards.size()), CardType.NEUTRAL));
-//        }
-//
-//        Collections.shuffle(gameCards);
+        // Création des cartes
+        for (int i = 0; i < redAgents; i++) {
+            gameCards.add(new GameCard(-1, -1, words.get(gameCards.size()), CardType.RED_AGENT));
+        }
+        for (int i = 0; i < blueAgents; i++) {
+            gameCards.add(new GameCard(-1, -1, words.get(gameCards.size()), CardType.BLUE_AGENT));
+        }
+        gameCards.add(new GameCard(-1, -1, words.get(gameCards.size()), CardType.ASSASSIN));
+        for (int i = 0; i < neutrals; i++) {
+            gameCards.add(new GameCard(-1, -1, words.get(gameCards.size()), CardType.NEUTRAL));
+        }
+
+        Collections.shuffle(gameCards);
     }
 
     /**
