@@ -118,6 +118,23 @@ public class WordList {
     }
 
     /**
+     * Sauvegarde la wordlist dans le dossier /resources/wordlistsTests au format JSON
+     */
+    public void saveWordListTest(){
+        Gson gson = new GsonBuilder().setPrettyPrinting().create();
+        String path = "src/main/resources/wordlistsTests/";
+        Map<String, Object> wordListData = new HashMap<>();
+        wordListData.put("title", title);
+        wordListData.put("words", words);
+        try (FileWriter writer = new FileWriter(  path + title + ".json")) {
+            gson.toJson(wordListData,writer);
+            System.out.println("Wordlist sauvegardée avec succès dans 'wordlist.json'.");
+        } catch (IOException e) {
+            System.err.println("Erreur lors de la sauvegarde de la wordlist : " + e.getMessage());
+        }
+    }
+
+    /**
      * Génére une wordlist à partir du fichier JSON correspondant
      * @return La wordlist chargée depuis le fichier JSON
      */
