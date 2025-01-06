@@ -35,11 +35,7 @@ public class MainMenuController {
     @FXML
     public void initialize() {
 
-        creditsButton.setOnAction(e -> {
-            CreditsController creditsController = new CreditsController(mainApp);
-            mainApp.setSceneContent(SceneLoader.loadFXML("Credits.fxml", creditsController));
-        });
-
+        creditsButton.setOnAction(e -> mainApp.setSceneContent(views.CreditsView.create(mainApp)));
         quitButton.setOnAction(e -> System.exit(0));
     }
 }
