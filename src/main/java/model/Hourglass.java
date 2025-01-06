@@ -46,7 +46,7 @@ public class Hourglass {
         }, duration);
     }
 
-    
+
     public void stop() {
         if (active) {
             timer.cancel(); // Annule le timer
