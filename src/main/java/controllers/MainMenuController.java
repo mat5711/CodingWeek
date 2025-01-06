@@ -6,6 +6,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import views.WordlistPickerView;
 
 public class MainMenuController {
 
@@ -45,7 +46,8 @@ public class MainMenuController {
 
     @FXML
     public void onEdit() {
-        mainApp.setSceneContent(views.WordlistPickerView.create(mainApp));
+        WordlistPickerView wordlistPickerView = new WordlistPickerView(mainApp);
+        mainApp.setSceneContent(wordlistPickerView.create());
         //mainApp.setSceneContent(views.WordlistEditorView.create(mainApp));
     }
 

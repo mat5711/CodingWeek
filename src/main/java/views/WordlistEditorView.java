@@ -8,6 +8,7 @@ import javafx.scene.Parent;
 import gameInterface.MainApp;
 import model.Game;
 import model.WordList;
+import model.WordListManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -20,7 +21,12 @@ public class WordlistEditorView implements SubjectObserver {
     /**
      * Le jeu
      */
-    private Game game;
+    private WordListManager wordListManager = WordListManager.getInstance();
+
+    /**
+     * Si une wordlist est sélectionnée, elle sera dedans
+     */
+    private WordList wordList = null;
 
     /**
      * Le parent
@@ -28,29 +34,31 @@ public class WordlistEditorView implements SubjectObserver {
     private Parent root;
 
     /**
-     * Le constructeur par défaut
+     * Le constructeur sans wordlist sélectionnée, on en créée une par défaut alors
      * @param mainApp L'application principale
-     * @param game Le jeu
      */
-    public WordlistEditorView(MainApp mainApp, Game game){
-        this.game = game;
-        game.addObserver(this);
-        root = SceneLoader.loadFXML("masterModeGameView.fxml", new MasterModeGameController(mainApp, game));
+    public WordlistEditorView(MainApp mainApp){
+        wordListManager.addObserver(this);
+        WordList wl = new WordList("Changer nom");
+        root = SceneLoader.loadFXML("wordListEditor.fxml", new WordlistEditorController(mainApp, wl));
+    }
+
+    /**
+     * Le constructeur avec wordlist si elle est sélectionnée
+     * @param mainApp L'application principale
+     */
+    public WordlistEditorView(MainApp mainApp, WordList wordlist){
+        wordListManager.addObserver(this);
+        root = SceneLoader.loadFXML("wordListEditor.fxml", new WordlistEditorController(mainApp, wordlist));
     }
 
     public void update() {
         System.out.println("WordlistEditorView.update");
     }
 
-    public static Parent create(MainApp mainApp) {
-        WordList wl = new WordList("Changer nom");
-        // Charge le fichier FXML et associe le contrôleur
-        return SceneLoader.loadFXML("wordListEditor.fxml", new WordlistEditorController(mainApp, wl));
+    public Parent create() {
+        return root;
     }
 
-    public static Parent create(MainApp mainApp, WordList wordList) {
-        // Charge le fichier FXML et associe le contrôleur
-        return SceneLoader.loadFXML("wordListEditor.fxml", new WordlistEditorController(mainApp, wordList));
-    }
 }
 

@@ -1,17 +1,14 @@
-package utils;
-
-import model.WordList;
+package model;
 
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
 
 /**
  * Classe permettant de gérer l'ensemble des WordLists afin de faciliter les interactions avec ces
  * dernières
  */
-public class WordListManager {
+public class WordListManager extends Observable {
 
     /**
      * Collection des wordlists
@@ -71,6 +68,7 @@ public class WordListManager {
             wordlists.add(wl);
             wordlistsTitles.add(wl.getTitle());
         }
+        notifyObservers();
     }
 
     /**
@@ -97,6 +95,7 @@ public class WordListManager {
         if(!wordlistsTitles.contains(title)){
             wordlists.add(new WordList(title));
             wordlistsTitles.add(title);
+            notifyObservers();
         }
         else{
             throw new IllegalArgumentException("Une wordlist avec ce titre existe déjà.");
@@ -112,6 +111,7 @@ public class WordListManager {
         if(!wordlistsTitles.contains(title)){
             wordlists.add(new WordList(title,words));
             wordlistsTitles.add(title);
+            notifyObservers();
         }
         else{
             throw new IllegalArgumentException("Une wordlist avec ce titre existe déjà.");
@@ -170,6 +170,7 @@ public class WordListManager {
                 throw new IllegalArgumentException("Ce mot est déja présent dans la liste de mot.");
             }
             wordlist.addWord(word);
+            notifyObservers();
         }
         else{
             throw new IllegalArgumentException("Le mot que l'on essaye d'ajouter est invalide.");
@@ -185,6 +186,7 @@ public class WordListManager {
     public void removeWord(WordList wordlist, String word){
         if(wordlist.getWords().contains(word)){
             wordlist.removeWord(word);
+            notifyObservers();
         }
         else{
             throw new IllegalArgumentException("Le mot que l'on essaye de supprimer n'est pas dans la wordlist.");
@@ -201,6 +203,7 @@ public class WordListManager {
         if(wordlistsTitles.contains(title)){
             wordlists.remove(wordlistsTitles.indexOf(title));
             wordlistsTitles.remove(title);
+            notifyObservers();
         }
         else{
             throw new IllegalArgumentException("La wordlist que l'on essaye de supprimer n'existe pas.");
@@ -218,6 +221,26 @@ public class WordListManager {
         }
         else{
             wordlist.saveWordList();
+        }
+    }
+
+    /**
+     * Permet de supprimer la wordlist
+     * @param wordlist La wordlist que l'on veut supprimer
+     */
+    public void deleteWordList(WordList wordlist){
+        if(wordlists.contains(wordlist)){
+            WordListManager.getInstance().getWordList(wordlist.getTitle());
+            removeWordlist(wordlist.getTitle());
+            File file = new File("src/main/resources/wordlists/" + wordlist.getTitle() + ".json");
+            if(file.exists()){
+                if(!file.delete()){
+                   throw new RuntimeException("Erreur, la wordlist n'a pas pu être supprimée.");
+                }
+                else{
+                    notifyObservers();
+                }
+            }
         }
     }
 
