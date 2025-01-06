@@ -51,17 +51,23 @@ public class GameGrid {
 
         List<String> words = WordListManager.getInstance().getWordList(thematic).getWords();
 
+        if (words.size() < totalCards) {
+            throw new IllegalStateException("Pas assez de mots disponibles pour remplir la grille !");
+        }
+
+        Collections.shuffle(words);
+
 
         // Création des cartes
         for (int i = 0; i < redAgents; i++) {
-            gameCards.add(new GameCard(-1, -1, words.get(gameCards.size()), CardType.RED_AGENT));
+            gameCards.add(new GameCard(-1, -1, words.remove(0), CardType.RED_AGENT));
         }
         for (int i = 0; i < blueAgents; i++) {
-            gameCards.add(new GameCard(-1, -1, words.get(gameCards.size()), CardType.BLUE_AGENT));
+            gameCards.add(new GameCard(-1, -1, words.remove(0), CardType.BLUE_AGENT));
         }
-        gameCards.add(new GameCard(-1, -1, words.get(gameCards.size()), CardType.ASSASSIN));
+        gameCards.add(new GameCard(-1, -1, words.remove(0), CardType.ASSASSIN));
         for (int i = 0; i < neutrals; i++) {
-            gameCards.add(new GameCard(-1, -1, words.get(gameCards.size()), CardType.NEUTRAL));
+            gameCards.add(new GameCard(-1, -1, words.remove(0), CardType.NEUTRAL));
         }
 
         Collections.shuffle(gameCards);
@@ -110,6 +116,21 @@ public class GameGrid {
         return totalCards - teamAgents - assassins;
     }
 
+
+    /**
+     * Affiche toutes les cartes de la grille avec leurs informations,
+     * y compris le mot associé, le type de carte, et sa position (row, col).
+     */
+    public void displayCards() {
+        System.out.println("Cartes dans la grille :");
+        for (int row = 0; row < rows; row++) {
+            for (int col = 0; col < cols; col++) {
+                GameCard card = getCell(row, col);
+                System.out.printf("Carte [%d, %d]: Word='%s', Type=%s%n",
+                        row, col, card.getWord(), card.getCardType());
+            }
+        }
+    }
 
 
 
