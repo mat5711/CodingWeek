@@ -31,3 +31,28 @@
 .label{
     -fx-font-family: "Codename Coder Free 4F";
 }
+
+
+.button{
+    -fx-background-color: #69baa4;
+    -fx-color: #fff;
+    -fx-border: 2px;
+    -fx-cursor: pointer;
+    -fx-border-radius: 8px;
+    -fx-border-color: black;
+}
+
+#mainMenu{
+    -fx-background-image: url("/image/codeNamesBackground.png"); /* Assurez-vous que le chemin est correct */
+    -fx-background-size: cover;
+    -fx-background-repeat: no-repeat; /* Empêche la répétition de l'image */
+    -fx-background-position: center center; /* Centre l'image */
+    -fx-border-color: black;
+    -fx-border-width: 2px;
+    -fx-border-radius: 30px;
+
+    /* Superposition semi-transparente */
+    -fx-background-color: rgba(255, 0, 0, 0.3); /* Rouge avec 30% d'opacité */
+    -fx-background-insets: 0; /* Applique la couleur sur toute la surface */
+    -fx-background-radius: 30px; /* Correspond au rayon du bord */
+}
