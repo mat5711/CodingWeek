@@ -13,6 +13,7 @@ import javafx.scene.layout.VBox;
 import model.Game;
 
 import common.SceneLoader;
+import model.Hourglass;
 import utils.WordListManager;
 import views.MasterModeGameView;
 
@@ -120,7 +121,11 @@ public class SettingsController {
             reflexionTimeInt = null;
         }
 
-        GameParameters parameters = new GameParameters(numberPlayersInt, gridSizeInt, themeListText, checkBoxClicked, reflexionTimeInt);
+        Hourglass hourglass = null;
+        if (checkBoxClicked) {
+            hourglass = new Hourglass(reflexionTimeInt * 1000);
+        }
+        GameParameters parameters = new GameParameters(numberPlayersInt, gridSizeInt, themeListText, checkBoxClicked, reflexionTimeInt, hourglass);
         Game game = new Game(parameters);
         MasterModeGameView gameView = new MasterModeGameView(mainApp, game);
         mainApp.setSceneContent(gameView.create());

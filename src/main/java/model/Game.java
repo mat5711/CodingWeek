@@ -5,6 +5,7 @@ import common.GameParameters;
 import javax.smartcardio.Card;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.TimerTask;
 
 public class Game extends Observable {
     private int playingTeam;
@@ -24,6 +25,23 @@ public class Game extends Observable {
     private int currentHintCount;
 
 
+    /**
+     * S'il y a un temps limite, ce ne sera pas null
+     */
+    private Hourglass hourglass;
+
+
+
+    /**
+     * Indique de quel côté la partie est actuellement
+     */
+    private boolean isSpyTurn;
+
+    /**
+     * Vrai si (il y a un temps limite) & (le temps du tour actuel est écoulé)
+     */
+    private boolean isTimeElapsed;
+
     public Game(GameParameters parameters) {
         super();
         playingTeam = 1;
@@ -37,6 +55,9 @@ public class Game extends Observable {
 
         currentHint = null;
         currentHintCount = -1;
+
+        this.hourglass = parameters.getHourglass();
+        isSpyTurn = true;
     }
 
     public int getPlayingTeam() {
@@ -82,11 +103,27 @@ public class Game extends Observable {
         return grid;
     }
 
+    /**
+     * Quand c'est le tour des joueurs, on remet le sablier à 0
+     */
+    public void playerTurn() {
+        isSpyTurn = false;
+
+        TimerTask mainHourGlassTask = new TimerTask() {
+            @Override
+            public void run() {
+                isTimeElapsed = true; // a remplacer avec une autre logique
+                notifyObservers();
+            }
+        };
+        hourglass.start(mainHourGlassTask);
+    }
 
     /**
      * Quand c'est le tour de l'espion, les cartes sélectionnées passent de la couleur qu'elles doivent être
      */
     public void spyTurn() {
+        isSpyTurn = true;
         if (playedCards.isEmpty()) return;
         for (GameCard gameCard : playedCards) {
             //CardType currentTeam = playingTeam == 1 ? CardType.BLUE_AGENT : CardType.RED_AGENT;
@@ -108,6 +145,14 @@ public class Game extends Observable {
 
     public int getCurrentHintCount() {
         return currentHintCount;
+    }
+
+    public Hourglass getHourglass() {
+        return hourglass;
+    }
+
+    public Integer getReflexionTimeInt() {
+        return parameters.getReflexionTimeInt();
     }
 
 }

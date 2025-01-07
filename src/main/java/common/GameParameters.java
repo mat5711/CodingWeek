@@ -1,5 +1,7 @@
 package common;
 
+import model.Hourglass;
+
 public class GameParameters {
 
 
@@ -8,13 +10,15 @@ public class GameParameters {
     private String themeListText;
     private boolean checkBoxClicked;
     private Integer reflexionTimeInt;
+    private Hourglass hourglass;
 
-    public GameParameters(int numberPlayersInt, int gridSizeInt, String themeListText, boolean checkBoxClicked, Integer reflexionTimeInt) {
+    public GameParameters(int numberPlayersInt, int gridSizeInt, String themeListText, boolean checkBoxClicked, Integer reflexionTimeInt, Hourglass hourglass) {
         this.numberPlayersInt = numberPlayersInt;
         this.gridSizeInt = gridSizeInt;
         this.themeListText = themeListText;
         this.checkBoxClicked = checkBoxClicked;
         this.reflexionTimeInt = reflexionTimeInt;
+        this.hourglass = hourglass;
     }
 
     public int getNumberPlayersInt() {
@@ -35,5 +39,9 @@ public class GameParameters {
 
     public int getReflexionTimeInt() {
         return this.reflexionTimeInt;
+    }
+
+    public Hourglass getHourglass() {
+        return hourglass;
     }
 }

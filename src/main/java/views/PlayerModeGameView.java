@@ -5,14 +5,19 @@ import common.SceneLoader;
 import common.SubjectObserver;
 import controllers.PlayerModeGameController;
 import gameInterface.MainApp;
+import javafx.application.Platform;
 import javafx.scene.Parent;
 import javafx.scene.layout.GridPane;
 import model.Game;
 import model.GameCard;
+import model.Hourglass;
 import model.InterfaceConfiguration;
 import javafx.scene.control.Label;
 
 import java.util.List;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
 /**
  * Vue représentant la vue du jeu lorsque c'est au joueur qui doit trouver les mots à trouver
@@ -31,6 +36,12 @@ public class PlayerModeGameView implements SubjectObserver {
 
 
     /**
+     * Pour mettre à jour l'affichage du temps restant
+     */
+    private ScheduledExecutorService scheduler;
+
+
+    /**
      * Constructeur par défaut
      * @param mainApp L'application principale
      * @param game Le jeu
@@ -42,6 +53,12 @@ public class PlayerModeGameView implements SubjectObserver {
         game.addObserver(this);
 
         root = SceneLoader.loadFXML("playerModeGameView.fxml", new PlayerModeGameController(mainApp, game));
+
+        // Run every 0.5sec update() for the hourglass
+        scheduler = Executors.newScheduledThreadPool(1);
+
+        // Schedule the update method to run every 0.5 seconds
+        scheduler.scheduleAtFixedRate(this::update, 0, 500, TimeUnit.MILLISECONDS);
 
     }
 
@@ -87,6 +104,16 @@ public class PlayerModeGameView implements SubjectObserver {
         Label amountOfWordsLabel = (Label) root.lookup("#amountOfWords");
         hintLabel.setText(game.getCurrentHint());
         amountOfWordsLabel.setText(game.getCurrentHintCount() + "");
+
+        // mettre à jour l'affichage du temps restant
+        Hourglass hourglass = game.getHourglass();
+        if (hourglass != null) {
+            int timeRemaining = hourglass.getRemainingTime();
+            Label timeRemainingLabel = (Label) root.lookup("#timeRemaining");
+            Platform.runLater(() -> timeRemainingLabel.setText(timeRemaining + " sec"));
+            //System.out.println("time remaining: " + timeRemaining);
+
+        }
     }
 
     public Parent create() {

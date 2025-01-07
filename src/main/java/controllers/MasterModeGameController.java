@@ -65,6 +65,7 @@ public class MasterModeGameController {
             System.out.println("Indice: " + hintText + ", Nombre de mots: " + count);
             game.setCurrentHint(hintText, count);
             PlayerModeGameView playerModeGameView = new PlayerModeGameView(mainApp, game);
+            game.playerTurn();
             mainApp.setSceneContent(playerModeGameView.create());
             game.notifyObservers();
         });
