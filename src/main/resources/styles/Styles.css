@@ -156,3 +156,16 @@
     -fx-background-repeat: no-repeat;
     -fx-background-position: center center; /* Centre l'image */
 }
+
+#wordListEditor {
+
+    -fx-background-color: transparent;
+}
+
+#wordListPicker {
+    -fx-font-family: "Codename Coder Free 4F";
+    -fx-background-image: url("/image/background.png"); /* Assurez-vous que le chemin est correct */
+    -fx-background-size: cover;
+    -fx-background-repeat: no-repeat; /* Empêche la répétition de l'image */
+    -fx-background-position: center center; /* Centre l'image */
+}
