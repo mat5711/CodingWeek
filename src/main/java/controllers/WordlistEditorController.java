@@ -104,9 +104,14 @@ public class WordlistEditorController extends CollectionListEditorController{
         }
         else{
             updateTitle();
-            wordList.setItems(words);
-            wordList.saveCollection();
-            CollectionListManager.getInstance().loadAllCollectionLists();
+            if(CollectionListManager.getInstance().containCollectionListWithThisTitle(wordList.getTitle())){
+                showAlertInvalidTitle();
+            }
+            else{
+                wordList.setItems(words);
+                wordList.saveCollection();
+                CollectionListManager.getInstance().loadAllCollectionLists();
+            }
         }
     }
 

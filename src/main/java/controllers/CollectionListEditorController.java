@@ -3,6 +3,7 @@ package controllers;
 import gameInterface.MainApp;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
@@ -50,6 +51,19 @@ public abstract class CollectionListEditorController {
     void onBackButtonClicked(ActionEvent event) {
         CollectionPickerView collectionPickerView = new CollectionPickerView(mainApp);
         mainApp.setSceneContent(collectionPickerView.create());
+    }
+
+    /**
+     * Lance un pop-up d'alerte car un titre est incorrect lorsqu'on essaie de sauvegarder une collection
+     */
+    protected void showAlertInvalidTitle(){
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Titre incorrect");
+            alert.setHeaderText("Une collection avec le même titre existe déjà");
+            String content = "Impossible de sauvegarder la collection car le titre est invalide. En effet," +
+                    "une autre collection porte déjà ce titre.\n";
+            alert.setContentText(content);
+            alert.showAndWait();
     }
 
 }
