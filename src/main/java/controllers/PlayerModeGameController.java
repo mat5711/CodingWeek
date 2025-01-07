@@ -59,6 +59,9 @@ public class PlayerModeGameController {
     public void onEndTurnClicked() {
         System.out.println("PlayerModeGameController.onEndTurnClicked");
         isPrompting = true;
+        if (game.getHourglass() != null) {
+            game.getHourglass().pause();
+        }
         PopupUtil.showConfirmationDialog("Tour des espions", "Passer aux espions", "Confirmez lorsque les espions ont l'ordinateur en main.", confirmed -> {
 
             if (confirmed) {
@@ -71,6 +74,9 @@ public class PlayerModeGameController {
             }
         });
         isPrompting = false;
+        if (game.getHourglass() != null) {
+            game.getHourglass().resume();
+        }
     }
 
 

@@ -1,6 +1,5 @@
 package model;
 
-
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -9,7 +8,8 @@ public class Hourglass {
     private Timer timer;
     private boolean active;
     private long startTime;
-
+    private long remainingTime;
+    private TimerTask callback;
 
     /**
      * Constructeur pour initialiser le sablier avec une durée donnée.
@@ -20,8 +20,8 @@ public class Hourglass {
         this.duration = durationInMilliSeconds;
         this.timer = new Timer();
         this.active = false;
+        this.remainingTime = durationInMilliSeconds;
     }
-
 
     /**
      * Démarre le sablier avec un TimerTask qui sera appelé une fois que le
@@ -34,6 +34,7 @@ public class Hourglass {
             System.out.println("Le sablier est déjà actif !");
             return;
         }
+        this.callback = callback;
 
         active = true;
         startTime = System.currentTimeMillis();
@@ -46,9 +47,8 @@ public class Hourglass {
                     callback.run(); // Appel de la méthode de callback
                 }
             }
-        }, duration);
+        }, remainingTime);
     }
-
 
     public void stop() {
         if (active) {
@@ -56,7 +56,6 @@ public class Hourglass {
             active = false;
         }
     }
-
 
     public void pause() {
         if (active) {
@@ -67,19 +66,26 @@ public class Hourglass {
         }
     }
 
-    public void resume(TimerTask callback) {
+    public void resume() {
+        // Continue la dernière tâche
         if (!active && remainingTime > 0) {
+            timer = new Timer(); // Reinitialize the timer
             start(callback); // Redémarre le sablier avec le temps restant
         }
     }
 
-    public boolean isActive() {return active;}
+    public boolean isActive() {
+        return active;
+    }
 
+    public void setDuration(long durationInMilliSeconds) {
+        this.duration = durationInMilliSeconds;
+        this.remainingTime = durationInMilliSeconds;
+    }
 
-    public void setDuration(long durationInMilliSeconds) {this.duration = durationInMilliSeconds;}
-
-
-    public long getDuration() {return duration;}
+    public long getDuration() {
+        return duration;
+    }
 
     public Timer getTimer() {
         return timer;
@@ -87,9 +93,18 @@ public class Hourglass {
 
     public int getRemainingTime() {
         if (!active) {
-            return 0;
+            return (int) (remainingTime / 1000); // Return remaining time in seconds
         }
-        long elapsedTime = System.currentTimeMillis() - this.startTime;
-        return (int) ((duration - elapsedTime) / 1000); // Return remaining time in seconds
+        long elapsedTime = System.currentTimeMillis() - startTime;
+        return (int) ((remainingTime - elapsedTime) / 1000); // Return remaining time in seconds
+    }
+
+    public void reset() {
+        this.remainingTime = duration;
+        this.active = false;
+        this.startTime = 0;
+        this.timer.cancel();
+        this.timer = new Timer();
+
     }
 }

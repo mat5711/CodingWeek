@@ -63,6 +63,9 @@ public class MasterModeGameController {
     public void onPlayerTurnClicked() {
 
         isPrompting = true;
+        if (game.getHourglass() != null) {
+            game.getHourglass().pause();
+        }
         Optional<Pair<String, Integer>> result = PopupUtil.hintAndCountPopup(game.getPlayingTeam());
         result.ifPresent(hintAndCount -> {
             String hintText = hintAndCount.getKey();
@@ -75,6 +78,9 @@ public class MasterModeGameController {
             game.notifyObservers();
         });
         isPrompting = false;
+        if (game.getHourglass() != null) {
+            game.getHourglass().resume();
+        }
     }
 
     @FXML
