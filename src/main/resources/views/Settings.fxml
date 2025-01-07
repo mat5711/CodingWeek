@@ -14,7 +14,7 @@
    <top>
       <ToolBar prefHeight="40.0" prefWidth="200.0" BorderPane.alignment="CENTER">
         <items>
-          <Button fx:id="previousPageButton" mnemonicParsing="false" onAction="#onPreviousPage" text="&lt;-" />
+          <Button fx:id="previousPageButton" mnemonicParsing="false" onAction="#onPreviousPage" text="&lt;" />
             <Button fx:id="exitButton" mnemonicParsing="false" onAction="#onExit" text="Quitter" />
         </items>
       </ToolBar>
@@ -34,10 +34,10 @@
                   <TextField fx:id="gridSize" onAction="#onGridSize" prefHeight="17.0" prefWidth="46.0" />
                </children>
             </HBox>
-            <HBox prefHeight="61.0" prefWidth="600.0" alignment="CENTER" BorderPane.alignment="CENTER">
+            <HBox prefHeight="61.0" prefWidth="1000.0" alignment="CENTER" BorderPane.alignment="CENTER">
                <children>
                   <Label text="Choix du thème : " />
-                  <ComboBox fx:id="themeList" onAction="#onThemeList" prefHeight="18.0" prefWidth="80.0" />
+                  <ComboBox fx:id="themeList" onAction="#onThemeList" prefHeight="18.0" prefWidth="120.0" />
                </children>
             </HBox>
             <HBox prefHeight="59.0" prefWidth="600.0" alignment="CENTER" BorderPane.alignment="CENTER">

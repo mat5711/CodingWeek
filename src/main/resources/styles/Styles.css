@@ -28,6 +28,110 @@
 
 }
 
+
+.text-field {
+    -fx-background-color: transparent;
+    -fx-border-color: rgb(241, 240, 226, 0.3);
+    -fx-text-fill: #f1f0e2;
+    -fx-border-width: 2px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 8px;
+    -fx-padding: 5px;
+}
+
+.text-field:focused {
+    -fx-border-color: rgb(241, 240, 226, 0.7);
+    //-fx-background-color: rgba(255, 255, 255, 0.2); /* Fond semi-transparent */
+    -fx-background-insets: 2; /* Décale le fond pour ne pas dépasser sur la bordure */
+}
+
+
+.combo-box:focused {
+    -fx-border-color: rgb(241, 240, 226, 0.7);
+}
+
+.combo-box {
+    -fx-background-color: transparent;
+    -fx-border-color: rgb(241, 240, 226, 0.3);
+    -fx-text-fill: #f1f0e2;
+    -fx-border-width: 2px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 5px;
+}
+
+/* Style pour les cellules dans la liste déroulante */
+.combo-box .list-cell {
+    -fx-text-fill: #f1f0e2;
+    -fx-background-color: rgb(157,0,0) ;
+}
+
+.combo-box .button-cell {
+    -fx-text-fill:#f1f0e2;
+    -fx-background-color: transparent;
+}
+
+.combo-box .arrow{
+    -fx-background-color:#f1f0e2;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.check-box {
+    -fx-padding: 5px;
+}
+
+.check-box .box {
+    -fx-background-color: transparent;
+    -fx-border-color: rgb(241, 240, 226, 0.3);
+    -fx-border-width: 2px;
+    -fx-border-radius: 100px;
+    -fx-background-radius: 100px;
+    -fx-padding: 2px;
+}
+
+.check-box:hover .box {
+    -fx-border-color: rgb(241, 240, 226, 0.6);
+}
+
+
+.check-box .mark {
+    -fx-shape: "M 0 0 h 0 v 0 h 0 z";
+}
+
+
+.check-box:selected .box {
+    -fx-background-color: rgb(241, 240, 226, 0.7);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #mainMenu{
     -fx-font-family: "Codename Coder Free 4F";
     -fx-background-image: url("/image/background.png"); /* Assurez-vous que le chemin est correct */
@@ -50,5 +154,18 @@
     -fx-background-image: url("/image/background.png");
     -fx-background-size: cover;
     -fx-background-repeat: no-repeat;
+    -fx-background-position: center center; /* Centre l'image */
+}
+
+#wordListEditor {
+
+    -fx-background-color: transparent;
+}
+
+#wordListPicker {
+    -fx-font-family: "Codename Coder Free 4F";
+    -fx-background-image: url("/image/background.png"); /* Assurez-vous que le chemin est correct */
+    -fx-background-size: cover;
+    -fx-background-repeat: no-repeat; /* Empêche la répétition de l'image */
     -fx-background-position: center center; /* Centre l'image */
 }
