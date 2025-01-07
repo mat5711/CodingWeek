@@ -29,7 +29,7 @@ public class CollectionListManager extends Observable {
      */
     private CollectionListManager() {
         collectionLists = new ArrayList<>();
-        loadAllSavedWordlists();
+        loadAllCollectionLists();
         notifyObservers();
     }
 
@@ -82,7 +82,6 @@ public class CollectionListManager extends Observable {
      * dans le WordListManager
      */
     public void loadAllSavedImageLists(){
-        collectionLists.clear();
         File wordlistDirectory = new File("src/main/resources/imagelists/");
         File[] files = wordlistDirectory.listFiles();
         for (File file : files) {

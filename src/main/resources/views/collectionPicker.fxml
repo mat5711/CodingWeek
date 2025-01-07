@@ -23,7 +23,8 @@
                           <children>
                               <VBox alignment="TOP_CENTER" prefHeight="398.0" prefWidth="349.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                                   <children>
-                                      <Button mnemonicParsing="false" onAction="#onNewListClicked" text="Nouvelle liste" />
+                                      <Button mnemonicParsing="false" onAction="#onNewWordListClicked" text="Nouvelle liste de mots" />
+                                      <Button mnemonicParsing="false" onAction="#onNewImageListClicked" text="Nouvelle liste d'images" />
                                       <Button disable="false" mnemonicParsing="false" onAction="#onDeleteListClicked" text="Supprimer liste sélectionnée" />
                                       <Button disable="false" mnemonicParsing="false" onAction="#onEditListClicked" text="Editer liste sélectionnée" />
                                   </children>

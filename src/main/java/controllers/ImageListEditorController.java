@@ -139,7 +139,7 @@ public class ImageListEditorController extends CollectionListEditorController {
             updateTitle();
             imageList.setItems(filePaths);
             imageList.saveCollection();
-            CollectionListManager.getInstance().loadAllSavedWordlists();
+            CollectionListManager.getInstance().loadAllCollectionLists();
         }
     }
 
@@ -167,10 +167,10 @@ public class ImageListEditorController extends CollectionListEditorController {
 
     @FXML
     void onBackButtonClicked(ActionEvent event) {
-        if (PopupUtil.sureToContinue()) {
+        //if (PopupUtil.sureToContinue()) {
             CollectionPickerView collectionPickerView = new CollectionPickerView(mainApp);
             mainApp.setSceneContent(collectionPickerView.create());
-        }
+        //}
 
     }
 }

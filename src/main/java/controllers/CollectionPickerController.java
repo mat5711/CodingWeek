@@ -5,6 +5,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.ListView;
 import model.CollectionList;
+import model.ImageList;
 import model.WordList;
 import utils.CollectionListManager;
 import views.ImageListEditorView;
@@ -84,9 +85,14 @@ public class CollectionPickerController {
     }
 
     @FXML
-    void onNewListClicked(ActionEvent event) {
+    void onNewWordListClicked(ActionEvent event) {
         WordlistEditorView wordlistEditorView = new WordlistEditorView(mainApp);
-
         mainApp.setSceneContent(wordlistEditorView.create());
+    }
+
+    @FXML
+    void onNewImageListClicked(ActionEvent event) {
+        ImageListEditorView imageListEditorView = new ImageListEditorView(mainApp);
+        mainApp.setSceneContent(imageListEditorView.create());
     }
 }

@@ -24,10 +24,9 @@ public class CollectionPickerView implements SubjectObserver {
 
     public void update() {
         System.out.println("CollectionPickerView.update");
-        // get the listview
-        ListView<String> wordlistNamesListView = (ListView<String>) root.lookup("#collectionNamesListView");
-        wordlistNamesListView.getItems().clear();
-        wordlistNamesListView.getItems().addAll(CollectionListManager.getInstance().getTitles());
+        ListView<String> collectionlistNamesListView = (ListView<String>) root.lookup("#collectionNamesListView");
+        collectionlistNamesListView.getItems().clear();
+        collectionlistNamesListView.getItems().addAll(CollectionListManager.getInstance().getTitles());
     }
 
     public Parent create() {

@@ -47,6 +47,7 @@ public class ImageListEditorView implements SubjectObserver {
      */
     public ImageListEditorView(MainApp mainApp, CollectionList collection){
         collectionListManager.addObserver(this);
+        imageList = (ImageList) collection;
         root = SceneLoader.loadFXML("collectionListEditor.fxml", new ImageListEditorController(mainApp, imageList));
     }
 

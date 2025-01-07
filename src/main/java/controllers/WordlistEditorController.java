@@ -127,7 +127,7 @@ public class WordlistEditorController extends CollectionListEditorController{
             updateTitle();
             wordList.setItems(words);
             wordList.saveCollection();
-            CollectionListManager.getInstance().loadAllSavedWordlists();
+            CollectionListManager.getInstance().loadAllCollectionLists();
         }
     }
 
