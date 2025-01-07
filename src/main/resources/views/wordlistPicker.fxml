@@ -38,7 +38,7 @@
    <top>
       <ToolBar prefHeight="30.0" prefWidth="421.0" BorderPane.alignment="CENTER">
         <items>
-          <Button mnemonicParsing="false" onAction="#onPreviousPage" text="&lt;-" />
+          <Button mnemonicParsing="false" onAction="#onPreviousPage" text="&lt;" />
             <Button mnemonicParsing="false" onAction="#onExit" text="Quitter" />
         </items>
       </ToolBar>
