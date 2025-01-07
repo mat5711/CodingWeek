@@ -61,7 +61,8 @@ public class WordListManager extends Observable {
      * Charge toutes les wordlists sauvegardées dans le dossier src/main/resources/wordlists
      * dans le WordListManager
      */
-    private void loadAllSavedWordlists(){
+    public void loadAllSavedWordlists(){
+        wordlists.clear();
         File wordlistDirectory = new File("src/main/resources/wordlists/");
         File[] files = wordlistDirectory.listFiles();
         for (File file : files) {
@@ -88,12 +89,27 @@ public class WordListManager extends Observable {
     }
 
     /**
+     * Vérifie si il existe une liste avec ce titre dans le WordListManager
+     * @param title Le titre que l'on veut vérifier
+     * @return Vrai si une liste avec ce nom existe déjà, faux sinon
+     */
+    public boolean containWordListWithThisTitle(String title){
+        for(WordList wordlist : wordlists){
+            if(wordlist.getTitle().equals(title)){
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
      * Ajoute une nouvelle wordlist dans la liste de wordlists
      * @param title Nom de la nouvelle wordlist
      * @throw IllegalArgumentException S'il existe déjà une wordlsit avec ce nom.
      */
     public void addWordlist(String title){
-        if(!wordlists.contains(title)){
+        if(!containWordListWithThisTitle(title)){
+            System.out.println("Blablabla");
             wordlists.add(new WordList(title));
             notifyObservers();
         }
@@ -108,7 +124,7 @@ public class WordListManager extends Observable {
      * @param words Les mots initiaux de la nouvelle wordlist
      */
     public void addWordlist(String title, List<String> words){
-        if(!wordlists.contains(title)){
+        if(!containWordListWithThisTitle(title)){
             wordlists.add(new WordList(title,words));
             notifyObservers();
         }
@@ -135,8 +151,8 @@ public class WordListManager extends Observable {
      * @throw IllegalArgumentException Si aucune wordlist ne correspond au titre donné en paramètre
      */
     public WordList getWordList(String title){
-        if(!wordlists.contains(title)){
-            throw new IllegalArgumentException("Il n'y a pas de wordlist avec ce titre.");
+        if(!containWordListWithThisTitle(title)){
+            throw new IllegalArgumentException("Il n'y a pas de wordlist avec ce titre: " + title + ".");
         }
         else{
             for(WordList wl : wordlists){
@@ -210,7 +226,7 @@ public class WordListManager extends Observable {
      * fait pas partie de la liste
      */
     public void removeWordlist(String title){
-        if(wordlists.contains(title)){
+        if(containWordListWithThisTitle(title)){
             for(WordList wl : wordlists){
                 if(wl.getTitle().equals(title)){
                     wordlists.remove(wl);
@@ -220,6 +236,19 @@ public class WordListManager extends Observable {
         }
         else{
             throw new IllegalArgumentException("La wordlist que l'on essaye de supprimer n'existe pas.");
+        }
+    }
+
+    /**
+     * Permet de retirer une wordlist du WordListManager
+     * @param wordlist La wordlist que l'on veut supprimer
+     */
+    public void removeWordlist(WordList wordlist){
+        if(wordlists.contains(wordlist)){
+            wordlists.remove(wordlist);
+        }
+        else{
+            throw new IllegalArgumentException("La wordlist que l'on veut supprimé n'existe pas.");
         }
     }
 
@@ -245,7 +274,7 @@ public class WordListManager extends Observable {
     public void deleteWordList(WordList wordlist){
         if(wordlists.contains(wordlist)){
             WordListManager.getInstance().getWordList(wordlist.getTitle());
-            removeWordlist(wordlist.getTitle());
+            removeWordlist(wordlist);
             File file = new File("src/main/resources/wordlists/" + wordlist.getTitle() + ".json");
             if(file.exists()){
                 if(!file.delete()){

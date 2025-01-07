@@ -8,10 +8,13 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.event.ActionEvent;
+import javafx.stage.FileChooser;
+import javafx.stage.Stage;
 import model.WordList;
 import utils.WordListManager;
 import views.WordlistPickerView;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -26,21 +29,31 @@ public class WordlistEditorController {
     private MainApp mainApp;
     private WordList wordList;
 
-    public WordlistEditorController(MainApp mainApp, WordList wordList) {
-        this.mainApp = mainApp;
-        this.wordList = wordList;
-        if(titleField != null) {
-            wordList.setTitle(titleField.getText());
-        }
-        WordListManager.getInstance().addWordlist(wordList);
-    }
-
-
     @FXML
     private ListView<TextField> wordListListView;
 
     @FXML
     private TextField titleField;
+
+    @FXML
+    private Label amountOfWordsLabel;
+
+    public WordlistEditorController(MainApp mainApp, WordList wordList) {
+        this.mainApp = mainApp;
+        this.wordList = wordList;
+        updateTitle();
+        WordListManager.getInstance().addWordlist(wordList);
+    }
+
+    /**
+     * Met à jour le titre selon ce qui est dans le TextField correspondant
+     */
+    private void updateTitle(){
+        if(titleField != null) {
+            wordList.setTitle(titleField.getText());
+            titleField.setText(wordList.getTitle());
+        }
+    }
 
     @FXML
     public void initialize() {
@@ -49,10 +62,9 @@ public class WordlistEditorController {
             TextField textField = new TextField(word);
             wordListListView.getItems().add(textField);
         }
+        titleField.setText(wordList.getTitle());
+        amountOfWordsLabel.setText(wordListListView.getItems().size() + " words");
     }
-
-    @FXML
-    private Label amountOfWordsLabel;
 
 
     /**
@@ -63,22 +75,47 @@ public class WordlistEditorController {
     void onAddButtonClicked(ActionEvent event) {
         TextField textField = new TextField();
         wordListListView.getItems().add(textField);
+        amountOfWordsLabel.setText(wordListListView.getItems().size() + " words");
     }
 
     @FXML
     void onExportButtonClicked(ActionEvent event) {
-        wordList.saveWordList();
+        updateTitle();
+        Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Sauvegarder un fichier");
+        fileChooser.getExtensionFilters().addAll(
+                new FileChooser.ExtensionFilter("Fichiers json", "*.json")
+        );
+        fileChooser.setInitialFileName(wordList.getTitle()+".json");
+        File fileToSave = fileChooser.showSaveDialog(stage);
+        if (fileToSave != null) {
+            wordList.saveWordListInDirectory(fileToSave.getPath());
+        }
     }
 
     @FXML
     void onImportButtonClicked(ActionEvent event) {
-
+        Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Importer une wordlist");
+        fileChooser.getExtensionFilters().addAll(
+                new FileChooser.ExtensionFilter("Fichiers JSON", "*.json")
+        );
+        File selectedFile = fileChooser.showOpenDialog(stage);
+        if(selectedFile != null) {
+            WordList wl = WordList.loadWordList(selectedFile.getPath());
+            WordListManager.getInstance().addWordlist(wl);
+            wordList = wl;
+            initialize();
+        }
     }
 
     @FXML
     void onRemoveButtonClicked(ActionEvent event) {
         TextField selectedTextField = wordListListView.getSelectionModel().getSelectedItem();
         wordListListView.getItems().remove(selectedTextField);
+        amountOfWordsLabel.setText(wordListListView.getItems().size() + " words");
     }
 
     @FXML
@@ -96,9 +133,10 @@ public class WordlistEditorController {
             showInvalidWordAlert(invalidWords);
         }
         else{
-            wordList.setTitle(titleField.getText());
+            updateTitle();
             wordList.setWords(words);
-            WordListManager.getInstance().updateWordList(wordList);
+            wordList.saveWordList();
+            WordListManager.getInstance().loadAllSavedWordlists();
         }
     }
 

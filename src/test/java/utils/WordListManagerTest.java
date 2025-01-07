@@ -15,7 +15,7 @@ class WordListManagerTest {
     @BeforeEach
     void setUp() {
         wordListManager = WordListManager.getInstance();
-        wordListManager.clearWordlists();
+        wordListManager.getWordlists().clear();
         wordListManager.loadAllSavedWordlistsTest();
     }
 
