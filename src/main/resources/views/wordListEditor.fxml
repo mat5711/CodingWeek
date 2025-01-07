@@ -33,9 +33,9 @@
                     <children>
                         <VBox alignment="TOP_CENTER" prefHeight="398.0" prefWidth="349.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                             <children>
-                                <TextField onAction="#onTitleModified" promptText="Insérer titre de liste" />
-                                <Button mnemonicParsing="false" onAction="#onImportButtonClicked" text="Importer depuis un fichier texte" />
-                                <Button mnemonicParsing="false" onAction="#onExportButtonClicked" text="Exporter vers un fichier texte" />
+                                <TextField fx:id="titleField" onAction="#onTitleModified" promptText="Insérer titre de liste" />
+                                <Button mnemonicParsing="false" onAction="#onImportButtonClicked" text="Importer depuis un fichier JSON" />
+                                <Button mnemonicParsing="false" onAction="#onExportButtonClicked" text="Exporter vers un fichier JSON" />
                                 <Button mnemonicParsing="false" onAction="#onSaveButtonClicked" text="Sauvegarder" />
                         <Button mnemonicParsing="false" onAction="#onBackButtonClicked" text="Retour" />
                                 <HBox>

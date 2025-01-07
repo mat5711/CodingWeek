@@ -17,6 +17,6 @@ public class PopupUtil {
     }
 
     public static  boolean sureToContinue() {
-        return showConfirmationDialog("Confirmation", "Are you sure?", "Do you want to continue? Unsaved data will be lost.");
+        return showConfirmationDialog("Confirmation", "Êtes-vous sûr ?", "Voulez-vous continuer ? Les données non sauvegardées seront perdues.");
     }
 }

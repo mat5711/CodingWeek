@@ -28,9 +28,11 @@ public class WordlistPickerController {
 
     @FXML
     public void initialize() {
+        wordlistNamesListView.getItems().clear();
         for (String word : WordListManager.getInstance().getTitles()) {
             wordlistNamesListView.getItems().add(word);
         }
+        wordlistNamesListView.getSelectionModel().selectFirst();
     }
 
     @FXML

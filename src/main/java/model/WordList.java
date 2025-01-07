@@ -124,6 +124,22 @@ public class WordList {
     }
 
     /**
+     * Sauvegarde la wordlist dans le dossier passé en paramètre au format JSON
+     */
+    public void saveWordListInDirectory(String filepath){
+        Gson gson = new GsonBuilder().setPrettyPrinting().create();
+        Map<String, Object> wordListData = new HashMap<>();
+        wordListData.put("title", title);
+        wordListData.put("words", words);
+        try (FileWriter writer = new FileWriter(filepath)) {
+            gson.toJson(wordListData,writer);
+            System.out.println("Wordlist sauvegardée avec succès dans 'wordlist.json'.");
+        } catch (IOException e) {
+            System.err.println("Erreur lors de la sauvegarde de la wordlist : " + e.getMessage());
+        }
+    }
+
+    /**
      * Sauvegarde la wordlist dans le dossier /resources/wordlistsTests au format JSON
      */
     public void saveWordListTest(){
@@ -154,5 +170,14 @@ public class WordList {
             System.err.println("Erreur lors du chargement de la wordlist : " + e.getMessage());
             return null;
         }
+    }
+
+    /**
+     * Change l'ensemble des mots de la wordlist
+     * @param words Le nouvel ensemble de mots de la wordlist
+     */
+    public void setWords(List<String> words) {
+        this.words.clear();
+        this.words = words;
     }
 }
