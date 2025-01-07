@@ -82,16 +82,12 @@ public class PlayerModeGameController {
         if (gameOver != null) {
             // finito
 
-            String message;
-            if (gameOver.isDraw()) {
-                message = "Match nul !";
-            } else {
-                message = "L'équipe " + gameOver.winningTeam().getId() + " a gagné !";
-            }
-            PopupUtil.showConfirmationDialog("Fin de partie", message, "Confirmez lorsque vous avez terminé.", confirmed -> {
+
+            PopupUtil.showConfirmationDialog("Fin de partie", gameOver.message(), "Confirmez lorsque vous avez terminé.", confirmed -> {
                 if (confirmed) {
                     System.out.println("PlayerModeGameController.onEndTurnClicked and checked");
                     mainApp.setSceneContent(views.MainMenuView.create(mainApp));
+                    game.notifyObservers();
                 }
             });
             return;

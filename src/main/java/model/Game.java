@@ -215,7 +215,7 @@ public class Game extends Observable {
         return isTimeElapsed;
     }
 
-    public record GameOverResult(Team winningTeam, boolean isDraw) {}
+    public record GameOverResult(Team winningTeam, boolean isDraw, String message) {}
     /**
      * Permet de savoir l'état de fin de la partie selon les règles suivantes :
      * - Si la carte assassin est retournée, l'équipe qui NE L'A PAS retournée gagne
@@ -228,24 +228,25 @@ public class Game extends Observable {
         int remainingStackCardsBlue = blueTeam.getAmountOfCards() - grid.getCardByTeam(blueTeam).size();
         int remainingStackCardsRed = redTeam.getAmountOfCards() - grid.getCardByTeam(redTeam).size();
 
-        int wellPlacedBlue = grid.getRevealedCards(CardType.BLUE_AGENT).size();
-        int wellPlacedRed = grid.getRevealedCards(CardType.RED_AGENT).size();
+        int revealedBlue = grid.getRevealedCards(CardType.BLUE_AGENT).size();
+        int revealedRed = grid.getRevealedCards(CardType.RED_AGENT).size();
+
+        boolean isAssassinPresent = grid.getCardByType(CardType.ASSASSIN).size() > 0;
 
 
-
-        if (grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen() != null) {
+        if (isAssassinPresent && grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen() != null) {
             System.out.println("Game.isGameOver: assassin = " + grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen());
-            return grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen() == 1 ? new GameOverResult(redTeam, false) : new GameOverResult(blueTeam, false);
-        } else if (grid.getRevealedCards(CardType.BLUE_AGENT).size() == grid.getBlueAgents()) {
-            return new GameOverResult(blueTeam, false);
-        } else if (grid.getRevealedCards(CardType.BLUE_AGENT).size() == grid.getRedAgents()) {
-            return new GameOverResult(redTeam, false);
+            return grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen() == 1 ? new GameOverResult(redTeam, false, "L'assassin a eu raison de l'équipe " + blueTeam.getId()) : new GameOverResult(blueTeam, false, "L'assassin a eu raison de l'équipe " + redTeam.getId());
+        } else if (revealedBlue == grid.getBlueAgents()) {
+            return new GameOverResult(blueTeam, false, "L'équipe " + blueTeam.getId() + " a trouvé tous ses mots !");
+        } else if (revealedRed == grid.getRedAgents()) {
+            return new GameOverResult(redTeam, false, "L'équipe " + redTeam.getId() + " a trouvé tous ses mots !");
         } else if (remainingStackCardsRed <= 0 && remainingStackCardsBlue <= 0) {
-            if (wellPlacedBlue == wellPlacedRed) {
-                return new GameOverResult(null, true);
+            if (revealedBlue == revealedRed) {
+                return new GameOverResult(null, true, "Match nul ! (Plus personne ne peut jouer, et autant de cartes ont été révélées ce chaque côté)");
 
             } else {
-                return wellPlacedBlue > wellPlacedRed ? new GameOverResult(blueTeam, false) : new GameOverResult(redTeam, false);
+                return revealedBlue > revealedRed ? new GameOverResult(blueTeam, false, "Plus personne ne peut jouer, mais l'équipe " + blueTeam.getId() + " a plus de cartes révélées !") : new GameOverResult(redTeam, false, "Plus personne ne peut jouer, mais l'équipe " + redTeam.getId() + " a plus de cartes révélées !");
             }
         }
         //    return 2;
