@@ -4,6 +4,14 @@
 
 Les instructions sur l'organisation et les attendus de la semaine se trouve dans le fichier [INSTRUCTIONS.md](./INSTRUCTIONS.md).
 
+# Avancement
+
+- [x] **Jour 1** : Création de la structure du projet. Prise en main du jeu et de ses règles. Première ébauche du jeu fonctionnelle sans la fin du jeu. Système de menu opérationnel (settings du jeu, sauvegarde des listes)
+- [x] **Jour 2** : Jeu fonctionnel (mode normal). Stylisation en cours. Mode de jeu images (avec liste d'images customisables) en cours.
+- [ ] **Jour 3** : Sauvegarde des parties. Statistiques des parties. Mode de jeu images. Mode de jeu blitz. Style.
+- [ ] **Jour 4** : Création IA
+- [ ] **Jour 5** :
+
 # Utilisation
 
 Pour compiler et lancer le projet, il suffit de lancer la commande suivante :
@@ -17,7 +25,7 @@ Depuis le dossier racine du projet.
 Pour lancer le jar : 
 
 ```bash
-java -jar --module-path $PATH_TO_JAVAFX_SDK/lib --add-modules javafx.controls,javafx.fxml build/libs/grp03.jar
+java -jar --module-path $PATH_TO_JAVAFX_SDK/lib --add-modules javafx.controls,javafx.fxml release/grp03.jar
 ```
 # Auteurs
 
