@@ -1,9 +1,12 @@
 package model;
 
+import java.io.Serializable;
 import java.util.Timer;
 import java.util.TimerTask;
 
-public class Hourglass {
+public class Hourglass implements Serializable {
+    private static final long serialVersionUID = 5L;
+
     private long duration; // Durée du sablier en millisecondes
     private Timer timer;
     private boolean active;

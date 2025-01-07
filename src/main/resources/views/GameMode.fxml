@@ -20,6 +20,7 @@
                 <Button fx:id="normalMode" mnemonicParsing="false" onAction="#onNormalMode" prefHeight="40.0" prefWidth="150.0" text="Normal" />
                 <Button fx:id="blitzMode" mnemonicParsing="false" onAction="#onBlitzMode" prefHeight="35.0" prefWidth="152.0" text="Blitz" />
             <Button fx:id="soloMode" mnemonicParsing="false" onAction="#onSoloMode" prefHeight="30.0" prefWidth="149.0" text="Solo" />
+            <Button fx:id="loadGame" mnemonicParsing="false" onAction="#onLoadGame" prefHeight="30.0" prefWidth="149.0" text="Charger une partie" />
             </children>
         </VBox>
     </center>

@@ -1,10 +1,13 @@
 package model;
 
 import javax.smartcardio.Card;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Team {
+public class Team implements Serializable {
+    private static final long serialVersionUID = 2L;
+
     private String name;
     private CardType teamColor;
     private List<Player> players;
@@ -36,20 +39,30 @@ public class Team {
 
     /**
      * Crée une team basique fonctionnelle
+     *
      * @param teamColor
      */
     public Team(CardType teamColor) {
-        this("Default", new ArrayList<>(List.of(new Player("NoName",true))), teamColor);
+        this("Default", new ArrayList<>(List.of(new Player("NoName", true))), teamColor);
     }
 
     public void setAmountOfCards(int amountOfCards) {
         this.amountOfCards = amountOfCards;
     }
 
-    public List<Player> getPlayers() {return players;}
+    public List<Player> getPlayers() {
+        return players;
+    }
 
-    public int getId() {return id;}
-    public CardType getTeamColor() {return teamColor;}
+    public int getId() {
+        return id;
+    }
 
-    public int getAmountOfCards() {return amountOfCards;}
+    public CardType getTeamColor() {
+        return teamColor;
+    }
+
+    public int getAmountOfCards() {
+        return amountOfCards;
+    }
 }
