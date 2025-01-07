@@ -9,10 +9,7 @@ import gameInterface.MainApp;
 import javafx.application.Platform;
 import javafx.scene.Parent;
 import javafx.scene.layout.GridPane;
-import model.Game;
-import model.GameCard;
-import model.Hourglass;
-import model.InterfaceConfiguration;
+import model.*;
 import javafx.scene.control.Label;
 
 import java.util.List;
@@ -79,11 +76,16 @@ public class PlayerModeGameView implements SubjectObserver {
         }
 
         // check fin de jeu
-        Integer gameOver = game.isGameOver();
+        Game.GameOverResult gameOver = game.isGameOver();
         if (gameOver != null) {
             scheduler.shutdown();
             // finito
-            String message = "L'équipe " + gameOver + " a gagné !";
+            String message;
+            if (gameOver.isDraw()) {
+                message = "Match nul !";
+            } else {
+                message = "L'équipe " + gameOver.winningTeam().getId() + " a gagné !";
+            }
             PopupUtil.showConfirmationDialog("Fin de partie", message, "Confirmez lorsque vous avez terminé.", confirmed -> {
                 if (confirmed) {
                     System.out.println("PlayerModeGameController.onEndTurnClicked and checked");
@@ -132,7 +134,7 @@ public class PlayerModeGameView implements SubjectObserver {
         // si temps écoulé
         if (game.isTimeElapsed()) {
             playerModeGameController.onEndTurnClicked();
-            PopupUtil.informTimeElapsed("Temps écoulé, c'est maintenant à l'équipe " + game.getPlayingTeam() + " de jouer");
+            PopupUtil.informTimeElapsed("Temps écoulé, c'est maintenant à l'équipe " + game.getPlayingTeam().getId() + " de jouer");
             // stop the scheduler
             scheduler.shutdown();
         }

@@ -47,15 +47,16 @@ public class GameCard {
      * - Assassin : -1
      * - Bonne équipe : 1 ou 2
      * - Mauvaise équipe : null
-     * @param playingTeam
+     * @param playingTeam l'équipe courante. Permet de savoir si la carte est de la bonne couleur
      */
-    public Integer verify(int playingTeam) {
-        if (isChosen == null) { isChosen = playingTeam; }
+    public Integer verify(Team playingTeam) {
+
+        if (isChosen == null) { isChosen = playingTeam.getId(); }
         if (cardType == CardType.ASSASSIN) {
             return -1;
-        } else if (cardType == CardType.BLUE_AGENT && playingTeam == 1) {
+        } else if (cardType == CardType.BLUE_AGENT && playingTeam.getTeamColor() == CardType.BLUE_AGENT) {
             return 1;
-        } else if (cardType == CardType.RED_AGENT && playingTeam == 2) {
+        } else if (cardType == CardType.RED_AGENT && playingTeam.getTeamColor() == CardType.RED_AGENT) {
             return 2;
         } else {
             return null;

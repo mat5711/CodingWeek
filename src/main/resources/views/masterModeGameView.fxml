@@ -1,28 +1,90 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToolBar?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <left>
-      <VBox BorderPane.alignment="CENTER">
+      <VBox prefHeight="362.0" prefWidth="104.0" BorderPane.alignment="CENTER">
          <children>
-            <ImageView fx:id="hourglassImageView" fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" />
-            <Label fx:id="timeRemaining" />
+            <VBox>
+               <children>
+                  <Label text="Equipe 1" />
+                  <HBox prefHeight="100.0" prefWidth="200.0">
+                     <children>
+                        <Label text="Cartes à poser" />
+                        <Label fx:id="amountStackCard1" />
+                     </children>
+                  </HBox>
+                  <HBox prefHeight="100.0" prefWidth="200.0">
+                     <children>
+                        <Label text="Cartes trouvées" />
+                        <Label fx:id="amountFoundCards1" />
+                     </children>
+                  </HBox>
+                  <HBox prefHeight="100.0" prefWidth="200.0">
+                     <children>
+                        <Label text="Cartes restantes" />
+                        <Label fx:id="amountRemainingCards1" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            <Separator />
+            <VBox>
+               <children>
+                  <Label text="Equipe 2" />
+                  <HBox prefHeight="100.0" prefWidth="200.0">
+                     <children>
+                        <Label text="Cartes à poser" />
+                        <Label fx:id="amountStackCard2" />
+                     </children>
+                  </HBox>
+                  <HBox prefHeight="100.0" prefWidth="200.0">
+                     <children>
+                        <Label text="Cartes trouvées" />
+                        <Label fx:id="amountFoundCards2" />
+                     </children>
+                  </HBox>
+                  <HBox prefHeight="100.0" prefWidth="200.0">
+                     <children>
+                        <Label text="Cartes restantes" />
+                        <Label fx:id="amountRemainingCards2" />
+                     </children>
+                  </HBox>
+                  <Separator />
+               </children>
+            </VBox>
+            <VBox prefHeight="168.0" prefWidth="115.0">
+               <children>
+                  <ImageView fx:id="hourglassImageView" fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" />
+                  <Label fx:id="timeRemaining" />
+               </children>
+            </VBox>
          </children>
       </VBox>
    </left>
    <center>
       <AnchorPane fx:id="mainPane" BorderPane.alignment="CENTER" />
    </center>
-   <right>
-      <Button mnemonicParsing="false" onAction="#onPlayerTurnClicked" text="Passer aux joueurs" BorderPane.alignment="CENTER" />
-   </right>
    <bottom>
-      <Button mnemonicParsing="false" onAction="#onDisplayKeyClicked" text="Afficher la carte clé" BorderPane.alignment="CENTER" />
+      <ToolBar BorderPane.alignment="CENTER">
+         <items>
+            <Button mnemonicParsing="false" onAction="#onDisplayKeyClicked" text="Afficher la carte clé" />
+            <Separator orientation="VERTICAL" />
+            <TextField fx:id="hintToSend" promptText="L'indice à envoyer" />
+            <ComboBox fx:id="countToSend" prefWidth="150.0" promptText="Nombre de mots" />
+            <Button fx:id="sendToPlayers" mnemonicParsing="false" onAction="#onPlayerTurnClicked" text="Envoyer" />
+         </items>
+      </ToolBar>
    </bottom>
 </BorderPane>

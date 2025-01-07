@@ -5,9 +5,12 @@ public class Player {
     private boolean isSpymaster;
     private Team team;
 
-    public Player(String name, boolean isSpymaster, Team team) {
+    public Player(String name, boolean isSpymaster) {
         this.name = name;
         this.isSpymaster = isSpymaster;
+    }
+
+    public void setTeam(Team team) {
         this.team = team;
     }
 

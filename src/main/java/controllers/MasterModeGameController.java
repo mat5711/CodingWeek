@@ -42,6 +42,15 @@ public class MasterModeGameController {
     AnchorPane mainPane;
 
     @FXML
+    TextField hintToSend;
+
+    @FXML
+    ComboBox<Integer> countToSend;
+
+    @FXML
+    Button sendToPlayersButton;
+
+    @FXML
     public void initialize() {
         hourglassImageView.setImage(new Image(getClass().getResource("/assets/sablier.jpg").toString()));
 
@@ -82,6 +91,12 @@ public class MasterModeGameController {
                 }
             }
         }
+
+        // Fill combo box with numbers from 1 to max grid size
+        for (int i = 1; i <= grid.getRows() * grid.getCols(); i++) {
+            countToSend.getItems().add(i);
+        }
+
         game.notifyObservers();
 
     }
@@ -90,29 +105,20 @@ public class MasterModeGameController {
     @FXML
     public void onPlayerTurnClicked() {
 
-        isPrompting = true;
-        Hourglass currentHourglasss = game.getHourglass();
-        if (currentHourglasss != null) {
-            currentHourglasss.pause();
+        String hintText = hintToSend.getText();
+        System.out.println("countToSend.getValue() = " + countToSend.getValue());
+        Integer count = countToSend.getValue();
+
+        if (hintText.isEmpty() || count == null) {
+            PopupUtil.basicInformation("Veuillez entrer un indice et un nombre de mots à deviner.");
+            return;
         }
-        Optional<Pair<String, Integer>> result = PopupUtil.hintAndCountPopup(game.getPlayingTeam());
-        boolean present = false;
-        result.ifPresentOrElse(hintAndCount -> {
-            String hintText = hintAndCount.getKey();
-            int count = hintAndCount.getValue();
-            System.out.println("Indice: " + hintText + ", Nombre de mots: " + count);
-            game.setCurrentHint(hintText, count);
-            PlayerModeGameView playerModeGameView = new PlayerModeGameView(mainApp, game);
-            game.playerTurn();
-            mainApp.setSceneContent(playerModeGameView.create());
-            game.notifyObservers();
-        },
-                () -> {
-                    isPrompting = false;
-                    if (currentHourglasss != null) {
-                        currentHourglasss.resume();
-                    }
-                });
+
+        game.setCurrentHint(hintText, count.intValue());
+        PlayerModeGameView playerModeGameView = new PlayerModeGameView(mainApp, game);
+        game.playerTurn();
+        mainApp.setSceneContent(playerModeGameView.create());
+        game.notifyObservers();
 
 
     }
