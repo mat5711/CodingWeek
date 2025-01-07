@@ -164,10 +164,17 @@ public class WordlistEditorController {
 
     @FXML
     void onBackButtonClicked(ActionEvent event) {
-        if (PopupUtil.sureToContinue()) {
-            WordlistPickerView wordlistPickerView = new WordlistPickerView(mainApp);
-            mainApp.setSceneContent(wordlistPickerView.create());
-        }
+        //if (PopupUtil.sureToContinue()) {
+        //    WordlistPickerView wordlistPickerView = new WordlistPickerView(mainApp);
+        //    mainApp.setSceneContent(wordlistPickerView.create());
+        //}
+
+        PopupUtil.showConfirmationDialog("Confirmation", "Êtes-vous sûr ?", "Voulez-vous continuer ? Les données non sauvegardées seront perdues.", confirmed -> {
+            if (confirmed) {
+                WordlistPickerView wordlistPickerView = new WordlistPickerView(mainApp);
+                mainApp.setSceneContent(wordlistPickerView.create());
+            }
+        });
 
     }
 }

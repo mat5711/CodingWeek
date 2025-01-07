@@ -9,12 +9,12 @@ import javafx.geometry.Insets;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
+import java.util.function.Consumer;
 
 public class PopupUtil {
 
-    public static boolean showConfirmationDialog(String title, String header, String content) {
-        CompletableFuture<Optional<ButtonType>> future = new CompletableFuture<>();
 
+    public static void showConfirmationDialog(String title, String header, String content, Consumer<Boolean> callback) {
         Platform.runLater(() -> {
             Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
             alert.setTitle(title);
@@ -22,21 +22,14 @@ public class PopupUtil {
             alert.setContentText(content);
 
             Optional<ButtonType> result = alert.showAndWait();
-            future.complete(result);
+            boolean confirmed = result.isPresent() && result.get() == ButtonType.OK;
+            callback.accept(confirmed);
         });
-
-        try {
-            Optional<ButtonType> result = future.get();
-            return result.isPresent() && result.get() == ButtonType.OK;
-        } catch (InterruptedException | ExecutionException e) {
-            e.printStackTrace();
-            return false;
-        }
     }
 
-    public static  boolean sureToContinue() {
-        return showConfirmationDialog("Confirmation", "Êtes-vous sûr ?", "Voulez-vous continuer ? Les données non sauvegardées seront perdues.");
-    }
+    //public static  boolean sureToContinue() {
+    //    return showConfirmationDialog("Confirmation", "Êtes-vous sûr ?", "Voulez-vous continuer ? Les données non sauvegardées seront perdues.");
+    //}
 
 
     /**
