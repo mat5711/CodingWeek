@@ -18,7 +18,7 @@
                     <children>
                         <VBox prefHeight="398.0" prefWidth="169.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                             <children>
-                                <ListView fx:id="wordListListView" prefHeight="398.0" prefWidth="242.0" />
+                                <ListView fx:id="collectionListListView" prefHeight="398.0" prefWidth="242.0" />
                                 <ButtonBar buttonMinWidth="0.0" prefHeight="27.0" prefWidth="133.0" VBox.vgrow="NEVER">
                                     <buttons>
                                         <Button mnemonicParsing="false" onAction="#onAddButtonClicked" text="+" />
@@ -41,7 +41,7 @@
                                 <HBox>
                                     <children>
                                         <Label text="Nombre de mots :" />
-                                        <Label fx:id="amountOfWordsLabel" text="nb" />
+                                        <Label fx:id="amountOfItemsLabel" text="nb" />
                                     </children>
                                 </HBox>
                             </children>

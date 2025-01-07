@@ -1,5 +1,8 @@
 package model;
 
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -8,143 +11,70 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-
 /**
- * Classe représentant une liste de mot dans laquelle seront tirés les mots lors de la partie
+ * Classe représentant une liste de mots dans laquelle seront tirés les mots lors de la partie.
+ * Cette classe étend la classe {@link CollectionList} et permet de gérer une collection de mots.
  */
-public class WordList extends ItemList {
-
+public class WordList extends CollectionList {
     /**
-     * La liste de mot
-     */
-    private List<String> words;
-
-    /**
-     * Constructeur par défaut d'une wordlist
+     * Constructeur par défaut d'une WordList avec un titre.
+     *
+     * @param title Le titre de la WordList.
      */
     public WordList(String title) {
         super(title);
-        words = new ArrayList<>();
     }
 
     /**
-     * Constructeur permettant de créer une wordlist et de lui donner directement une
-     * list de mots
-     * @param title Le titre de la wordlist
-     * @param words les mots de la wordlists
+     * Constructeur permettant de créer une WordList avec un titre et une liste de mots.
+     *
+     * @param title Le titre de la WordList.
      */
-    public WordList(String title, List<String> words) {
-        this(title);
-        this.words = words;
+    public WordList(String title, ArrayList<String> words) {
+        super(title,words);
     }
 
     /**
-     * Constructeur par copie d'une wordlist existante
-     * @param wordlist La wordlist que l'on veut copier
+     * Constructeur par copie d'une WordList existante.
+     *
+     * @param title Le titre de la nouvelle WordList.
+     * @param wordlist La WordList à copier.
      */
     public WordList(String title, WordList wordlist) {
-        this(title);
-        words.addAll(wordlist.words);
+        super(title);
+        items.addAll(wordlist.items);
     }
 
     /**
-     * Permet d'ajouter un mot dans la liste de mots
-     * @param word le mot que l'on souhaite ajouter
+     * Sauvegarde la WordList dans un fichier JSON.
+     *
+     * @param filepath Le chemin du fichier où la WordList sera sauvegardée.
      */
-    public void addWord(String word) {
-        words.add(word);
-    }
-
-    /**
-     * Permet d'ajouter des mots dans la liste de mots
-     * @param words la liste de mots que l'on souhaite ajouter
-     */
-    public void addWords(List<String> words) {this.words.addAll(words);}
-
-    /**
-     * Permet de retirer un mot dans la liste
-     * @param word Le mot que l'on souhaite retirer de la wordlist
-     * @throws IllegalArgumentException Si le mot n'est pas dans la liste
-     */
-    public void removeWord(String word) {
-        if (words.contains(word)) {
-            words.remove(word);
-        }
-        else{
-            throw new IllegalArgumentException("Le mot que l'on souhaite retirer n'est pas dans la liste.");
-        }
-    }
-
-    /**
-     * Donne la liste de mots de la wordlist
-     * @return La liste de mots
-     */
-    public List<String> getWords() {
-        return words;
-    }
-
-    /**
-     * Sauvegarde la wordlist dans le dossier /resources/wordlists au format JSON
-     */
-    public void saveWordList(){
-        Gson gson = new GsonBuilder().setPrettyPrinting().create();
-        String path = "src/main/resources/wordlists/";
-        Map<String, Object> wordListData = new HashMap<>();
-        wordListData.put("title", title);
-        wordListData.put("words", words);
-        try (FileWriter writer = new FileWriter(  path + title + ".json")) {
-            gson.toJson(wordListData,writer);
-            System.out.println("Wordlist sauvegardée avec succès dans 'wordlist.json'.");
-        } catch (IOException e) {
-            System.err.println("Erreur lors de la sauvegarde de la wordlist : " + e.getMessage());
-        }
-    }
-
-    /**
-     * Sauvegarde la wordlist dans le dossier passé en paramètre au format JSON
-     */
-    public void saveWordListInDirectory(String filepath){
+    @Override
+    public void saveCollection(String filepath) {
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
         Map<String, Object> wordListData = new HashMap<>();
-        wordListData.put("title", title);
-        wordListData.put("words", words);
+        wordListData.put("title", getTitle());
+        wordListData.put("words", items);
+
         try (FileWriter writer = new FileWriter(filepath)) {
-            gson.toJson(wordListData,writer);
-            System.out.println("Wordlist sauvegardée avec succès dans 'wordlist.json'.");
+            gson.toJson(wordListData, writer);
+            System.out.println("Wordlist sauvegardée avec succès.");
         } catch (IOException e) {
             System.err.println("Erreur lors de la sauvegarde de la wordlist : " + e.getMessage());
         }
     }
 
     /**
-     * Sauvegarde la wordlist dans le dossier /resources/wordlistsTests au format JSON
-     */
-    public void saveWordListTest(){
-        Gson gson = new GsonBuilder().setPrettyPrinting().create();
-        String path = "src/main/resources/wordlistsTests/";
-        Map<String, Object> wordListData = new HashMap<>();
-        wordListData.put("title", title);
-        wordListData.put("words", words);
-        try (FileWriter writer = new FileWriter(  path + title + ".json")) {
-            gson.toJson(wordListData,writer);
-            System.out.println("Wordlist sauvegardée avec succès dans 'wordlist.json'.");
-        } catch (IOException e) {
-            System.err.println("Erreur lors de la sauvegarde de la wordlist : " + e.getMessage());
-        }
-    }
-
-    /**
-     * Génére une wordlist à partir du fichier JSON correspondant
-     * @return La wordlist chargée depuis le fichier JSON
+     * Charge une WordList depuis un fichier JSON.
+     *
+     * @param filepath Le chemin du fichier à charger.
+     * @return La WordList chargée depuis le fichier.
      */
     public static WordList loadWordList(String filepath) {
         Gson gson = new GsonBuilder().create();
         try (FileReader reader = new FileReader(filepath)) {
-            WordList wordList = gson.fromJson(reader,WordList.class);
-            return wordList;
-
+            return gson.fromJson(reader, WordList.class);
         } catch (IOException e) {
             System.err.println("Erreur lors du chargement de la wordlist : " + e.getMessage());
             return null;
@@ -152,11 +82,23 @@ public class WordList extends ItemList {
     }
 
     /**
-     * Change l'ensemble des mots de la wordlist
-     * @param words Le nouvel ensemble de mots de la wordlist
+     * Sauvegarde la collection dans un fichier JSON.
+     * La collection sera automatiquement sauvegardée dans le dossier approprié :
+     * - WordList dans le dossier "wordlists"
+     * - ImageList dans le dossier "imagelists"
      */
-    public void setWords(List<String> words) {
-        this.words.clear();
-        this.words = words;
+    public void saveCollection(){
+        Gson gson = new GsonBuilder().setPrettyPrinting().create();
+        Map<String, Object> collectionData = new HashMap<>();
+        collectionData.put("title", title);
+        collectionData.put("items", items);
+        String directory = "src/main/resources/wordlists/";
+        String filepath = directory + title + ".json";
+        try (FileWriter writer = new FileWriter(filepath)) {
+            gson.toJson(collectionData, writer);
+            System.out.println("Collection sauvegardée avec succès dans '" + filepath + "'.");
+        } catch (IOException e) {
+            System.err.println("Erreur lors de la sauvegarde de la collection : " + e.getMessage());
+        }
     }
 }

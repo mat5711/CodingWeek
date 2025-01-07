@@ -12,9 +12,8 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import model.Game;
 
-import common.SceneLoader;
 import model.Hourglass;
-import utils.WordListManager;
+import utils.CollectionListManager;
 import views.MasterModeGameView;
 
 import java.util.List;
@@ -81,7 +80,7 @@ public class SettingsController {
 
 
         // remplir la liste déroulante des thèmes
-        List<String> themes = WordListManager.getInstance().getTitles();
+        List<String> themes = CollectionListManager.getInstance().getTitles();
         themeList.getItems().addAll(themes);
     }
 

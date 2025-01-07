@@ -1,6 +1,6 @@
 package model;
 
-import utils.WordListManager;
+import utils.CollectionListManager;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -49,7 +49,7 @@ public class GameGrid {
         int neutrals = calculateNeutrals(totalCards);
 
 
-        List<String> words = WordListManager.getInstance().getWordList(thematic).getWords();
+        List<String> words = CollectionListManager.getInstance().getCollection(thematic).getItems();
 
         if (words.size() < totalCards) {
             throw new IllegalStateException("Pas assez de mots disponibles pour remplir la grille !");
