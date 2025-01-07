@@ -5,6 +5,7 @@ import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.util.Pair;
 import javafx.geometry.Insets;
+import model.Team;
 
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
@@ -37,9 +38,9 @@ public class PopupUtil {
      * @param playingTeam Le numéro de l'équipe à qui c'est le tour
      * @return Une paire contenant l'indice et le nombre de mots à deviner
      */
-    public static Optional<Pair<String, Integer>> hintAndCountPopup(int playingTeam) {
+    public static Optional<Pair<String, Integer>> hintAndCountPopup(Team playingTeam) {
         Dialog<Pair<String, Integer>> dialog = new Dialog<>();
-        dialog.setTitle("Tour des joueurs de l'équipe " + playingTeam);
+        dialog.setTitle("Tour des joueurs de l'équipe " + playingTeam.getId());
         dialog.setHeaderText("Entrez un indice et le nombre de mots à deviner");
 
         ButtonType confirmButtonType = new ButtonType("Confirmer", ButtonBar.ButtonData.OK_DONE);
@@ -81,6 +82,16 @@ public class PopupUtil {
         Platform.runLater(() -> {
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
             alert.setTitle("Temps écoulé");
+            alert.setHeaderText(null);
+            alert.setContentText(message);
+            alert.showAndWait();
+        });
+    }
+
+    public static void basicInformation(String message) {
+        Platform.runLater(() -> {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Information");
             alert.setHeaderText(null);
             alert.setContentText(message);
             alert.showAndWait();

@@ -8,7 +8,16 @@ import java.util.List;
 import java.util.TimerTask;
 
 public class Game extends Observable {
-    private int playingTeam;
+
+    /**
+     * Les équipes qui jouent
+     */
+    private List<Team> teams;
+
+    /**
+     * L'équipe qui joue actuellement (DANS TEAMS)
+     */
+    private Team playingTeam;
 
     private GameParameters parameters;
     private GameGrid grid;
@@ -43,7 +52,9 @@ public class Game extends Observable {
 
     public Game(GameParameters parameters) {
         super();
-        playingTeam = 1;
+        teams = new ArrayList<>(List.of(new Team(CardType.BLUE_AGENT), new Team(CardType.RED_AGENT)));
+
+        playingTeam = teams.get(0);
         this.parameters = parameters;
 
         int gridSize = parameters.getGridSizeInt();
@@ -57,13 +68,18 @@ public class Game extends Observable {
         isSpyTurn = true;
     }
 
-    public int getPlayingTeam() {
+    public Team getPlayingTeam() {
         return playingTeam;
     }
 
-    public int switchPlayingTeam() {
-        playingTeam = playingTeam == 1 ? 2 : 1;
-        //notifyObservers();
+    /**
+     * Permet de changer l'équipe qui joue actuellement
+     * @return la nouvelle équipe entrain de jouer
+     */
+    public Team switchPlayingTeam() {
+        // cycle through the list
+        int index = teams.indexOf(playingTeam);
+        playingTeam = teams.get((index + 1) % teams.size());
         return playingTeam;
     }
 
@@ -87,7 +103,7 @@ public class Game extends Observable {
         }
 
         // renvoie null (carte mal choisie) si la carte est mal choisie ET que ce n'est pas un neutral
-        Integer verify = card.verify(playingTeam) == null && card.getCardType() != CardType.NEUTRAL ? null : playingTeam;
+        Integer verify = card.verify(playingTeam) == null && card.getCardType() != CardType.NEUTRAL ? null : playingTeam.getId();
         notifyObservers();
         return verify;
     }
@@ -201,4 +217,7 @@ public class Game extends Observable {
         return null;
     }
 
+    public List<Team> getTeams() {
+        return teams;
+    }
 }

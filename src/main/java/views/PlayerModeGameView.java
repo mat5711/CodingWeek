@@ -132,7 +132,7 @@ public class PlayerModeGameView implements SubjectObserver {
         // si temps écoulé
         if (game.isTimeElapsed()) {
             playerModeGameController.onEndTurnClicked();
-            PopupUtil.informTimeElapsed("Temps écoulé, c'est maintenant à l'équipe " + game.getPlayingTeam() + " de jouer");
+            PopupUtil.informTimeElapsed("Temps écoulé, c'est maintenant à l'équipe " + game.getPlayingTeam().getId() + " de jouer");
             // stop the scheduler
             scheduler.shutdown();
         }

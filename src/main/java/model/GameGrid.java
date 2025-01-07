@@ -2,6 +2,7 @@ package model;
 
 import utils.WordListManager;
 
+import javax.smartcardio.Card;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -12,6 +13,7 @@ public class GameGrid {
     private List<List<GameCard>> grid;
     private String thematic;
     private List<GameCard> gameCards;
+    private CardType startingColor;
 
     /**
      * Nombre d'agents bleus (équipe 1) sur la grille.
@@ -38,6 +40,8 @@ public class GameGrid {
         this.grid = new ArrayList<>();
         this.blueAgents = 0;
         this.redAgents = 0;
+        // 50/50 chance de commencer avec l'équipe bleue ou rouge
+        this.startingColor = Math.random() < 0.5 ? CardType.BLUE_AGENT : CardType.RED_AGENT;
 
         initializeCards();
 
@@ -58,6 +62,12 @@ public class GameGrid {
         int totalCards = rows * cols;
         redAgents = calculateTeamAgents(totalCards, true); // Agent rouge (~30% par défaut).
         blueAgents = calculateTeamAgents(totalCards, false); // Agent bleu (~30% par défaut).
+        if (startingColor == CardType.BLUE_AGENT) {
+            blueAgents++;
+        } else {
+            redAgents++;
+        }
+
         int neutrals = calculateNeutrals(totalCards);
 
 
@@ -188,11 +198,11 @@ public class GameGrid {
      * @param team
      * @return
      */
-    private List<GameCard> getCardByTeam(int team) {
+    public List<GameCard> getCardByTeam(Team team) {
         List<GameCard> cards = new ArrayList<>();
         for (List<GameCard> row : grid) {
             for (GameCard card : row) {
-                if (card.getIsChosen() != null && card.getIsChosen() == team) {
+                if (card.getIsChosen() != null && card.getIsChosen() == team.getId()) {
                     cards.add(card);
                 }
             }

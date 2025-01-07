@@ -9,10 +9,7 @@ import javafx.application.Platform;
 import javafx.scene.Parent;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
-import model.Game;
-import model.GameCard;
-import model.Hourglass;
-import model.InterfaceConfiguration;
+import model.*;
 
 import java.util.List;
 import java.util.concurrent.Executors;
@@ -102,9 +99,29 @@ public class MasterModeGameView implements SubjectObserver {
 
         if (game.isTimeElapsed()) {
             game.switchPlayingTeam();
-            PopupUtil.informTimeElapsed("Temps écoulé, c'est maintenant à l'équipe " + game.getPlayingTeam() + " de jouer");
+            PopupUtil.informTimeElapsed("Temps écoulé, c'est maintenant à l'équipe " + game.getPlayingTeam().getId() + " de jouer");
             // stop the scheduler
             game.spyTurn();
+        }
+
+        // stats on the left :
+        Label amountStackCard1 = (Label) root.lookup("#amountStackCard1");
+        Label amountFoundCards1 = (Label) root.lookup("#amountFoundCards1");
+        Label amountRemainingCards1 = (Label) root.lookup("#amountRemainingCards1");
+        Label amountStackCard2 = (Label) root.lookup("#amountStackCard2");
+        Label amountFoundCards2 = (Label) root.lookup("#amountFoundCards2");
+        Label amountRemainingCards2 = (Label) root.lookup("#amountRemainingCards2");
+
+        if (amountFoundCards1 != null && amountFoundCards2 != null && amountRemainingCards1 != null && amountRemainingCards2 != null && amountStackCard1 != null && amountStackCard2 != null) {
+            Team blueTeam = game.getTeams().get(0);
+            Team redTeam = game.getTeams().get(1);
+
+            amountStackCard1.setText(blueTeam.getAmountOfCards() + "");
+            amountFoundCards1.setText(game.getGrid().getCardByTeam(blueTeam).size() + "");
+            amountRemainingCards1.setText(game.getGrid().getBlueAgents() - game.getGrid().getCardByTeam(blueTeam).size() + "");
+            amountStackCard2.setText(redTeam.getAmountOfCards() + "");
+            amountFoundCards2.setText(game.getGrid().getCardByTeam(redTeam).size() + "");
+            amountRemainingCards2.setText(game.getGrid().getRedAgents() - game.getGrid().getCardByTeam(redTeam).size() + "");
         }
 
     }
