@@ -31,7 +31,7 @@ public class MainApp extends Application {
         }
 
         try {
-            String musicPath = getClass().getResource("/song/Nouvel-enregistrement-58.mp3").toExternalForm();
+            String musicPath = getClass().getResource("/song/breitsong.mp3").toExternalForm();
             Media media = new Media(musicPath);
             mediaPlayer = new MediaPlayer(media);
             mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
