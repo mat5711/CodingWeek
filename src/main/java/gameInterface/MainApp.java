@@ -6,6 +6,8 @@ import javafx.application.Platform;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
@@ -13,6 +15,7 @@ import javafx.stage.Stage;
 public class MainApp extends Application {
 
     private Stage primaryStage;
+    private MediaPlayer mediaPlayer;
 
     @Override
     public void start(Stage primaryStage) {
@@ -27,6 +30,19 @@ public class MainApp extends Application {
             System.err.println("Erreur lors du chargement de la police: " + e.getMessage());
             e.printStackTrace();
         }
+
+        try {
+            String musicPath = getClass().getResource("/song/breitsong.mp3").toExternalForm();
+            Media media = new Media(musicPath);
+            mediaPlayer = new MediaPlayer(media);
+            mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
+            mediaPlayer.play();
+        } catch (Exception e) {
+            e.printStackTrace();
+            System.err.println("Erreur lors du chargement ou de la lecture de la musique." + e.getMessage());
+        }
+
+
 
         this.primaryStage = primaryStage;
         primaryStage.setTitle("Game Interface");
