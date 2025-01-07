@@ -19,10 +19,15 @@ public class PlayerModeGameController {
     private MainApp mainApp;
     private Game game;
 
+    /**
+     * Vrai si une fenêtre de dialogue est ouverte
+     */
+    private boolean isPrompting;
+
     public PlayerModeGameController(MainApp mainApp, Game game) {
         this.mainApp = mainApp;
         this.game = game;
-
+        isPrompting = false;
     }
 
     @FXML
@@ -53,7 +58,9 @@ public class PlayerModeGameController {
     @FXML
     public void onEndTurnClicked() {
         System.out.println("PlayerModeGameController.onEndTurnClicked");
+        isPrompting = true;
         PopupUtil.showConfirmationDialog("Tour des espions", "Passer aux espions", "Confirmez lorsque les espions ont l'ordinateur en main.", confirmed -> {
+
             if (confirmed) {
                 System.out.println("PlayerModeGameController.onEndTurnClicked and checked");
                 game.switchPlayingTeam();
@@ -63,5 +70,12 @@ public class PlayerModeGameController {
                 game.notifyObservers();
             }
         });
+        isPrompting = false;
     }
+
+
+    public boolean getIsPrompting() {
+        return isPrompting;
+    }
+
 }

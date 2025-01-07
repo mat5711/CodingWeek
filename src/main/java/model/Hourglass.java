@@ -58,6 +58,21 @@ public class Hourglass {
     }
 
 
+    public void pause() {
+        if (active) {
+            timer.cancel(); // Annule le timer
+            active = false;
+            long elapsedTime = System.currentTimeMillis() - startTime;
+            remainingTime -= elapsedTime; // Met à jour le temps restant
+        }
+    }
+
+    public void resume(TimerTask callback) {
+        if (!active && remainingTime > 0) {
+            start(callback); // Redémarre le sablier avec le temps restant
+        }
+    }
+
     public boolean isActive() {return active;}
 
 

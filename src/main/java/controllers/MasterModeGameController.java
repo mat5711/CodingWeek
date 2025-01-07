@@ -24,11 +24,15 @@ public class MasterModeGameController {
     private MainApp mainApp;
     private Game game;
 
+    /**
+     * Vrai si une fenêtre de dialogue est ouverte
+     */
+    private boolean isPrompting;
 
     public MasterModeGameController(MainApp mainApp, Game game) {
         this.mainApp = mainApp;
         this.game = game;
-
+        isPrompting = false;
     }
 
     @FXML
@@ -58,6 +62,7 @@ public class MasterModeGameController {
     @FXML
     public void onPlayerTurnClicked() {
 
+        isPrompting = true;
         Optional<Pair<String, Integer>> result = PopupUtil.hintAndCountPopup(game.getPlayingTeam());
         result.ifPresent(hintAndCount -> {
             String hintText = hintAndCount.getKey();
@@ -69,6 +74,7 @@ public class MasterModeGameController {
             mainApp.setSceneContent(playerModeGameView.create());
             game.notifyObservers();
         });
+        isPrompting = false;
     }
 
     @FXML
@@ -98,6 +104,10 @@ public class MasterModeGameController {
 
         dialog.getDialogPane().setContent(gridPane);
         dialog.showAndWait();
+    }
+
+    public boolean getIsPrompting() {
+        return isPrompting;
     }
 
 
