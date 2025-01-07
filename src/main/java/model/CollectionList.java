@@ -49,21 +49,12 @@ public abstract class CollectionList {
     }
 
     /**
-     * Ajoute un item à la collection.
-     *
-     * @param item L'item' à ajouter.
-     */
-    public void addWord(String item) {
-        items.add(item);
-    }
-
-    /**
      * Retire un item de la collection.
      *
      * @param item L'item à retirer.
      * @throws IllegalArgumentException Si l'item n'est pas dans la liste.
      */
-    public void removeWord(String item) {
+    public void removeItem(String item) {
         if (items.contains(item)) {
             items.remove(item);
         } else {
@@ -107,14 +98,6 @@ public abstract class CollectionList {
         items.add(item);
     }
 
-    /**
-     * Retire un élément de la collection.
-     *
-     * @param item L'élément à retirer de la collection.
-     */
-    public void removeItem(String item) {
-        items.remove(item);
-    }
 
     /**
      * Permet de modifier tous les items d'un coup d'une collection
