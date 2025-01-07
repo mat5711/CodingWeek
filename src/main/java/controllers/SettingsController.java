@@ -13,6 +13,7 @@ import javafx.scene.layout.VBox;
 import model.Game;
 
 import common.SceneLoader;
+import model.Hourglass;
 import utils.WordListManager;
 import views.MasterModeGameView;
 
@@ -48,21 +49,36 @@ public class SettingsController {
     private ComboBox<String> themeList;
 
     @FXML
-    private CheckBox timeLimit;
+    private CheckBox timeLimitSpy;
 
     @FXML
-    private HBox invinsibleHbox;
+    private CheckBox timeLimitPlayer;
 
     @FXML
-    private TextField reflexionTime;
+    private HBox invinsibleHboxSpy;
+
+    @FXML
+    private HBox invinsibleHboxPlayer;
+
+    @FXML
+    private TextField reflexionTimeSpy;
+
+    @FXML
+    private TextField reflexionTimePlayer;
 
     @FXML
     public void initialize() {
         // permet d'afficher la ligne invisible lorsqu'on coche la checkBox
-        timeLimit.selectedProperty().addListener((observable, oldValue, newValue) -> {
-            invinsibleHbox.setVisible(newValue);
-            invinsibleHbox.setManaged(newValue);
+        timeLimitSpy.selectedProperty().addListener((observable, oldValue, newValue) -> {
+            invinsibleHboxSpy.setVisible(newValue);
+            invinsibleHboxSpy.setManaged(newValue);
         });
+
+        timeLimitPlayer.selectedProperty().addListener((observable, oldValue, newValue) -> {
+            invinsibleHboxPlayer.setVisible(newValue);
+            invinsibleHboxPlayer.setManaged(newValue);
+        });
+
 
         // remplir la liste déroulante des thèmes
         List<String> themes = WordListManager.getInstance().getTitles();
@@ -95,7 +111,12 @@ public class SettingsController {
     }
 
     @FXML
-    void onTimeLimit(ActionEvent event) {
+    void onTimeLimitSpy(ActionEvent event) {
+
+    }
+
+    @FXML
+    void onTimeLimitPlayer(ActionEvent event) {
 
     }
 
@@ -106,23 +127,32 @@ public class SettingsController {
         String numberPlayersText = this.numberPlayers.getText();
         String gridSizeText = this.gridSize.getText();
         String themeListText = this.themeList.getValue();
-        boolean checkBoxClicked = this.timeLimit.isSelected();
-        String reflexionTimeText = checkBoxClicked ? reflexionTime.getText() : "N/A";
+
+        boolean checkBoxClickedSpy = this.timeLimitSpy.isSelected();
+        boolean checkBoxClickedPlayer = this.timeLimitPlayer.isSelected();
 
         int numberPlayersInt = Integer.parseInt(numberPlayersText);
         int gridSizeInt = Integer.parseInt(gridSizeText);
 
-        Integer reflexionTimeInt;
-        if (checkBoxClicked) {
-            reflexionTimeInt = Integer.parseInt(reflexionTimeText);
-        }
-        else{
-            reflexionTimeInt = null;
+        Integer reflexionTimeIntSpy = null;
+        Integer reflexionTimeIntPlayer = null;
+        Hourglass hourglassSpy = null;
+        Hourglass hourglassPlayer = null;
+        if (checkBoxClickedSpy) {
+            reflexionTimeIntSpy = Integer.parseInt(reflexionTimeSpy.getText());
+            hourglassSpy = new Hourglass(reflexionTimeIntSpy * 1000);
         }
 
-        GameParameters parameters = new GameParameters(numberPlayersInt, gridSizeInt, themeListText, checkBoxClicked, reflexionTimeInt);
+        if (checkBoxClickedPlayer) {
+            reflexionTimeIntPlayer = Integer.parseInt(reflexionTimePlayer.getText());
+            hourglassPlayer = new Hourglass(reflexionTimeIntPlayer * 1000);
+        }
+
+
+        GameParameters parameters = new GameParameters(numberPlayersInt, gridSizeInt, themeListText, checkBoxClickedSpy, checkBoxClickedPlayer, reflexionTimeIntSpy, reflexionTimeIntPlayer, hourglassSpy, hourglassPlayer);
         Game game = new Game(parameters);
         MasterModeGameView gameView = new MasterModeGameView(mainApp, game);
+        game.spyTurn();
         mainApp.setSceneContent(gameView.create());
     }
 

@@ -1,20 +1,30 @@
 package common;
 
+import model.Hourglass;
+
 public class GameParameters {
 
 
     private int numberPlayersInt;
     private int gridSizeInt;
     private String themeListText;
-    private boolean checkBoxClicked;
-    private Integer reflexionTimeInt;
+    private boolean checkBoxClickedSpy;
+    private boolean checkBoxClickedPlayer;
+    private Integer reflexionTimeIntSpy;
+    private Integer reflexionTimeIntPlayer;
+    private Hourglass hourglassSpy;
+    private Hourglass hourglassPlayer;
 
-    public GameParameters(int numberPlayersInt, int gridSizeInt, String themeListText, boolean checkBoxClicked, Integer reflexionTimeInt) {
+    public GameParameters(int numberPlayersInt, int gridSizeInt, String themeListText, boolean checkBoxClickedSpy, boolean checkBoxClickedPlayer, Integer reflexionTimeIntSpy, Integer reflexionTimeIntPlayer, Hourglass hourglassSpy, Hourglass hourglassPlayer) {
         this.numberPlayersInt = numberPlayersInt;
         this.gridSizeInt = gridSizeInt;
         this.themeListText = themeListText;
-        this.checkBoxClicked = checkBoxClicked;
-        this.reflexionTimeInt = reflexionTimeInt;
+        this.checkBoxClickedSpy = checkBoxClickedSpy;
+        this.checkBoxClickedPlayer = checkBoxClickedPlayer;
+        this.reflexionTimeIntSpy = reflexionTimeIntSpy;
+        this.reflexionTimeIntPlayer = reflexionTimeIntPlayer;
+        this.hourglassSpy = hourglassSpy;
+        this.hourglassPlayer = hourglassPlayer;
     }
 
     public int getNumberPlayersInt() {
@@ -29,11 +39,28 @@ public class GameParameters {
         return this.themeListText;
     }
 
-    public boolean getCheckBoxClicked() {
-        return this.checkBoxClicked;
+    public boolean isCheckBoxClickedSpy() {
+        return this.checkBoxClickedSpy;
     }
 
-    public int getReflexionTimeInt() {
-        return this.reflexionTimeInt;
+    public boolean isCheckBoxClickedPlayer() {
+        return this.checkBoxClickedPlayer;
     }
+
+    public Integer getReflexionTimeIntSpy() {
+        return this.reflexionTimeIntSpy;
+    }
+
+    public Integer getReflexionTimeIntPlayer() {
+        return this.reflexionTimeIntPlayer;
+    }
+
+    public Hourglass getHourglassSpy() {
+        return this.hourglassSpy;
+    }
+
+    public Hourglass getHourglassPlayer() {
+        return this.hourglassPlayer;
+    }
+
 }

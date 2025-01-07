@@ -51,11 +51,14 @@ public class PlayerModeGameController {
 
 
     @FXML
-    void onEndTurnClicked() {
-        game.switchPlayingTeam();
+    public void onEndTurnClicked() {
+
+        System.out.println("PlayerModeGameController.onEndTurnClicked");
         if (PopupUtil.showConfirmationDialog("Tour des espions", "Passer aux espions", "Confirmez lorsque les espsions ont l'ordinateur en main.")) {
-            MasterModeGameView masterModeGameView = new MasterModeGameView(mainApp, game);
+            System.out.println("PlayerModeGameController.onEndTurnClicked and checked");
+            game.switchPlayingTeam();
             game.spyTurn();
+            MasterModeGameView masterModeGameView = new MasterModeGameView(mainApp, game);
             mainApp.setSceneContent(masterModeGameView.create());
             game.notifyObservers();
 

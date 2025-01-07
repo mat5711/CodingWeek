@@ -8,6 +8,8 @@ public class Hourglass {
     private long duration; // Durée du sablier en millisecondes
     private Timer timer;
     private boolean active;
+    private long startTime;
+
 
     /**
      * Constructeur pour initialiser le sablier avec une durée donnée.
@@ -34,6 +36,7 @@ public class Hourglass {
         }
 
         active = true;
+        startTime = System.currentTimeMillis();
 
         timer.schedule(new TimerTask() {
             @Override
@@ -62,4 +65,16 @@ public class Hourglass {
 
 
     public long getDuration() {return duration;}
+
+    public Timer getTimer() {
+        return timer;
+    }
+
+    public int getRemainingTime() {
+        if (!active) {
+            return 0;
+        }
+        long elapsedTime = System.currentTimeMillis() - this.startTime;
+        return (int) ((duration - elapsedTime) / 1000); // Return remaining time in seconds
+    }
 }

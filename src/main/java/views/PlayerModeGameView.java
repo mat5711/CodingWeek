@@ -1,17 +1,24 @@
 package views;
 
 
+import common.PopupUtil;
 import common.SceneLoader;
 import common.SubjectObserver;
 import controllers.PlayerModeGameController;
 import gameInterface.MainApp;
+import javafx.application.Platform;
 import javafx.scene.Parent;
 import javafx.scene.layout.GridPane;
 import model.Game;
 import model.GameCard;
+import model.Hourglass;
 import model.InterfaceConfiguration;
+import javafx.scene.control.Label;
 
 import java.util.List;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
 /**
  * Vue représentant la vue du jeu lorsque c'est au joueur qui doit trouver les mots à trouver
@@ -30,6 +37,13 @@ public class PlayerModeGameView implements SubjectObserver {
 
 
     /**
+     * Pour mettre à jour l'affichage du temps restant
+     */
+    private ScheduledExecutorService scheduler;
+
+    private PlayerModeGameController playerModeGameController;
+
+    /**
      * Constructeur par défaut
      * @param mainApp L'application principale
      * @param game Le jeu
@@ -37,14 +51,26 @@ public class PlayerModeGameView implements SubjectObserver {
     public PlayerModeGameView(MainApp mainApp, Game game) {
         this.game = game;
         game.removeObserverByClass(this.getClass());
-
+        game.removeObserverByClass(MasterModeGameView.class);
         game.addObserver(this);
 
-        root = SceneLoader.loadFXML("playerModeGameView.fxml", new PlayerModeGameController(mainApp, game));
+        playerModeGameController = new PlayerModeGameController(mainApp, game);
+        root = SceneLoader.loadFXML("playerModeGameView.fxml", playerModeGameController);
+
+        // Run every 0.5sec update() for the hourglass
+        scheduler = Executors.newScheduledThreadPool(1);
+
+        // Schedule the update method to run every 0.5 seconds
+        scheduler.scheduleAtFixedRate(this::update, 0, 500, TimeUnit.MILLISECONDS);
 
     }
 
     public void update() {
+        if (!game.getObservators().contains(this)) {
+            scheduler.shutdown();
+            return;
+        }
+
         if (root == null) {
             return;
         }
@@ -79,6 +105,28 @@ public class PlayerModeGameView implements SubjectObserver {
                 String newColor = game.getPlayingTeam() == 1 ? "#0000ff" : "#ff0000";
                 gameGridPane.getChildren().get(row * game.getGrid().getCols() + col).setStyle("-fx-border-color: "+newColor+";");
             }
+        }
+
+        // Mettre à jour l'indice et le nombre de mot à deviner
+        Label hintLabel = (Label) root.lookup("#hintLabel");
+        Label amountOfWordsLabel = (Label) root.lookup("#amountOfWords");
+        hintLabel.setText(game.getCurrentHint());
+        amountOfWordsLabel.setText(game.getCurrentHintCount() + "");
+
+        // mettre à jour l'affichage du temps restant
+        Hourglass hourglass = game.getHourglass();
+        if (hourglass != null) {
+            int timeRemaining = hourglass.getRemainingTime();
+            Label timeRemainingLabel = (Label) root.lookup("#timeRemaining");
+            Platform.runLater(() -> timeRemainingLabel.setText(timeRemaining + " sec"));
+        }
+
+        // si temps écoulé
+        if (game.isTimeElapsed()) {
+            playerModeGameController.onEndTurnClicked();
+            PopupUtil.informTimeElapsed("Temps écoulé, c'est maintenant à l'équipe " + game.getPlayingTeam() + " de jouer");
+            // stop the scheduler
+            scheduler.shutdown();
         }
     }
 
