@@ -1,6 +1,7 @@
 package views;
 
 
+import common.PopupUtil;
 import common.SceneLoader;
 import common.SubjectObserver;
 import controllers.PlayerModeGameController;
@@ -40,6 +41,7 @@ public class PlayerModeGameView implements SubjectObserver {
      */
     private ScheduledExecutorService scheduler;
 
+    private PlayerModeGameController playerModeGameController;
 
     /**
      * Constructeur par défaut
@@ -52,7 +54,8 @@ public class PlayerModeGameView implements SubjectObserver {
 
         game.addObserver(this);
 
-        root = SceneLoader.loadFXML("playerModeGameView.fxml", new PlayerModeGameController(mainApp, game));
+        playerModeGameController = new PlayerModeGameController(mainApp, game);
+        root = SceneLoader.loadFXML("playerModeGameView.fxml", playerModeGameController);
 
         // Run every 0.5sec update() for the hourglass
         scheduler = Executors.newScheduledThreadPool(1);
@@ -111,7 +114,14 @@ public class PlayerModeGameView implements SubjectObserver {
             int timeRemaining = hourglass.getRemainingTime();
             Label timeRemainingLabel = (Label) root.lookup("#timeRemaining");
             Platform.runLater(() -> timeRemainingLabel.setText(timeRemaining + " sec"));
-            //System.out.println("time remaining: " + timeRemaining);
+        }
+
+        // si temps écoulé
+        if (game.isTimeElapsed()) {
+            playerModeGameController.onEndTurnClicked();
+            PopupUtil.informTimeElapsed("Temps écoulé, c'est maintenant à l'équipe " + game.getPlayingTeam() + " de jouer");
+            // stop the scheduler
+            scheduler.shutdown();
 
         }
     }

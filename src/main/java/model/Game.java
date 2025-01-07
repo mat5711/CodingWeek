@@ -56,7 +56,6 @@ public class Game extends Observable {
         currentHint = null;
         currentHintCount = -1;
 
-        this.hourglass = parameters.getHourglass();
         isSpyTurn = true;
     }
 
@@ -66,7 +65,7 @@ public class Game extends Observable {
 
     public int switchPlayingTeam() {
         playingTeam = playingTeam == 1 ? 2 : 1;
-        notifyObservers();
+        //notifyObservers();
         return playingTeam;
     }
 
@@ -104,19 +103,48 @@ public class Game extends Observable {
     }
 
     /**
-     * Quand c'est le tour des joueurs, on remet le sablier à 0
+     * Fonction appelée quand un sablier est écoulé
      */
-    public void playerTurn() {
-        isSpyTurn = false;
+    public void timeElapsed() {
+
+            isTimeElapsed = true;
+            notifyObservers();
+
+    }
+
+    /**
+     * Permet de lancer le sablier qui à la fin de son temps appelle la fonction timeElapsed()
+     * S'il n'y a pas de sablier associé au type de player actuel, ne rien faire
+     */
+    private void runHourglass() {
+        System.out.println("Game.runHourglass");
+        isTimeElapsed = false;
+        if (isSpyTurn) {
+            hourglass = parameters.getHourglassSpy();
+        } else {
+            hourglass = parameters.getHourglassPlayer();
+        }
+        System.out.println("Game.runHourglass: hourglass = " + hourglass);
+        if (hourglass == null) {
+            return;
+        }
+        hourglass.stop();
 
         TimerTask mainHourGlassTask = new TimerTask() {
             @Override
             public void run() {
-                isTimeElapsed = true; // a remplacer avec une autre logique
-                notifyObservers();
+                timeElapsed();
             }
         };
         hourglass.start(mainHourGlassTask);
+    }
+
+    /**
+     * Quand c'est le tour des joueurs, on remet le sablier à 0
+     */
+    public void playerTurn() {
+        isSpyTurn = false;
+        runHourglass();
     }
 
     /**
@@ -124,6 +152,7 @@ public class Game extends Observable {
      */
     public void spyTurn() {
         isSpyTurn = true;
+        runHourglass();
         if (playedCards.isEmpty()) return;
         for (GameCard gameCard : playedCards) {
             //CardType currentTeam = playingTeam == 1 ? CardType.BLUE_AGENT : CardType.RED_AGENT;
@@ -151,8 +180,9 @@ public class Game extends Observable {
         return hourglass;
     }
 
-    public Integer getReflexionTimeInt() {
-        return parameters.getReflexionTimeInt();
+
+    public boolean isTimeElapsed() {
+        return isTimeElapsed;
     }
 
 }

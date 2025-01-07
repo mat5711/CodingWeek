@@ -2,6 +2,7 @@ package gameInterface;
 
 
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
@@ -42,7 +43,9 @@ public class MainApp extends Application {
         String cssPath = getClass().getResource("/styles/Styles.css").toExternalForm();
         scene.getStylesheets().add(cssPath);
 
-        primaryStage.setScene(scene);
+        Platform.runLater(() -> {
+            primaryStage.setScene(scene);
+        });
     }
 
     public static void main(String[] args) {

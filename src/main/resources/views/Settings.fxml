@@ -42,14 +42,26 @@
             </HBox>
             <HBox prefHeight="59.0" prefWidth="600.0">
                <children>
-                  <Label text="Temps de réfléxion limité ? " />
-                  <CheckBox fx:id="timeLimit" mnemonicParsing="false" onAction="#onTimeLimit" prefHeight="22.0" prefWidth="46.0" />
+                  <Label text="Temps de réfléxion limité pour les espsions ? " />
+                  <CheckBox fx:id="timeLimitSpy" mnemonicParsing="false" onAction="#onTimeLimitSpy" prefHeight="22.0" prefWidth="46.0" />
                </children>
             </HBox>
-            <HBox fx:id="invinsibleHbox" managed="false" prefHeight="100.0" prefWidth="200.0" visible="false">
+            <HBox fx:id="invinsibleHboxSpy" managed="false" prefHeight="100.0" prefWidth="200.0" visible="false">
                <children>
                   <Label text="Temps de réflexion (en secondes) : " />
-                  <TextField fx:id="reflexionTime" prefHeight="20.0" prefWidth="43.0" />
+                  <TextField fx:id="reflexionTimeSpy" prefHeight="20.0" prefWidth="43.0" />
+               </children>
+            </HBox>
+            <HBox prefHeight="59.0" prefWidth="600.0">
+               <children>
+                  <Label text="Temps de réfléxion limité pour les joueurs ? " />
+                  <CheckBox fx:id="timeLimitPlayer" mnemonicParsing="false" onAction="#onTimeLimitPlayer" prefHeight="22.0" prefWidth="46.0" />
+               </children>
+            </HBox>
+            <HBox fx:id="invinsibleHboxPlayer" managed="false" prefHeight="100.0" prefWidth="200.0" visible="false">
+               <children>
+                  <Label text="Temps de réflexion (en secondes) : " />
+                  <TextField fx:id="reflexionTimePlayer" prefHeight="20.0" prefWidth="43.0" />
                </children>
             </HBox>
             <Button fx:id="nextPageButton" mnemonicParsing="false" onAction="#onNextPage" prefHeight="26.0" prefWidth="63.0" text="Next" />

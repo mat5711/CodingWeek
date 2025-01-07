@@ -1,22 +1,37 @@
 package common;
 
+import javafx.application.Platform;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.util.Pair;
 import javafx.geometry.Insets;
 
 import java.util.Optional;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
 
 public class PopupUtil {
 
     public static boolean showConfirmationDialog(String title, String header, String content) {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle(title);
-        alert.setHeaderText(header);
-        alert.setContentText(content);
+        CompletableFuture<Optional<ButtonType>> future = new CompletableFuture<>();
 
-        Optional<ButtonType> result = alert.showAndWait();
-        return result.isPresent() && result.get() == ButtonType.OK;
+        Platform.runLater(() -> {
+            Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+            alert.setTitle(title);
+            alert.setHeaderText(header);
+            alert.setContentText(content);
+
+            Optional<ButtonType> result = alert.showAndWait();
+            future.complete(result);
+        });
+
+        try {
+            Optional<ButtonType> result = future.get();
+            return result.isPresent() && result.get() == ButtonType.OK;
+        } catch (InterruptedException | ExecutionException e) {
+            e.printStackTrace();
+            return false;
+        }
     }
 
     public static  boolean sureToContinue() {
@@ -67,5 +82,15 @@ public class PopupUtil {
         });
 
         return dialog.showAndWait();
+    }
+
+    public static void informTimeElapsed(String message) {
+        Platform.runLater(() -> {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Temps écoulé");
+            alert.setHeaderText(null);
+            alert.setContentText(message);
+            alert.showAndWait();
+        });
     }
 }

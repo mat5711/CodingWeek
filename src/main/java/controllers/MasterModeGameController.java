@@ -56,7 +56,7 @@ public class MasterModeGameController {
     }
 
     @FXML
-    void onPlayerTurnClicked() {
+    public void onPlayerTurnClicked() {
 
         Optional<Pair<String, Integer>> result = PopupUtil.hintAndCountPopup(game.getPlayingTeam());
         result.ifPresent(hintAndCount -> {
