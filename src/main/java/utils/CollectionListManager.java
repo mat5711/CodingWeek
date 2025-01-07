@@ -263,7 +263,7 @@ public class CollectionListManager extends Observable {
             if(wordlist.getItems().contains(word)){
                 throw new IllegalArgumentException("Ce mot est déja présent dans la liste de mot.");
             }
-            wordlist.addWord(word);
+            wordlist.addItem(word);
             notifyObservers();
         }
         else{
@@ -297,7 +297,7 @@ public class CollectionListManager extends Observable {
      */
     public void removeWord(WordList wordlist, String word){
         if(wordlist.getItems().contains(word)){
-            wordlist.removeWord(word);
+            wordlist.removeItem(word);
             notifyObservers();
         }
         else{
