@@ -177,6 +177,8 @@
     -fx-border-width: 2;
     -fx-border-radius: 5;
     -fx-background-radius: 5;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 0);
+    -fx-transition: all 0.3s ease;
 }
 
 .rounded-pane {
@@ -192,3 +194,25 @@
     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 0);
 }
 
+
+
+/* Style de l'animation au survol */
+.card:hover {
+    -fx-translate-y: -10;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 15, 0, 0, 0);
+    -fx-cursor: hand;
+    -fx-scale-x: 1.03;
+    -fx-scale-y: 1.03;
+}
+
+/* Animation de la carte */
+@keyframes cardHover {
+    0% {
+        -fx-translate-y: 0;
+        -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 0);
+    }
+    100% {
+        -fx-translate-y: -10;
+        -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 15, 0, 0, 0);
+    }
+}
