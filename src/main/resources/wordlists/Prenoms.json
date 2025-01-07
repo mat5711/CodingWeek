@@ -1,9 +1,10 @@
 {
-  "words": [
+  "title": "Prenoms",
+  "items": [
     "Mathieu",
     "Ewan",
     "Lancelot",
-    "Marc"
-  ],
-  "title": "Prenoms"
+    "Marc",
+    "test"
+  ]
 }

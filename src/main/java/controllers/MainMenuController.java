@@ -1,12 +1,11 @@
 package controllers;
 
-import common.SceneLoader;
 import gameInterface.MainApp;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import views.WordlistPickerView;
+import views.CollectionPickerView;
 
 public class MainMenuController {
 
@@ -46,8 +45,8 @@ public class MainMenuController {
 
     @FXML
     public void onEdit() {
-        WordlistPickerView wordlistPickerView = new WordlistPickerView(mainApp);
-        mainApp.setSceneContent(wordlistPickerView.create());
+        CollectionPickerView collectionPickerView = new CollectionPickerView(mainApp);
+        mainApp.setSceneContent(collectionPickerView.create());
         //mainApp.setSceneContent(views.WordlistEditorView.create(mainApp));
     }
 

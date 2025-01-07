@@ -11,8 +11,8 @@ import javafx.event.ActionEvent;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import model.WordList;
-import utils.WordListManager;
-import views.WordlistPickerView;
+import utils.CollectionListManager;
+import views.CollectionPickerView;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -25,24 +25,15 @@ import java.util.List;
  * - Supprimer un mot
  * - Modifier un mot
  */
-public class WordlistEditorController {
-    private MainApp mainApp;
+public class WordlistEditorController extends CollectionListEditorController{
+
     private WordList wordList;
 
-    @FXML
-    private ListView<TextField> wordListListView;
-
-    @FXML
-    private TextField titleField;
-
-    @FXML
-    private Label amountOfWordsLabel;
-
     public WordlistEditorController(MainApp mainApp, WordList wordList) {
-        this.mainApp = mainApp;
+        super(mainApp);
         this.wordList = wordList;
         updateTitle();
-        WordListManager.getInstance().addWordlist(wordList);
+        CollectionListManager.getInstance().addWordlist(wordList);
     }
 
     /**
@@ -58,12 +49,12 @@ public class WordlistEditorController {
     @FXML
     public void initialize() {
         // Initialisation de la liste des mots
-        for (String word : wordList.getWords()) {
+        for (String word : wordList.getItems()) {
             TextField textField = new TextField(word);
-            wordListListView.getItems().add(textField);
+            collectionListListView.getItems().add(textField);
         }
         titleField.setText(wordList.getTitle());
-        amountOfWordsLabel.setText(wordListListView.getItems().size() + " words");
+        amountOfItemsLabel.setText(collectionListListView.getItems().size() + " words");
     }
 
 
@@ -74,8 +65,8 @@ public class WordlistEditorController {
     @FXML
     void onAddButtonClicked(ActionEvent event) {
         TextField textField = new TextField();
-        wordListListView.getItems().add(textField);
-        amountOfWordsLabel.setText(wordListListView.getItems().size() + " words");
+        collectionListListView.getItems().add(textField);
+        amountOfItemsLabel.setText(collectionListListView.getItems().size() + " words");
     }
 
     @FXML
@@ -90,7 +81,7 @@ public class WordlistEditorController {
         fileChooser.setInitialFileName(wordList.getTitle()+".json");
         File fileToSave = fileChooser.showSaveDialog(stage);
         if (fileToSave != null) {
-            wordList.saveWordListInDirectory(fileToSave.getPath());
+            wordList.saveCollection(fileToSave.getPath());
         }
     }
 
@@ -105,7 +96,7 @@ public class WordlistEditorController {
         File selectedFile = fileChooser.showOpenDialog(stage);
         if(selectedFile != null) {
             WordList wl = WordList.loadWordList(selectedFile.getPath());
-            WordListManager.getInstance().addWordlist(wl);
+            CollectionListManager.getInstance().addWordlist(wl);
             wordList = wl;
             initialize();
         }
@@ -113,19 +104,19 @@ public class WordlistEditorController {
 
     @FXML
     void onRemoveButtonClicked(ActionEvent event) {
-        TextField selectedTextField = wordListListView.getSelectionModel().getSelectedItem();
-        wordListListView.getItems().remove(selectedTextField);
-        amountOfWordsLabel.setText(wordListListView.getItems().size() + " words");
+        TextField selectedTextField = collectionListListView.getSelectionModel().getSelectedItem();
+        collectionListListView.getItems().remove(selectedTextField);
+        amountOfItemsLabel.setText(collectionListListView.getItems().size() + " words");
     }
 
     @FXML
     void onSaveButtonClicked(ActionEvent event) {
-        List<String> invalidWords = new ArrayList<>();
-        List<String> words = new ArrayList<>();
-        for(TextField textField :wordListListView.getItems()){
+        ArrayList<String> invalidWords = new ArrayList<>();
+        ArrayList<String> words = new ArrayList<>();
+        for(TextField textField :collectionListListView.getItems()){
             String word = textField.getText();
             words.add(word);
-            if(!WordListManager.getInstance().isValidWord(word)){
+            if(!CollectionListManager.getInstance().isValidWord(word)){
                 invalidWords.add(word);
             }
         }
@@ -134,9 +125,9 @@ public class WordlistEditorController {
         }
         else{
             updateTitle();
-            wordList.setWords(words);
-            wordList.saveWordList();
-            WordListManager.getInstance().loadAllSavedWordlists();
+            wordList.setItems(words);
+            wordList.saveCollection();
+            CollectionListManager.getInstance().loadAllCollectionLists();
         }
     }
 
@@ -159,22 +150,16 @@ public class WordlistEditorController {
 
     @FXML
     void onTitleModified(ActionEvent event) {
-        wordList.setTitle(wordListListView.getSelectionModel().getSelectedItem().getText());
+        wordList.setTitle(collectionListListView.getSelectionModel().getSelectedItem().getText());
     }
 
     @FXML
     void onBackButtonClicked(ActionEvent event) {
         //if (PopupUtil.sureToContinue()) {
-        //    WordlistPickerView wordlistPickerView = new WordlistPickerView(mainApp);
-        //    mainApp.setSceneContent(wordlistPickerView.create());
-        //}
 
-        PopupUtil.showConfirmationDialog("Confirmation", "Êtes-vous sûr ?", "Voulez-vous continuer ? Les données non sauvegardées seront perdues.", confirmed -> {
-            if (confirmed) {
-                WordlistPickerView wordlistPickerView = new WordlistPickerView(mainApp);
-                mainApp.setSceneContent(wordlistPickerView.create());
-            }
-        });
+            CollectionPickerView collectionPickerView = new CollectionPickerView(mainApp);
+            mainApp.setSceneContent(collectionPickerView.create());
+
 
     }
 }
