@@ -215,27 +215,38 @@ public class Game extends Observable {
         return isTimeElapsed;
     }
 
+    public record GameOverResult(Team winningTeam, boolean isDraw) {}
     /**
      * Permet de savoir l'état de fin de la partie selon les règles suivantes :
      * - Si la carte assassin est retournée, l'équipe qui NE L'A PAS retournée gagne
      * - Si l'équipe 1 a trouvé tous ses mots, elle gagne
      * - Sinon si l'équipe 2 a trouvé tous ses mots, elle gagne
-     * - Sinon si l'équipe 1 a utilisé toutes ses cartes, l'équipe 2 gagne
-     * - Sinon si l'équipe 2 a utilisé toutes ses cartes, l'équipe 1 gagne
+     * - Sinon si l'équipe 1 a utilisé toutes ses cartes et l'équipe 2 aussi, et que autant de carte révélées égalité, sinon équipe avec le plus de cartes bien placées gagne
      * @return null si la partie n'est pas terminée, -1 si la partie est terminée mais qu'il n'y a pas de gagnant, 1 si l'équipe 1 a gagné, 2 si l'équipe 2 a gagné
      */
-    public Team isGameOver() {
+    public GameOverResult isGameOver() {
+        int remainingStackCardsBlue = blueTeam.getAmountOfCards() - grid.getCardByTeam(blueTeam).size();
+        int remainingStackCardsRed = redTeam.getAmountOfCards() - grid.getCardByTeam(redTeam).size();
+
+        int wellPlacedBlue = grid.getRevealedCards(CardType.BLUE_AGENT).size();
+        int wellPlacedRed = grid.getRevealedCards(CardType.RED_AGENT).size();
+
+
+
         if (grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen() != null) {
             System.out.println("Game.isGameOver: assassin = " + grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen());
-            return grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen() == 1 ? redTeam : blueTeam;
+            return grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen() == 1 ? new GameOverResult(redTeam, false) : new GameOverResult(blueTeam, false);
         } else if (grid.getRevealedCards(CardType.BLUE_AGENT).size() == grid.getBlueAgents()) {
-            return blueTeam;
+            return new GameOverResult(blueTeam, false);
         } else if (grid.getRevealedCards(CardType.BLUE_AGENT).size() == grid.getRedAgents()) {
-            return redTeam;
-        } else if (blueTeam.getAmountOfCards() - grid.getCardByTeam(blueTeam).size() <= 0) {
-            return redTeam;
-        } else if (redTeam.getAmountOfCards() - grid.getCardByTeam(redTeam).size() <= 0) {
-            return blueTeam;
+            return new GameOverResult(redTeam, false);
+        } else if (remainingStackCardsRed <= 0 && remainingStackCardsBlue <= 0) {
+            if (wellPlacedBlue == wellPlacedRed) {
+                return new GameOverResult(null, true);
+
+            } else {
+                return wellPlacedBlue > wellPlacedRed ? new GameOverResult(blueTeam, false) : new GameOverResult(redTeam, false);
+            }
         }
         //    return 2;
         //} else if (grid.getCardByTeam(2).size() == 0) {

@@ -78,10 +78,16 @@ public class PlayerModeGameController {
             currentHourglass.pause();
         }
         // Deux choix : si qqn a gagné, fin de partie, sinon on continue
-        Team gameOver = game.isGameOver();
+        Game.GameOverResult gameOver = game.isGameOver();
         if (gameOver != null) {
             // finito
-            String message = "L'équipe " + gameOver.getId() + " a gagné !";
+
+            String message;
+            if (gameOver.isDraw()) {
+                message = "Match nul !";
+            } else {
+                message = "L'équipe " + gameOver.winningTeam().getId() + " a gagné !";
+            }
             PopupUtil.showConfirmationDialog("Fin de partie", message, "Confirmez lorsque vous avez terminé.", confirmed -> {
                 if (confirmed) {
                     System.out.println("PlayerModeGameController.onEndTurnClicked and checked");

@@ -76,11 +76,16 @@ public class PlayerModeGameView implements SubjectObserver {
         }
 
         // check fin de jeu
-        Team gameOver = game.isGameOver();
+        Game.GameOverResult gameOver = game.isGameOver();
         if (gameOver != null) {
             scheduler.shutdown();
             // finito
-            String message = "L'équipe " + gameOver.getId() + " a gagné !";
+            String message;
+            if (gameOver.isDraw()) {
+                message = "Match nul !";
+            } else {
+                message = "L'équipe " + gameOver.winningTeam().getId() + " a gagné !";
+            }
             PopupUtil.showConfirmationDialog("Fin de partie", message, "Confirmez lorsque vous avez terminé.", confirmed -> {
                 if (confirmed) {
                     System.out.println("PlayerModeGameController.onEndTurnClicked and checked");
