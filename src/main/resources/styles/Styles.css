@@ -172,7 +172,7 @@
 
 
 .card {
-    -fx-border-color: black;
+    -fx-border-color: #B8A387;
     -fx-background-color: #f5e6cc;
     -fx-border-width: 2;
     -fx-border-radius: 5;
@@ -187,5 +187,8 @@
     -fx-border-radius: 10;
 }
 
-
+.image-card {
+    -fx-background-radius: 10px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 0);
+}
 

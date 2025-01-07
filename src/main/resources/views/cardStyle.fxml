@@ -8,14 +8,15 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
+<?import javafx.geometry.Insets?>
 <AnchorPane fx:id="card" styleClass="card" prefHeight="100.0" prefWidth="200.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.CardController">
    <children>
 
 
 
-      <Rectangle layoutX="210" layoutY="10" width="70" height="70" arcWidth="5" arcHeight="5" fill="#dcdcdc" stroke="#000000"/>
 
-      <ImageView layoutX="210" layoutY="10" fitWidth="70" fitHeight="70">
+
+      <ImageView fx:id="imageView" styleClass="image-card" layoutX="210" layoutY="10" fitWidth="70" fitHeight="70">
          <image>
             <Image url="/image/codeNameHead.png" />
          </image>
@@ -30,4 +31,7 @@
 
 
    </children>
+   <padding>
+      <Insets top="15" right="15" bottom="15" left="15" />
+   </padding>
 </AnchorPane>
