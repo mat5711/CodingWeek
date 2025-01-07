@@ -52,3 +52,7 @@
     -fx-background-repeat: no-repeat;
     -fx-background-position: center center; /* Centre l'image */
 }
+
+#card{
+    -fx-background-color: green;
+}
