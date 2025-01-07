@@ -33,7 +33,6 @@ public class WordlistEditorController extends CollectionListEditorController{
         super(mainApp);
         this.wordList = wordList;
         updateTitle();
-        CollectionListManager.getInstance().addWordlist(wordList);
     }
 
     /**
@@ -84,7 +83,6 @@ public class WordlistEditorController extends CollectionListEditorController{
         File selectedFile = fileChooser.showOpenDialog(stage);
         if(selectedFile != null) {
             WordList wl = WordList.loadWordList(selectedFile.getPath());
-            CollectionListManager.getInstance().addWordlist(wl);
             wordList = wl;
             initialize();
         }

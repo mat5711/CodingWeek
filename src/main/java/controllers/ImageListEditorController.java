@@ -95,7 +95,6 @@ public class ImageListEditorController extends CollectionListEditorController {
         File selectedFile = fileChooser.showOpenDialog(stage);
         if(selectedFile != null) {
             ImageList wl = ImageList.loadImageList(selectedFile.getPath());
-            CollectionListManager.getInstance().addImageList(wl);
             imageList = wl;
             initialize();
         }
