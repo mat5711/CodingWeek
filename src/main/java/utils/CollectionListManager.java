@@ -378,7 +378,6 @@ public class CollectionListManager extends Observable {
                 directory = "/wordlists/";
             }
             else{
-                System.out.println("blabla4");
                 directory = "/imagelists/";
             }
             File file = new File("src/main/resources" + directory + collection.getTitle() + ".json");

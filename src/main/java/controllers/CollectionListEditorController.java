@@ -1,10 +1,12 @@
 package controllers;
 
 import gameInterface.MainApp;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
+import views.CollectionPickerView;
 
 /**
  * Classe abstraite permettant de gérer les controllers pour la partie gestion d'une collection
@@ -24,6 +26,30 @@ public abstract class CollectionListEditorController {
 
     protected CollectionListEditorController(MainApp mainApp) {
         this.mainApp = mainApp;
+    };
+
+    /**
+     * Ajoute un textfield vide à la liste actuelle
+     * @param event
+     */
+    @FXML
+    void onAddButtonClicked(ActionEvent event) {
+        TextField textField = new TextField();
+        collectionListListView.getItems().add(textField);
+        amountOfItemsLabel.setText(collectionListListView.getItems().size() + " words");
+    }
+
+    @FXML
+    void onRemoveButtonClicked(ActionEvent event) {
+        TextField selectedTextField = collectionListListView.getSelectionModel().getSelectedItem();
+        collectionListListView.getItems().remove(selectedTextField);
+        amountOfItemsLabel.setText(collectionListListView.getItems().size() + " words");
+    }
+
+    @FXML
+    void onBackButtonClicked(ActionEvent event) {
+        CollectionPickerView collectionPickerView = new CollectionPickerView(mainApp);
+        mainApp.setSceneContent(collectionPickerView.create());
     }
 
 }

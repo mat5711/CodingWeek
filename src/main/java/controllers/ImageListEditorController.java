@@ -68,18 +68,6 @@ public class ImageListEditorController extends CollectionListEditorController {
         amountOfItemsLabel.setText(collectionListListView.getItems().size() + " items");
     }
 
-
-    /**
-     * Ajoute un textfield vide à la liste actuelle
-     * @param event
-     */
-    @FXML
-    void onAddButtonClicked(ActionEvent event) {
-        TextField textField = new TextField();
-        collectionListListView.getItems().add(textField);
-        amountOfItemsLabel.setText(collectionListListView.getItems().size() + " items");
-    }
-
     @FXML
     void onExportButtonClicked(ActionEvent event) {
         updateTitle();
@@ -107,21 +95,10 @@ public class ImageListEditorController extends CollectionListEditorController {
         File selectedFile = fileChooser.showOpenDialog(stage);
         if(selectedFile != null) {
             ImageList wl = ImageList.loadImageList(selectedFile.getPath());
-            System.out.println("Collection importée:");
-            System.out.println("----Collection d'images----");
-            System.out.println("Titre: " + wl.getTitle());
-            System.out.println("Items: " + wl.getItems());
             CollectionListManager.getInstance().addImageList(wl);
             imageList = wl;
             initialize();
         }
-    }
-
-    @FXML
-    void onRemoveButtonClicked(ActionEvent event) {
-        TextField selectedTextField = collectionListListView.getSelectionModel().getSelectedItem();
-        collectionListListView.getItems().remove(selectedTextField);
-        amountOfItemsLabel.setText(collectionListListView.getItems().size() + " items");
     }
 
     @FXML
@@ -152,10 +129,10 @@ public class ImageListEditorController extends CollectionListEditorController {
      */
     private void showInvalidWordAlert(List<String> invalidWords) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Mots invalides");
-        alert.setHeaderText("La wordlist contient des mots invalides");
+        alert.setTitle("Liens invalides");
+        alert.setHeaderText("La collection de photos contient des liens invalides.");
         StringBuilder builder = new StringBuilder();
-        builder.append("Impossible de sauvegarder la liste car les mots suivants sont invalides:\n");
+        builder.append("Impossible de sauvegarder la liste car les liens suivants sont invalides:\n");
         for(String word : invalidWords){
             builder.append(word).append("\n");
         }
@@ -166,14 +143,5 @@ public class ImageListEditorController extends CollectionListEditorController {
     @FXML
     void onTitleModified(ActionEvent event) {
         imageList.setTitle(collectionListListView.getSelectionModel().getSelectedItem().getText());
-    }
-
-    @FXML
-    void onBackButtonClicked(ActionEvent event) {
-        //if (PopupUtil.sureToContinue()) {
-            CollectionPickerView collectionPickerView = new CollectionPickerView(mainApp);
-            mainApp.setSceneContent(collectionPickerView.create());
-        //}
-
     }
 }

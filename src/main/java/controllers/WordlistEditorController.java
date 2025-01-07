@@ -57,18 +57,6 @@ public class WordlistEditorController extends CollectionListEditorController{
         amountOfItemsLabel.setText(collectionListListView.getItems().size() + " words");
     }
 
-
-    /**
-     * Ajoute un textfield vide à la liste actuelle
-     * @param event
-     */
-    @FXML
-    void onAddButtonClicked(ActionEvent event) {
-        TextField textField = new TextField();
-        collectionListListView.getItems().add(textField);
-        amountOfItemsLabel.setText(collectionListListView.getItems().size() + " words");
-    }
-
     @FXML
     void onExportButtonClicked(ActionEvent event) {
         updateTitle();
@@ -103,13 +91,6 @@ public class WordlistEditorController extends CollectionListEditorController{
     }
 
     @FXML
-    void onRemoveButtonClicked(ActionEvent event) {
-        TextField selectedTextField = collectionListListView.getSelectionModel().getSelectedItem();
-        collectionListListView.getItems().remove(selectedTextField);
-        amountOfItemsLabel.setText(collectionListListView.getItems().size() + " words");
-    }
-
-    @FXML
     void onSaveButtonClicked(ActionEvent event) {
         ArrayList<String> invalidWords = new ArrayList<>();
         ArrayList<String> words = new ArrayList<>();
@@ -138,9 +119,9 @@ public class WordlistEditorController extends CollectionListEditorController{
     private void showInvalidWordAlert(List<String> invalidWords) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Mots invalides");
-        alert.setHeaderText("La wordlist contient des mots invalides");
+        alert.setHeaderText("La collection contient des mots invalides");
         StringBuilder builder = new StringBuilder();
-        builder.append("Impossible de sauvegarder la liste car les mots suivants sont invalides:\n");
+        builder.append("Impossible de sauvegarder la collection car les mots suivants sont invalides:\n");
         for(String word : invalidWords){
             builder.append(word).append("\n");
         }
@@ -151,15 +132,5 @@ public class WordlistEditorController extends CollectionListEditorController{
     @FXML
     void onTitleModified(ActionEvent event) {
         wordList.setTitle(collectionListListView.getSelectionModel().getSelectedItem().getText());
-    }
-
-    @FXML
-    void onBackButtonClicked(ActionEvent event) {
-        //if (PopupUtil.sureToContinue()) {
-
-            CollectionPickerView collectionPickerView = new CollectionPickerView(mainApp);
-            mainApp.setSceneContent(collectionPickerView.create());
-
-
     }
 }

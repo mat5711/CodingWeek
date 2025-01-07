@@ -55,7 +55,7 @@ public class WordList extends CollectionList {
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
         Map<String, Object> wordListData = new HashMap<>();
         wordListData.put("title", getTitle());
-        wordListData.put("words", items);
+        wordListData.put("items", items);
 
         try (FileWriter writer = new FileWriter(filepath)) {
             gson.toJson(wordListData, writer);
