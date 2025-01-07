@@ -74,21 +74,23 @@ public class MasterModeGameView implements SubjectObserver {
         }
 
         GridPane gameGridPane = (GridPane) root.lookup("#gameGridPane");
+        if (gameGridPane != null) {
+            // Couleur des cartes déjà choisies
+            for (List<GameCard> row : game.getGrid().getGrid()) {
+                for (GameCard gameCard : row) {
+                    if (gameCard.getIsChosen()) {
+                        int rowNumber = gameCard.getRow();
+                        int colNumber = gameCard.getCol();
+                        // change the color of the border of the button
+                        String newColor = InterfaceConfiguration.getShared().getStringColorBasedOnCardType(gameCard.getCardType());
+                        gameGridPane.getChildren().get(rowNumber * game.getGrid().getCols() + colNumber).setStyle("-fx-background-color: "+newColor+";");
 
-
-        // Couleur des cartes déjà choisies
-        for (List<GameCard> row : game.getGrid().getGrid()) {
-            for (GameCard gameCard : row) {
-                if (gameCard.getIsChosen()) {
-                    int rowNumber = gameCard.getRow();
-                    int colNumber = gameCard.getCol();
-                    // change the color of the border of the button
-                    String newColor = InterfaceConfiguration.getShared().getStringColorBasedOnCardType(gameCard.getCardType());
-                    gameGridPane.getChildren().get(rowNumber * game.getGrid().getCols() + colNumber).setStyle("-fx-background-color: "+newColor+";");
-
+                    }
                 }
             }
+
         }
+
 
         // Temps restant si nécessaire
         Hourglass hourglass = game.getHourglass();

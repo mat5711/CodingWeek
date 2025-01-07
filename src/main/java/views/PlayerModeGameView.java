@@ -80,6 +80,8 @@ public class PlayerModeGameView implements SubjectObserver {
 
         // Cartes déjà jouées
 
+
+
         for (List<GameCard> row : game.getGrid().getGrid()) {
             for (GameCard gameCard : row) {
                 if (gameCard.getIsChosen()) {

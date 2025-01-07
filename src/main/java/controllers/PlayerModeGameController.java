@@ -8,11 +8,14 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Region;
 import model.Game;
 import model.GameGrid;
 import model.Hourglass;
 import views.MasterModeGameView;
+import javafx.geometry.Insets;
 
 public class PlayerModeGameController {
 
@@ -35,12 +38,20 @@ public class PlayerModeGameController {
     ImageView hourglassImageView;
 
     @FXML
-    GridPane gameGridPane;
+    AnchorPane mainPane;
 
     @FXML
     public void initialize() {
         hourglassImageView.setImage(new Image(getClass().getResource("/assets/sablier.jpg").toString()));
         GameGrid grid = game.getGrid();
+        GridPane gameGridPane = new GridPane();
+        gameGridPane.setPrefSize(Region.USE_COMPUTED_SIZE, Region.USE_COMPUTED_SIZE);
+        gameGridPane.setHgap(10);
+        gameGridPane.setVgap(10);
+        gameGridPane.setPadding(new Insets(20, 150, 10, 10));
+        gameGridPane.setId("gameGridPane");
+        mainPane.getChildren().add(gameGridPane);
+
         for (int i = 0; i < grid.getRows(); i++) {
             for (int j = 0; j < grid.getCols(); j++) {
                 final int row = i;
