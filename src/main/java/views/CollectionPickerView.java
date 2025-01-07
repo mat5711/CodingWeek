@@ -6,6 +6,7 @@ import controllers.CollectionPickerController;
 import gameInterface.MainApp;
 import javafx.scene.Parent;
 import javafx.scene.control.ListView;
+import model.WordList;
 import utils.CollectionListManager;
 
 public class CollectionPickerView implements SubjectObserver {
@@ -26,8 +27,13 @@ public class CollectionPickerView implements SubjectObserver {
         System.out.println("CollectionPickerView.update");
         ListView<String> collectionlistNamesListView = (ListView<String>) root.lookup("#collectionNamesListView");
         collectionlistNamesListView.getItems().clear();
-        collectionlistNamesListView.getItems().addAll(CollectionListManager.getInstance().getTitles());
-    }
+        for(String title: CollectionListManager.getInstance().getTitles())
+        if(CollectionListManager.getInstance().getCollection(title) instanceof WordList) {
+            collectionlistNamesListView.getItems().add("<Mots> " + title);
+        }
+        else{
+            collectionlistNamesListView.getItems().add("<Images> " + title);
+        }    }
 
     public Parent create() {
         return root;

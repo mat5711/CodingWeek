@@ -375,10 +375,11 @@ public class CollectionListManager extends Observable {
             removeCollectionlist(collection);
             String directory;
             if(collection instanceof WordList){
-                directory = "/wordlists";
+                directory = "/wordlists/";
             }
             else{
-                directory = "/images";
+                System.out.println("blabla4");
+                directory = "/imagelists/";
             }
             File file = new File("src/main/resources" + directory + collection.getTitle() + ".json");
             if(file.exists()){
