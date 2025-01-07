@@ -170,6 +170,22 @@
     -fx-background-position: center center; /* Centre l'image */
 }
 
-#card{
-    -fx-background-color: green;
+
+.card {
+    -fx-border-color: black;
+    -fx-background-color: #f5e6cc;
+    -fx-border-width: 2;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
 }
+
+.rounded-pane {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #000000;
+    -fx-border-width: 1;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+}
+
+
+

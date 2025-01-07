@@ -3,8 +3,31 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane fx:id="card" prefHeight="100.0" prefWidth="200.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.CardController">
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<AnchorPane fx:id="card" styleClass="card" prefHeight="100.0" prefWidth="200.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.CardController">
    <children>
-      <Label fx:id="labelCard" layoutX="34.0" layoutY="40.0" prefHeight="21.0" prefWidth="132.0" />
+
+
+
+      <Rectangle layoutX="210" layoutY="10" width="70" height="70" arcWidth="5" arcHeight="5" fill="#dcdcdc" stroke="#000000"/>
+
+      <ImageView layoutX="210" layoutY="10" fitWidth="70" fitHeight="70">
+         <image>
+            <Image url="/image/codeNameHead.png" />
+         </image>
+      </ImageView>
+      <!-- Étiquette pour le texte supérieur -->
+      <Label fx:id="labelCardReverse" layoutX="20" layoutY="20" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+
+      <!-- Zone pour la grande étiquette au centre -->
+      <Pane styleClass="rounded-pane" layoutX="20" layoutY="100" prefWidth="260" prefHeight="60" style="-fx-background-color: #ffffff; -fx-border-color: #000000; -fx-border-width: 1;">
+         <Label  fx:id="labelCard" layoutX="70" layoutY="15" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+      </Pane>
+
+
    </children>
 </AnchorPane>
