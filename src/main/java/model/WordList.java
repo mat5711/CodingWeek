@@ -14,12 +14,7 @@ import com.google.gson.GsonBuilder;
 /**
  * Classe représentant une liste de mot dans laquelle seront tirés les mots lors de la partie
  */
-public class WordList {
-
-    /**
-     * Le titre de la wordlist
-     */
-    private String title;
+public class WordList extends ItemList {
 
     /**
      * La liste de mot
@@ -30,7 +25,7 @@ public class WordList {
      * Constructeur par défaut d'une wordlist
      */
     public WordList(String title) {
-        this.title = title;
+        super(title);
         words = new ArrayList<>();
     }
 
@@ -80,22 +75,6 @@ public class WordList {
         else{
             throw new IllegalArgumentException("Le mot que l'on souhaite retirer n'est pas dans la liste.");
         }
-    }
-
-    /**
-     * Donne le titre de la wordlist
-     * @return Le titre de la wordlist
-     */
-    public String getTitle() {
-        return title;
-    }
-
-    /**
-     * Change le titre
-     * @param title Le nouveau titre
-     */
-    public void setTitle(String title) {
-        this.title = title;
     }
 
     /**
