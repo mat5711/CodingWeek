@@ -62,4 +62,11 @@ public abstract class Observable {
             observator.update();
         }
     }
+
+    /**
+     * Récupère les observers
+     */
+    public ArrayList<SubjectObserver> getObservators() {
+        return observators;
+    }
 }

@@ -53,6 +53,7 @@ public class MasterModeGameView implements SubjectObserver {
         this.game = game;
         // remove any observe that is of MasterModeGameViewClass
         game.removeObserverByClass(this.getClass());
+        game.removeObserverByClass(PlayerModeGameView.class);
         game.addObserver(this);
         root = SceneLoader.loadFXML("masterModeGameView.fxml", new MasterModeGameController(mainApp, game));
 
@@ -64,6 +65,10 @@ public class MasterModeGameView implements SubjectObserver {
     }
 
     public void update() {
+        if (!game.getObservators().contains(this)) {
+            scheduler.shutdown();
+            return;
+        }
         if (root == null) {
             return;
         }
@@ -97,8 +102,7 @@ public class MasterModeGameView implements SubjectObserver {
             game.switchPlayingTeam();
             PopupUtil.informTimeElapsed("Temps écoulé, c'est maintenant à l'équipe " + game.getPlayingTeam() + " de jouer");
             // stop the scheduler
-            scheduler.shutdown();
-
+            game.spyTurn();
         }
 
     }

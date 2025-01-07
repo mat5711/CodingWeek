@@ -45,6 +45,9 @@ public class MainApp extends Application {
 
         Platform.runLater(() -> {
             primaryStage.setScene(scene);
+            // set size
+            primaryStage.setWidth(1200);
+            primaryStage.setHeight(800);
         });
     }
 

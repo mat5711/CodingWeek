@@ -51,7 +51,7 @@ public class PlayerModeGameView implements SubjectObserver {
     public PlayerModeGameView(MainApp mainApp, Game game) {
         this.game = game;
         game.removeObserverByClass(this.getClass());
-
+        game.removeObserverByClass(MasterModeGameView.class);
         game.addObserver(this);
 
         playerModeGameController = new PlayerModeGameController(mainApp, game);
@@ -66,6 +66,11 @@ public class PlayerModeGameView implements SubjectObserver {
     }
 
     public void update() {
+        if (!game.getObservators().contains(this)) {
+            scheduler.shutdown();
+            return;
+        }
+
         if (root == null) {
             return;
         }
@@ -122,7 +127,6 @@ public class PlayerModeGameView implements SubjectObserver {
             PopupUtil.informTimeElapsed("Temps écoulé, c'est maintenant à l'équipe " + game.getPlayingTeam() + " de jouer");
             // stop the scheduler
             scheduler.shutdown();
-
         }
     }
 
