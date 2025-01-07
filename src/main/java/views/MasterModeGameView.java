@@ -117,12 +117,27 @@ public class MasterModeGameView implements SubjectObserver {
             Team blueTeam = game.getTeams().get(0);
             Team redTeam = game.getTeams().get(1);
 
-            amountStackCard1.setText(blueTeam.getAmountOfCards() + "");
-            amountFoundCards1.setText(game.getGrid().getRevealedCards(CardType.BLUE_AGENT).size() + "");
-            amountRemainingCards1.setText(game.getGrid().getBlueAgents() - game.getGrid().getRevealedCards(CardType.BLUE_AGENT).size() + "");
-            amountStackCard2.setText(redTeam.getAmountOfCards() + "");
-            amountFoundCards2.setText(game.getGrid().getRevealedCards(CardType.RED_AGENT).size()+ "");
-            amountRemainingCards2.setText(game.getGrid().getRedAgents() - game.getGrid().getRevealedCards(CardType.RED_AGENT).size() + "");
+            int blueAgents = game.getGrid().getBlueAgents();
+            int redAgents = game.getGrid().getRedAgents();
+
+            int blueStack = blueTeam.getAmountOfCards();
+            int redStack = redTeam.getAmountOfCards();
+
+            int blueUsed = game.getGrid().getCardByTeam(blueTeam).size();
+            int redUsed = game.getGrid().getCardByTeam(redTeam).size();
+
+            int remainingStackBlue = blueStack - blueUsed;
+            int remainingStackRed = redStack - redUsed;
+
+            int revealedBlue = game.getGrid().getRevealedCards(CardType.BLUE_AGENT).size();
+            int revealedRed = game.getGrid().getRevealedCards(CardType.RED_AGENT).size();
+
+            amountStackCard1.setText(remainingStackBlue + "");
+            amountFoundCards1.setText(revealedBlue + "");
+            amountRemainingCards1.setText(blueAgents - revealedBlue + "");
+            amountStackCard2.setText(remainingStackRed + "");
+            amountFoundCards2.setText(revealedRed + "");
+            amountRemainingCards2.setText(redAgents - revealedRed + "");
         }
 
     }

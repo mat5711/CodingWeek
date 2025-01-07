@@ -88,6 +88,7 @@ public class PlayerModeGameView implements SubjectObserver {
                 }
             });
             return;
+
         }
 
         GridPane gameGridPane = (GridPane) root.lookup("#gameGridPane");
@@ -114,10 +115,11 @@ public class PlayerModeGameView implements SubjectObserver {
 
         // Mettre à jour l'indice et le nombre de mot à deviner
         Label hintLabel = (Label) root.lookup("#hintLabel");
-        Label amountOfWordsLabel = (Label) root.lookup("#amountOfWords");
-        hintLabel.setText(game.getCurrentHint());
-        amountOfWordsLabel.setText(game.getCurrentHintCount() + "");
-
+        if (hintLabel != null) {
+            Platform.runLater(() -> hintLabel.setText(game.getCurrentHint()));
+        } else {
+            System.out.println("Label hintLabel not found");
+        }
         // mettre à jour l'affichage du temps restant
         Hourglass hourglass = game.getHourglass();
         if (hourglass != null) {
@@ -132,6 +134,42 @@ public class PlayerModeGameView implements SubjectObserver {
             PopupUtil.informTimeElapsed("Temps écoulé, c'est maintenant à l'équipe " + game.getPlayingTeam().getId() + " de jouer");
             // stop the scheduler
             scheduler.shutdown();
+        }
+
+        // stats on the left :
+        Label amountStackCard1 = (Label) root.lookup("#amountStackCard1");
+        Label amountFoundCards1 = (Label) root.lookup("#amountFoundCards1");
+        Label amountRemainingCards1 = (Label) root.lookup("#amountRemainingCards1");
+        Label amountStackCard2 = (Label) root.lookup("#amountStackCard2");
+        Label amountFoundCards2 = (Label) root.lookup("#amountFoundCards2");
+        Label amountRemainingCards2 = (Label) root.lookup("#amountRemainingCards2");
+
+        if (amountFoundCards1 != null && amountFoundCards2 != null && amountRemainingCards1 != null && amountRemainingCards2 != null && amountStackCard1 != null && amountStackCard2 != null) {
+            Team blueTeam = game.getTeams().get(0);
+            Team redTeam = game.getTeams().get(1);
+
+            int blueAgents = game.getGrid().getBlueAgents();
+            int redAgents = game.getGrid().getRedAgents();
+
+            int blueStack = blueTeam.getAmountOfCards();
+            int redStack = redTeam.getAmountOfCards();
+
+            int blueUsed = game.getGrid().getCardByTeam(blueTeam).size();
+            int redUsed = game.getGrid().getCardByTeam(redTeam).size();
+
+            int remainingStackBlue = blueStack - blueUsed;
+            int remainingStackRed = redStack - redUsed;
+
+            int revealedBlue = game.getGrid().getRevealedCards(CardType.BLUE_AGENT).size();
+            int revealedRed = game.getGrid().getRevealedCards(CardType.RED_AGENT).size();
+
+            amountStackCard1.setText(remainingStackBlue + "");
+            amountFoundCards1.setText(revealedBlue + "");
+            amountRemainingCards1.setText(blueAgents - revealedBlue + "");
+            amountStackCard2.setText(remainingStackRed + "");
+            amountFoundCards2.setText(revealedRed + "");
+            amountRemainingCards2.setText(redAgents - revealedRed + "");
+
         }
     }
 
