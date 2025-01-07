@@ -128,7 +128,7 @@ public class Game extends Observable {
         if (hourglass == null) {
             return;
         }
-        hourglass.stop();
+        hourglass.reset();
 
         TimerTask mainHourGlassTask = new TimerTask() {
             @Override

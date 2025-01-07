@@ -9,12 +9,9 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Region;
 import javafx.util.Pair;
-import model.Game;
-import model.GameGrid;
-import model.InterfaceConfiguration;
+import model.*;
 import views.PlayerModeGameView;
 import javafx.geometry.Insets;
-import model.GameCard;
 
 import java.util.Optional;
 
@@ -24,11 +21,15 @@ public class MasterModeGameController {
     private MainApp mainApp;
     private Game game;
 
+    /**
+     * Vrai si une fenêtre de dialogue est ouverte
+     */
+    private boolean isPrompting;
 
     public MasterModeGameController(MainApp mainApp, Game game) {
         this.mainApp = mainApp;
         this.game = game;
-
+        isPrompting = false;
     }
 
     @FXML
@@ -58,8 +59,14 @@ public class MasterModeGameController {
     @FXML
     public void onPlayerTurnClicked() {
 
+        isPrompting = true;
+        Hourglass currentHourglasss = game.getHourglass();
+        if (currentHourglasss != null) {
+            currentHourglasss.pause();
+        }
         Optional<Pair<String, Integer>> result = PopupUtil.hintAndCountPopup(game.getPlayingTeam());
-        result.ifPresent(hintAndCount -> {
+        boolean present = false;
+        result.ifPresentOrElse(hintAndCount -> {
             String hintText = hintAndCount.getKey();
             int count = hintAndCount.getValue();
             System.out.println("Indice: " + hintText + ", Nombre de mots: " + count);
@@ -68,7 +75,15 @@ public class MasterModeGameController {
             game.playerTurn();
             mainApp.setSceneContent(playerModeGameView.create());
             game.notifyObservers();
-        });
+        },
+                () -> {
+                    isPrompting = false;
+                    if (currentHourglasss != null) {
+                        currentHourglasss.resume();
+                    }
+                });
+
+
     }
 
     @FXML
@@ -98,6 +113,10 @@ public class MasterModeGameController {
 
         dialog.getDialogPane().setContent(gridPane);
         dialog.showAndWait();
+    }
+
+    public boolean getIsPrompting() {
+        return isPrompting;
     }
 
 
