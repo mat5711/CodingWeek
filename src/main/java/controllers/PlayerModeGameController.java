@@ -59,12 +59,13 @@ public class PlayerModeGameController {
                 Button button = new Button(grid.getCell(i, j).getWord());
                 gameGridPane.add(button, j, i);
                 button.setOnAction(event -> {
-                    game.onPlayerClicked(row, col);
+                    askVerification(row, col);
                 });
             }
         }
         game.notifyObservers();
     }
+
 
 
     @FXML
@@ -75,6 +76,20 @@ public class PlayerModeGameController {
         if (currentHourglass != null) {
             currentHourglass.pause();
         }
+        // Deux choix : si qqn a gagné, fin de partie, sinon on continue
+        Integer gameOver = game.isGameOver();
+        if (gameOver != null) {
+            // finito
+            String message = "L'équipe " + gameOver + " a gagné !";
+            PopupUtil.showConfirmationDialog("Fin de partie", message, "Confirmez lorsque vous avez terminé.", confirmed -> {
+                if (confirmed) {
+                    System.out.println("PlayerModeGameController.onEndTurnClicked and checked");
+                    mainApp.setSceneContent(views.MainMenuView.create(mainApp));
+                }
+            });
+            return;
+        }
+
         PopupUtil.showConfirmationDialog("Tour des espions", "Passer aux espions", "Confirmez lorsque les espions ont l'ordinateur en main.", confirmed -> {
 
             if (confirmed) {
@@ -97,6 +112,21 @@ public class PlayerModeGameController {
 
     public boolean getIsPrompting() {
         return isPrompting;
+    }
+
+    /**
+     * A chaque clic sur une case, un joueur a deux choix : soit la valider, et sa vraie couleur est révélée.
+     * Soit ils ne sont pas sûrs et rien ne se passent
+     */
+    public void askVerification(int row, int col) {
+        isPrompting = true;
+        PopupUtil.showConfirmationDialog("Vérification", "Vérifier la carte", "Confirmez lorsque vous avez vérifié la carte.", confirmed -> {
+            if (confirmed) {
+                System.out.println("PlayerModeGameController.askVerification and checked");
+                game.onPlayerClicked(row, col);
+            }
+        });
+        isPrompting = false;
     }
 
 }

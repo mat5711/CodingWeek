@@ -14,6 +14,16 @@ public class GameGrid {
     private List<GameCard> gameCards;
 
     /**
+     * Nombre d'agents bleus (équipe 1) sur la grille.
+     */
+    private int blueAgents;
+
+    /**
+     * Nombre d'agents rouges (équipe 2) sur la grille.
+     */
+    private int redAgents;
+
+    /**
      * Constructeur pour initialiser une grille de jeu avec un nombre de rangées, de colonnes et une thématique spécifique.
      *
      * @param rows     Le nombre de rangées de la grille.
@@ -26,6 +36,8 @@ public class GameGrid {
         this.thematic = thematic;
         this.gameCards = new ArrayList<>();
         this.grid = new ArrayList<>();
+        this.blueAgents = 0;
+        this.redAgents = 0;
 
         initializeCards();
 
@@ -44,8 +56,8 @@ public class GameGrid {
      */
     private void initializeCards() {
         int totalCards = rows * cols;
-        int redAgents = calculateTeamAgents(totalCards, true); // Agent rouge (~30% par défaut).
-        int blueAgents = calculateTeamAgents(totalCards, false); // Agent bleu (~30% par défaut).
+        redAgents = calculateTeamAgents(totalCards, true); // Agent rouge (~30% par défaut).
+        blueAgents = calculateTeamAgents(totalCards, false); // Agent bleu (~30% par défaut).
         int neutrals = calculateNeutrals(totalCards);
 
 
@@ -142,6 +154,11 @@ public class GameGrid {
 
     public GameCard getCell(int row, int col) {return grid.get(row).get(col);}
 
+    /**
+     * Retourne toutes les cartes d'un type donné
+     * @param type
+     * @return
+     */
     public List<GameCard> getCardByType(CardType type) {
         List<GameCard> cards = new ArrayList<>();
         for (List<GameCard> row : grid) {
@@ -153,6 +170,46 @@ public class GameGrid {
         }
         return cards;
     }
+
+    public List<GameCard> getWellPlacedCardsByTeam(int team) {
+        List<GameCard> cards = new ArrayList<>();
+        for (List<GameCard> row : grid) {
+            for (GameCard card : row) {
+                if (card.getIsChosen() != null && card.getIsChosen() == team && card.getCardType() == (team == 1 ? CardType.BLUE_AGENT : CardType.RED_AGENT)) {
+                    cards.add(card);
+                }
+            }
+        }
+        return cards;
+    }
+
+    /**
+     * Retourne toutes les cartes d'une équipe donnée
+     * @param team
+     * @return
+     */
+    private List<GameCard> getCardByTeam(int team) {
+        List<GameCard> cards = new ArrayList<>();
+        for (List<GameCard> row : grid) {
+            for (GameCard card : row) {
+                if (card.getIsChosen() != null && card.getIsChosen() == team) {
+                    cards.add(card);
+                }
+            }
+        }
+        return cards;
+    }
+
+
+    public int getRedAgents() {
+        return redAgents;
+    }
+
+    public int getBlueAgents() {
+            return blueAgents;
+        }
+
+
 
 
 

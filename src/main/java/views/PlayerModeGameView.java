@@ -43,6 +43,8 @@ public class PlayerModeGameView implements SubjectObserver {
 
     private PlayerModeGameController playerModeGameController;
 
+    private MainApp mainApp;
+
     /**
      * Constructeur par défaut
      * @param mainApp L'application principale
@@ -50,6 +52,7 @@ public class PlayerModeGameView implements SubjectObserver {
      */
     public PlayerModeGameView(MainApp mainApp, Game game) {
         this.game = game;
+        this.mainApp = mainApp;
         game.removeObserverByClass(this.getClass());
         game.removeObserverByClass(MasterModeGameView.class);
         game.addObserver(this);
@@ -74,6 +77,22 @@ public class PlayerModeGameView implements SubjectObserver {
         if (root == null) {
             return;
         }
+
+        // check fin de jeu
+        Integer gameOver = game.isGameOver();
+        if (gameOver != null) {
+            scheduler.shutdown();
+            // finito
+            String message = "L'équipe " + gameOver + " a gagné !";
+            PopupUtil.showConfirmationDialog("Fin de partie", message, "Confirmez lorsque vous avez terminé.", confirmed -> {
+                if (confirmed) {
+                    System.out.println("PlayerModeGameController.onEndTurnClicked and checked");
+                    mainApp.setSceneContent(views.MainMenuView.create(mainApp));
+                }
+            });
+            return;
+        }
+
         GridPane gameGridPane = (GridPane) root.lookup("#gameGridPane");
 
         System.out.println("PlayerModeGameView.update");
@@ -81,10 +100,9 @@ public class PlayerModeGameView implements SubjectObserver {
         // Cartes déjà jouées
 
 
-
         for (List<GameCard> row : game.getGrid().getGrid()) {
             for (GameCard gameCard : row) {
-                if (gameCard.getIsChosen()) {
+                if (gameCard.getIsChosen() != null) {
                     int rowNumber = gameCard.getRow();
                     int colNumber = gameCard.getCol();
                     // change the color of the border of the button
@@ -95,19 +113,7 @@ public class PlayerModeGameView implements SubjectObserver {
             }
         }
 
-        // Cartes actuellement sélectionnées
 
-        List<GameCard> playedCards = game.getPlayedCards();
-        if (!playedCards.isEmpty()) {
-            for (GameCard card : playedCards) {
-                //System.out.println(card.getWord());
-                int row = card.getRow();
-                int col = card.getCol();
-                // change the color of the border of the button
-                String newColor = game.getPlayingTeam() == 1 ? "#0000ff" : "#ff0000";
-                gameGridPane.getChildren().get(row * game.getGrid().getCols() + col).setStyle("-fx-border-color: "+newColor+";");
-            }
-        }
 
         // Mettre à jour l'indice et le nombre de mot à deviner
         Label hintLabel = (Label) root.lookup("#hintLabel");

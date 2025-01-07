@@ -8,7 +8,7 @@ public class GameCard {
     private String word;
     private Image image;
     private CardType cardType;
-    private boolean isChosen; // true si la carte a été choisie, et validée à un tour
+    private Integer isChosen; // null si non choisie, sinon le numéro de l'équipe qui l'a choisie
 
 
 
@@ -20,7 +20,7 @@ public class GameCard {
         this.word = word;
         this.cardType = cardType;
         this.image = null;
-        isChosen = false;
+        isChosen = null;
     }
 
     public int getRow() {return row;}
@@ -38,6 +38,24 @@ public class GameCard {
     public Image getImage() {return image;}
     public void setImage(Image image) {this.image = image;}
 
-    public boolean getIsChosen() {return isChosen;}
-    public void setIsChosen(boolean isChosen) {this.isChosen = isChosen;}
+    public Integer getIsChosen() {return isChosen;}
+    public void setIsChosen(Integer isChosen) {this.isChosen = isChosen;}
+
+    /**
+     * Lorsqu'une équipe clique sur une carte et est validée, la carte est alors "chosen"
+     * Il faut aussi renvoyer l'information : est-elle de la bonne équipe, ou bien est-ce l'assassin ?
+     * @param playingTeam
+     */
+    public Integer verify(int playingTeam) {
+        isChosen = playingTeam;
+        if (cardType == CardType.ASSASSIN) {
+            return -1;
+        } else if (cardType == CardType.RED_AGENT && playingTeam == 1) {
+            return 1;
+        } else if (cardType == CardType.BLUE_AGENT && playingTeam == 2) {
+            return 2;
+        } else {
+            return null;
+        }
+    }
 }

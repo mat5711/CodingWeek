@@ -12,7 +12,6 @@ public class Game extends Observable {
 
     private GameParameters parameters;
     private GameGrid grid;
-    List<GameCard> playedCards; // Cartes déjà sélectionnées au tour actuel
 
     /**
      * L'indice courant
@@ -51,7 +50,6 @@ public class Game extends Observable {
         String thematic = parameters.getThemeListText();
         grid = new GameGrid(gridSize, gridSize, thematic);
 
-        playedCards = new ArrayList<>();
 
         currentHint = null;
         currentHintCount = -1;
@@ -77,26 +75,21 @@ public class Game extends Observable {
      */
     public void onPlayerClicked(int row, int col) {
         GameCard card = grid.getCell(row, col);
+        notifyObservers();
+
         if (card == null) {
             throw new RuntimeException("Cellule vide en position " + row + ", " + col);
         }
 
-        if (card.getIsChosen()) {
+        if (card.getIsChosen() != null) {
             return;
         }
 
-        if (playedCards.contains(card)) {
-            playedCards.remove(card);
-        } else {
-            playedCards.add(card);
-        }
-
+        Integer verify = card.verify(playingTeam);
+        // TODO : verify est un assassin ou mauvaise carte
         notifyObservers();
     }
 
-    public List<GameCard> getPlayedCards() {
-        return playedCards;
-    }
 
     public GameGrid getGrid() {
         return grid;
@@ -153,13 +146,7 @@ public class Game extends Observable {
     public void spyTurn() {
         isSpyTurn = true;
         runHourglass();
-        if (playedCards.isEmpty()) return;
-        for (GameCard gameCard : playedCards) {
-            //CardType currentTeam = playingTeam == 1 ? CardType.BLUE_AGENT : CardType.RED_AGENT;
-            //if (grid.getCardByType(currentTeam).contains())
-            gameCard.setIsChosen(true);
-        }
-        playedCards.clear();
+
     }
 
     public void setCurrentHint(String hint, int count) {
@@ -183,6 +170,33 @@ public class Game extends Observable {
 
     public boolean isTimeElapsed() {
         return isTimeElapsed;
+    }
+
+    /**
+     * Permet de savoir l'état de fin de la partie selon les règles suivantes :
+     * - Si la carte assassin est retournée, l'équipe qui NE L'A PAS retournée gagne
+     * - Si l'équipe 1 a trouvé tous ses mots, elle gagne
+     * - Sinon si l'équipe 2 a trouvé tous ses mots, elle gagne
+     * - Sinon si l'équipe 1 a utilisé toutes ses cartes, l'équipe 2 gagne
+     * - Sinon si l'équipe 2 a utilisé toutes ses cartes, l'équipe 1 gagne
+     * @return null si la partie n'est pas terminée, -1 si la partie est terminée mais qu'il n'y a pas de gagnant, 1 si l'équipe 1 a gagné, 2 si l'équipe 2 a gagné
+     */
+    public Integer isGameOver() {
+        System.out.println("Game.isGameOver: getCardByTeam1 = " + grid.getWellPlacedCardsByTeam(1).size() + " && blue agents : " + grid.getBlueAgents() + " && red agents : " + grid.getRedAgents());
+        if (grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen() != null) {
+            System.out.println("Game.isGameOver: assassin = " + grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen());
+            return grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen() == 1 ? 2 : 1;
+        } else if (grid.getWellPlacedCardsByTeam(1).size() == grid.getBlueAgents()) {
+            return 1;
+        } else if (grid.getWellPlacedCardsByTeam(2).size() == grid.getRedAgents()) {
+            System.out.println("Game.isGameOver: getCardByTeam2 = " + grid.getWellPlacedCardsByTeam(2).size());
+            return 2;
+        }// else if (grid.getCardByTeam(1).size() == 0) {
+        //    return 2;
+        //} else if (grid.getCardByTeam(2).size() == 0) {
+        //    return 1;
+        //}
+        return null;
     }
 
 }

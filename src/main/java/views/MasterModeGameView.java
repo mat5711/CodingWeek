@@ -78,7 +78,7 @@ public class MasterModeGameView implements SubjectObserver {
             // Couleur des cartes déjà choisies
             for (List<GameCard> row : game.getGrid().getGrid()) {
                 for (GameCard gameCard : row) {
-                    if (gameCard.getIsChosen()) {
+                    if (gameCard.getIsChosen() != null) {
                         int rowNumber = gameCard.getRow();
                         int colNumber = gameCard.getCol();
                         // change the color of the border of the button
