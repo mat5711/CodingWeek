@@ -1,36 +1,4 @@
 
-.game-title {
-    -fx-font-size: 48px;
-    -fx-font-family: "Codename Coder Free 4F";
-    -fx-text-fill: white;
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.8), 10, 0.5, 0, 0);
-}
-
-.menu-button {
-    -fx-background-color: transparent;
-    -fx-text-fill: white;
-    -fx-font-size: 24px;
-    -fx-font-family: "Your Custom Font";
-    -fx-border-color: white;
-    -fx-border-width: 2px;
-    -fx-border-radius: 5px;
-    -fx-padding: 10px 20px;
-    -fx-cursor: hand;
-}
-
-.menu-button:hover {
-    -fx-background-color: rgba(255, 255, 255, 0.2);
-    -fx-scale-x: 1.1;
-    -fx-scale-y: 1.1;
-}
-
-.text{
-    -fx-font-family: "Codename Coder Free 4F";
-}
-
-.label{
-    -fx-font-family: "Codename Coder Free 4F";
-}
 
 
 .button{
@@ -43,16 +11,26 @@
 }
 
 #mainMenu{
-    -fx-background-image: url("/image/codeNamesBackground.png"); /* Assurez-vous que le chemin est correct */
+    -fx-font-family: "Codename Coder Free 4F";
+    -fx-background-image: url("/image/background.png"); /* Assurez-vous que le chemin est correct */
     -fx-background-size: cover;
     -fx-background-repeat: no-repeat; /* Empêche la répétition de l'image */
     -fx-background-position: center center; /* Centre l'image */
-    -fx-border-color: black;
-    -fx-border-width: 2px;
-    -fx-border-radius: 30px;
+}
 
-    /* Superposition semi-transparente */
-    -fx-background-color: rgba(255, 0, 0, 0.3); /* Rouge avec 30% d'opacité */
-    -fx-background-insets: 0; /* Applique la couleur sur toute la surface */
-    -fx-background-radius: 30px; /* Correspond au rayon du bord */
+
+#settingsPage{
+    -fx-font-family: "Codename Coder Free 4F";
+    -fx-background-image: url("/image/background.png");
+    -fx-background-size: cover;
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center center; /* Centre l'image */
+}
+
+#gameModePage{
+    -fx-font-family: "Codename Coder Free 4F";
+    -fx-background-image: url("/image/background.png");
+    -fx-background-size: cover;
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center center; /* Centre l'image */
 }
