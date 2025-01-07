@@ -69,11 +69,12 @@ public class Game extends Observable {
 
 
     /**
-     * Appelée lorsqu'un joueur clique sur une carte, désignée par
+     * Appelée lorsqu'un joueur clique sur une carte désignée par
      * @param row sa ligne
      * @param col et sa colonne
+    * @return null si carte mal choisie, 1/2 selon que l'équipe 1/2 a le droit de continuer a jouer
      */
-    public void onPlayerClicked(int row, int col) {
+    public Integer onPlayerClicked(int row, int col) {
         GameCard card = grid.getCell(row, col);
         notifyObservers();
 
@@ -82,12 +83,13 @@ public class Game extends Observable {
         }
 
         if (card.getIsChosen() != null) {
-            return;
+            return -1;
         }
 
-        Integer verify = card.verify(playingTeam);
-        // TODO : verify est un assassin ou mauvaise carte
+        // renvoie null (carte mal choisie) si la carte est mal choisie ET que ce n'est pas un neutral
+        Integer verify = card.verify(playingTeam) == null && card.getCardType() != CardType.NEUTRAL ? null : playingTeam;
         notifyObservers();
+        return verify;
     }
 
 

@@ -44,15 +44,18 @@ public class GameCard {
     /**
      * Lorsqu'une équipe clique sur une carte et est validée, la carte est alors "chosen"
      * Il faut aussi renvoyer l'information : est-elle de la bonne équipe, ou bien est-ce l'assassin ?
+     * - Assassin : -1
+     * - Bonne équipe : 1 ou 2
+     * - Mauvaise équipe : null
      * @param playingTeam
      */
     public Integer verify(int playingTeam) {
-        isChosen = playingTeam;
+        if (isChosen == null) { isChosen = playingTeam; }
         if (cardType == CardType.ASSASSIN) {
             return -1;
-        } else if (cardType == CardType.RED_AGENT && playingTeam == 1) {
+        } else if (cardType == CardType.BLUE_AGENT && playingTeam == 1) {
             return 1;
-        } else if (cardType == CardType.BLUE_AGENT && playingTeam == 2) {
+        } else if (cardType == CardType.RED_AGENT && playingTeam == 2) {
             return 2;
         } else {
             return null;

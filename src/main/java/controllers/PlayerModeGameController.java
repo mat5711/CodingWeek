@@ -123,7 +123,16 @@ public class PlayerModeGameController {
         PopupUtil.showConfirmationDialog("Vérification", "Vérifier la carte", "Confirmez lorsque vous avez vérifié la carte.", confirmed -> {
             if (confirmed) {
                 System.out.println("PlayerModeGameController.askVerification and checked");
-                game.onPlayerClicked(row, col);
+                Integer verified = game.onPlayerClicked(row, col);
+                if (verified == null) {
+                    // La carte est mal choisie, on passe le tour
+                    PopupUtil.showConfirmationDialog("Mauvais choix", "La carte était à l'autre équipe", "Confirmez pour passer au tour suivant.", confirmed1 -> {
+                        if (confirmed1) {
+                            onEndTurnClicked();
+                            return;
+                        }
+                    });
+                }
             }
         });
         isPrompting = false;
