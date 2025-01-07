@@ -3,6 +3,7 @@ package controllers;
 import common.PopupUtil;
 import gameInterface.MainApp;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -14,6 +15,7 @@ import model.*;
 import views.PlayerModeGameView;
 import javafx.geometry.Insets;
 
+import java.io.IOException;
 import java.util.Optional;
 
 public class MasterModeGameController {
@@ -42,27 +44,48 @@ public class MasterModeGameController {
     @FXML
     public void initialize() {
         hourglassImageView.setImage(new Image(getClass().getResource("/assets/sablier.jpg").toString()));
+
+        // Récupération de la grille (logique du jeu)
         GameGrid grid = game.getGrid();
+
+        // Création du GridPane
         GridPane gameGridPane = new GridPane();
         gameGridPane.setPrefSize(Region.USE_COMPUTED_SIZE, Region.USE_COMPUTED_SIZE);
         gameGridPane.setHgap(10);
         gameGridPane.setVgap(10);
         gameGridPane.setPadding(new Insets(20, 150, 10, 10));
         gameGridPane.setId("gameGridPane");
+
+        // On ajoute ce GridPane dans votre conteneur principal (mainPane)
         mainPane.getChildren().add(gameGridPane);
+
+        // Pour chaque cellule de la grille...
         for (int i = 0; i < grid.getRows(); i++) {
             for (int j = 0; j < grid.getCols(); j++) {
-                final int row = i;
-                final int col = j;
-                Label label = new Label(grid.getCell(i, j).getWord());
-                // add a border
-                label.setStyle("-fx-border-color: #000");
-                gameGridPane.add(label, j, i);
 
+                try {
+                    // 1. Charger le FXML de la carte
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/cardStyle.fxml"));
+                    AnchorPane cardRoot = loader.load();  // cardRoot est le AnchorPane racine du Card.fxml
+
+                    // 2. Récupérer le contrôleur associé
+                    CardController cardController = loader.getController();
+
+                    // 3. Définir le texte du label en fonction du mot de la grille
+                    cardController.setCardText(grid.getCell(i, j).getWord());
+
+                    // 4. Ajouter la carte (cardRoot) au GridPane
+                    gameGridPane.add(cardRoot, j, i);
+
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
             }
         }
         game.notifyObservers();
+
     }
+
 
     @FXML
     public void onPlayerTurnClicked() {
