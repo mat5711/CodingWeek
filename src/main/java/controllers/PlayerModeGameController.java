@@ -14,6 +14,7 @@ import javafx.scene.layout.Region;
 import model.Game;
 import model.GameGrid;
 import model.Hourglass;
+import model.Team;
 import views.MasterModeGameView;
 import javafx.geometry.Insets;
 
@@ -77,10 +78,10 @@ public class PlayerModeGameController {
             currentHourglass.pause();
         }
         // Deux choix : si qqn a gagné, fin de partie, sinon on continue
-        Integer gameOver = game.isGameOver();
+        Team gameOver = game.isGameOver();
         if (gameOver != null) {
             // finito
-            String message = "L'équipe " + gameOver + " a gagné !";
+            String message = "L'équipe " + gameOver.getId() + " a gagné !";
             PopupUtil.showConfirmationDialog("Fin de partie", message, "Confirmez lorsque vous avez terminé.", confirmed -> {
                 if (confirmed) {
                     System.out.println("PlayerModeGameController.onEndTurnClicked and checked");

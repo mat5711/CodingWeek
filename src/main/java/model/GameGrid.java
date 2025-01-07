@@ -181,11 +181,11 @@ public class GameGrid {
         return cards;
     }
 
-    public List<GameCard> getWellPlacedCardsByTeam(int team) {
+    public List<GameCard> getWellPlacedCardsByTeam(Team team) {
         List<GameCard> cards = new ArrayList<>();
         for (List<GameCard> row : grid) {
             for (GameCard card : row) {
-                if (card.getIsChosen() != null && card.getIsChosen() == team && card.getCardType() == (team == 1 ? CardType.BLUE_AGENT : CardType.RED_AGENT)) {
+                if (card.getIsChosen() != null && card.getIsChosen() == team.getId() && card.getCardType() == team.getTeamColor()) {
                     cards.add(card);
                 }
             }
@@ -218,6 +218,25 @@ public class GameGrid {
     public int getBlueAgents() {
             return blueAgents;
         }
+
+    public CardType getStartingColor() {
+        return startingColor;
+    }
+
+    /**
+     * Récupère la liste des cartes d'une couleur qui sont révélées, peu importe par qui
+     */
+    public List<GameCard> getRevealedCards(CardType type) {
+        List<GameCard> revealedCards = new ArrayList<>();
+        for (List<GameCard> row : grid) {
+            for (GameCard card : row) {
+                if (card.getIsChosen() != null && card.getCardType() == type) {
+                    revealedCards.add(card);
+                }
+            }
+        }
+        return revealedCards;
+    }
 
 
 

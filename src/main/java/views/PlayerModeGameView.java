@@ -9,10 +9,7 @@ import gameInterface.MainApp;
 import javafx.application.Platform;
 import javafx.scene.Parent;
 import javafx.scene.layout.GridPane;
-import model.Game;
-import model.GameCard;
-import model.Hourglass;
-import model.InterfaceConfiguration;
+import model.*;
 import javafx.scene.control.Label;
 
 import java.util.List;
@@ -79,11 +76,11 @@ public class PlayerModeGameView implements SubjectObserver {
         }
 
         // check fin de jeu
-        Integer gameOver = game.isGameOver();
+        Team gameOver = game.isGameOver();
         if (gameOver != null) {
             scheduler.shutdown();
             // finito
-            String message = "L'équipe " + gameOver + " a gagné !";
+            String message = "L'équipe " + gameOver.getId() + " a gagné !";
             PopupUtil.showConfirmationDialog("Fin de partie", message, "Confirmez lorsque vous avez terminé.", confirmed -> {
                 if (confirmed) {
                     System.out.println("PlayerModeGameController.onEndTurnClicked and checked");

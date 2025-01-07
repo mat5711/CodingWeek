@@ -39,6 +39,16 @@ public class Game extends Observable {
     private Hourglass hourglass;
 
 
+    /**
+     * L'équipe bleue (1)
+     */
+    Team blueTeam;
+
+
+    /**
+     * L'équipe rouge (2)
+     */
+    Team redTeam;
 
     /**
      * Indique de quel côté la partie est actuellement
@@ -52,15 +62,30 @@ public class Game extends Observable {
 
     public Game(GameParameters parameters) {
         super();
-        teams = new ArrayList<>(List.of(new Team(CardType.BLUE_AGENT), new Team(CardType.RED_AGENT)));
+        Team blueTeam = new Team(CardType.BLUE_AGENT);
+        Team redTeam = new Team(CardType.RED_AGENT);
+        this.blueTeam = blueTeam;
+        this.redTeam = redTeam;
 
-        playingTeam = teams.get(0);
+        teams = new ArrayList<>(List.of(blueTeam, redTeam));
+
+
+
         this.parameters = parameters;
 
         int gridSize = parameters.getGridSizeInt();
         String thematic = parameters.getThemeListText();
         grid = new GameGrid(gridSize, gridSize, thematic);
 
+        CardType startingColor = grid.getStartingColor();
+        playingTeam = teams.stream()
+                .filter(team -> team.getTeamColor() == startingColor)
+                .findFirst()
+                .orElseThrow(() -> new IllegalStateException("No team with color " + startingColor));
+
+
+        blueTeam.setAmountOfCards(grid.getBlueAgents());
+        redTeam.setAmountOfCards(grid.getRedAgents());
 
         currentHint = null;
         currentHintCount = -1;
@@ -199,17 +224,19 @@ public class Game extends Observable {
      * - Sinon si l'équipe 2 a utilisé toutes ses cartes, l'équipe 1 gagne
      * @return null si la partie n'est pas terminée, -1 si la partie est terminée mais qu'il n'y a pas de gagnant, 1 si l'équipe 1 a gagné, 2 si l'équipe 2 a gagné
      */
-    public Integer isGameOver() {
-        System.out.println("Game.isGameOver: getCardByTeam1 = " + grid.getWellPlacedCardsByTeam(1).size() + " && blue agents : " + grid.getBlueAgents() + " && red agents : " + grid.getRedAgents());
+    public Team isGameOver() {
         if (grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen() != null) {
             System.out.println("Game.isGameOver: assassin = " + grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen());
-            return grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen() == 1 ? 2 : 1;
-        } else if (grid.getWellPlacedCardsByTeam(1).size() == grid.getBlueAgents()) {
-            return 1;
-        } else if (grid.getWellPlacedCardsByTeam(2).size() == grid.getRedAgents()) {
-            System.out.println("Game.isGameOver: getCardByTeam2 = " + grid.getWellPlacedCardsByTeam(2).size());
-            return 2;
-        }// else if (grid.getCardByTeam(1).size() == 0) {
+            return grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen() == 1 ? redTeam : blueTeam;
+        } else if (grid.getRevealedCards(CardType.BLUE_AGENT).size() == grid.getBlueAgents()) {
+            return blueTeam;
+        } else if (grid.getRevealedCards(CardType.BLUE_AGENT).size() == grid.getRedAgents()) {
+            return redTeam;
+        } else if (blueTeam.getAmountOfCards() - grid.getCardByTeam(blueTeam).size() <= 0) {
+            return redTeam;
+        } else if (redTeam.getAmountOfCards() - grid.getCardByTeam(redTeam).size() <= 0) {
+            return blueTeam;
+        }
         //    return 2;
         //} else if (grid.getCardByTeam(2).size() == 0) {
         //    return 1;
@@ -219,5 +246,13 @@ public class Game extends Observable {
 
     public List<Team> getTeams() {
         return teams;
+    }
+
+    public Team getBlueTeam() {
+        return blueTeam;
+    }
+
+    public Team getRedTeam() {
+        return redTeam;
     }
 }
