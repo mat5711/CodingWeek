@@ -30,6 +30,7 @@ public class Hourglass {
      * @param callback La tâche à exécuter une fois que la durée est écoulée.
      */
     public void start(TimerTask callback) {
+        System.out.println("Hourglass.start : " + this);
         if (active) {
             System.out.println("Le sablier est déjà actif !");
             return;
@@ -58,15 +59,18 @@ public class Hourglass {
     }
 
     public void pause() {
+        System.out.println("Hourglass.pause : " + this);
         if (active) {
             timer.cancel(); // Annule le timer
             active = false;
             long elapsedTime = System.currentTimeMillis() - startTime;
             remainingTime -= elapsedTime; // Met à jour le temps restant
+            System.out.println("Hourglass.paused");
         }
     }
 
     public void resume() {
+        System.out.println("Hourglass.resume : " + this);
         // Continue la dernière tâche
         if (!active && remainingTime > 0) {
             timer = new Timer(); // Reinitialize the timer

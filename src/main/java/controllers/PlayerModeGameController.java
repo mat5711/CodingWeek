@@ -11,6 +11,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import model.Game;
 import model.GameGrid;
+import model.Hourglass;
 import views.MasterModeGameView;
 
 public class PlayerModeGameController {
@@ -59,8 +60,9 @@ public class PlayerModeGameController {
     public void onEndTurnClicked() {
         System.out.println("PlayerModeGameController.onEndTurnClicked");
         isPrompting = true;
-        if (game.getHourglass() != null) {
-            game.getHourglass().pause();
+        Hourglass currentHourglass = game.getHourglass();
+        if (currentHourglass != null) {
+            currentHourglass.pause();
         }
         PopupUtil.showConfirmationDialog("Tour des espions", "Passer aux espions", "Confirmez lorsque les espions ont l'ordinateur en main.", confirmed -> {
 
@@ -71,12 +73,14 @@ public class PlayerModeGameController {
                 MasterModeGameView masterModeGameView = new MasterModeGameView(mainApp, game);
                 mainApp.setSceneContent(masterModeGameView.create());
                 game.notifyObservers();
+                return;
+            } else {
+                if (currentHourglass != null) {
+                    currentHourglass.resume();
+                }
+                isPrompting = false;
             }
         });
-        isPrompting = false;
-        if (game.getHourglass() != null) {
-            game.getHourglass().resume();
-        }
     }
 
 

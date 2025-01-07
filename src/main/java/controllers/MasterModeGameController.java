@@ -9,12 +9,9 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Region;
 import javafx.util.Pair;
-import model.Game;
-import model.GameGrid;
-import model.InterfaceConfiguration;
+import model.*;
 import views.PlayerModeGameView;
 import javafx.geometry.Insets;
-import model.GameCard;
 
 import java.util.Optional;
 
@@ -63,11 +60,13 @@ public class MasterModeGameController {
     public void onPlayerTurnClicked() {
 
         isPrompting = true;
-        if (game.getHourglass() != null) {
-            game.getHourglass().pause();
+        Hourglass currentHourglasss = game.getHourglass();
+        if (currentHourglasss != null) {
+            currentHourglasss.pause();
         }
         Optional<Pair<String, Integer>> result = PopupUtil.hintAndCountPopup(game.getPlayingTeam());
-        result.ifPresent(hintAndCount -> {
+        boolean present = false;
+        result.ifPresentOrElse(hintAndCount -> {
             String hintText = hintAndCount.getKey();
             int count = hintAndCount.getValue();
             System.out.println("Indice: " + hintText + ", Nombre de mots: " + count);
@@ -76,11 +75,15 @@ public class MasterModeGameController {
             game.playerTurn();
             mainApp.setSceneContent(playerModeGameView.create());
             game.notifyObservers();
-        });
-        isPrompting = false;
-        if (game.getHourglass() != null) {
-            game.getHourglass().resume();
-        }
+        },
+                () -> {
+                    isPrompting = false;
+                    if (currentHourglasss != null) {
+                        currentHourglasss.resume();
+                    }
+                });
+
+
     }
 
     @FXML
