@@ -60,7 +60,6 @@ public class ImageListEditorController extends CollectionListEditorController {
 
     @FXML
     public void initialize() {
-        // Initialisation de la liste des mots
         for (String filePath : imageList.getItems()) {
             TextField textField = new TextField(filePath);
             collectionListListView.getItems().add(textField);
@@ -108,6 +107,10 @@ public class ImageListEditorController extends CollectionListEditorController {
         File selectedFile = fileChooser.showOpenDialog(stage);
         if(selectedFile != null) {
             ImageList wl = ImageList.loadImageList(selectedFile.getPath());
+            System.out.println("Collection importée:");
+            System.out.println("----Collection d'images----");
+            System.out.println("Titre: " + wl.getTitle());
+            System.out.println("Items: " + wl.getItems());
             CollectionListManager.getInstance().addImageList(wl);
             imageList = wl;
             initialize();

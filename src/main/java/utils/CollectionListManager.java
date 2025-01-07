@@ -285,7 +285,7 @@ public class CollectionListManager extends Observable {
         if(imagelist.getItems().contains(filepath)){
             throw new IllegalArgumentException("Ce mot est déja présent dans la liste de mot.");
         }
-        imagelist.addImage(filepath);
+        imagelist.addItem(filepath);
         notifyObservers();
     }
 
@@ -313,7 +313,7 @@ public class CollectionListManager extends Observable {
      */
     public void removeImage(ImageList imageList, String filepath){
         if(imageList.getItems().contains(filepath)){
-            imageList.removeImage(filepath);
+            imageList.removeItem(filepath);
             notifyObservers();
         }
         else{
