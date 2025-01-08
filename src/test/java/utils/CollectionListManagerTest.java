@@ -22,10 +22,10 @@ class CollectionListManagerTest {
 
     @Test
     void testLoadWordLists() {
-        assertEquals(collectionListManager.getTitles().size(), 2);
+        assertEquals(collectionListManager.getTitles().size(), 5);
         assertTrue(collectionListManager.getTitles().contains("Prenoms"));
         assertTrue(collectionListManager.getTitles().contains("Animaux"));
-        assertEquals(collectionListManager.getCollectionLists().size(),2);
+        assertEquals(collectionListManager.getCollectionLists().size(),5);
     }
 
     @Test
@@ -34,8 +34,8 @@ class CollectionListManagerTest {
         objets.add("Prise");
         objets.add("Multiprise");
         collectionListManager.addWordlist("Objets", objets);
-        assertEquals(collectionListManager.getCollectionLists().size(), 3);
-        assertEquals(collectionListManager.getCollectionLists().get(2).getTitle(),"Objets");
+        assertEquals(collectionListManager.getCollectionLists().size(), 6);
+        assertEquals(collectionListManager.getCollectionLists().get(5).getTitle(),"Objets");
     }
 
     @Test
@@ -86,9 +86,9 @@ class CollectionListManagerTest {
 
     @Test
     public void testRemoveValidWordlist(){
-        assertEquals(collectionListManager.getCollectionLists().size(),2);
-        collectionListManager.removeCollectionlist("Prenoms");
-        assertEquals(collectionListManager.getCollectionLists().size(),1);
+        assertEquals(collectionListManager.getCollectionLists().size(),5);
+        collectionListManager.removeCollectionlist("Animaux");
+        assertEquals(collectionListManager.getCollectionLists().size(),3);
     }
 
     @Test
