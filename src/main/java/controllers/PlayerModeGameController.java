@@ -184,7 +184,7 @@ public class PlayerModeGameController {
             if (confirmed) {
                 System.out.println("PlayerModeGameController.onEndTurnClicked and checked");
                 game.switchPlayingTeam();
-                game.spyTurn();
+                game.spyTurn(true);
                 MasterModeGameView masterModeGameView = new MasterModeGameView(mainApp, game);
                 mainApp.setSceneContent(masterModeGameView.create());
                 game.notifyObservers();

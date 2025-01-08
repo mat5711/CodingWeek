@@ -155,10 +155,11 @@ public class Game extends Observable implements Serializable {
      * Permet de lancer le sablier qui à la fin de son temps appelle la fonction timeElapsed()
      * S'il n'y a pas de sablier associé au type de player actuel, ne rien faire
      */
-    private void runHourglass() {
+    private void runHourglass(boolean hasModeChanged) {
         System.out.println("Game.runHourglass");
         isTimeElapsed = false;
-        if (hourglass != null) {
+
+        if (hasModeChanged && hourglass != null) {
             hourglass.stop();
         }
 
@@ -167,11 +168,11 @@ public class Game extends Observable implements Serializable {
         } else {
             hourglass = parameters.getHourglassPlayer();
         }
+        hourglass.reset();
         System.out.println("Game.runHourglass: hourglass = " + hourglass);
         if (hourglass == null) {
             return;
         }
-        hourglass.reset();
 
         TimerTask mainHourGlassTask = new TimerTask() {
             @Override
@@ -184,18 +185,19 @@ public class Game extends Observable implements Serializable {
 
     /**
      * Quand c'est le tour des joueurs, on remet le sablier à 0
+     * @param hasModeChanged vrai si le mode a changé, faux sinon (càd que il y a eu player -> player)
      */
-    public void playerTurn() {
+    public void playerTurn(boolean hasModeChanged) {
         isSpyTurn = false;
-        runHourglass();
+        runHourglass(hasModeChanged);
     }
 
     /**
      * Quand c'est le tour de l'espion, les cartes sélectionnées passent de la couleur qu'elles doivent être
      */
-    public void spyTurn() {
+    public void spyTurn(boolean hasModeChanged) {
         isSpyTurn = true;
-        runHourglass();
+        runHourglass(hasModeChanged);
 
     }
 
@@ -277,5 +279,9 @@ public class Game extends Observable implements Serializable {
 
     public boolean isSpyTurn() {
         return isSpyTurn;
+    }
+
+    public GameParameters getParameters() {
+        return parameters;
     }
 }

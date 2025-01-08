@@ -195,7 +195,7 @@ public class SettingsController {
         GameParameters parameters = new GameParameters(numberPlayersInt, gridSizeInt, themeListText, checkBoxClickedSpy, checkBoxClickedPlayer, reflexionTimeIntSpy, reflexionTimeIntPlayer, hourglassSpy, hourglassPlayer);
         Game game = new Game(parameters);
         MasterModeGameView gameView = new MasterModeGameView(mainApp, game);
-        game.spyTurn();
+        game.spyTurn(true);
         mainApp.setSceneContent(gameView.create());
     }
 
