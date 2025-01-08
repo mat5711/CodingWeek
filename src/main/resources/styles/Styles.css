@@ -622,10 +622,10 @@ Menu collection picker
     -fx-background-color:#f1f0e2;
 }
 
-#hintToSend{
+#hintToSend {
     -fx-font-family: "Codename Coder Free 4F";
     -fx-text-fill: black;
-
+}
 .alert {
     -fx-background-color: #ffcc00;  /* Couleur de fond de l'alerte */
     -fx-text-fill: #333333;  /* Couleur du texte */
