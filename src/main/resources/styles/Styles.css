@@ -173,14 +173,59 @@
 
 /* Styles de base de la carte */
 .card {
-    -fx-border-color: #B8A387;
-    -fx-background-color: #f5e6cc;
-    -fx-border-width: 2;
+    -fx-border-color: #F7E0C4;
+    -fx-background-color: #F4D8B5;
+    -fx-border-width: 10;
     -fx-border-radius: 5;
-    -fx-background-radius: 5;
+    -fx-background-radius: 10;
     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 0);
     -fx-padding: 5;
 }
+
+
+.blue-card {
+    -fx-border-color: #AAE3EA;
+    -fx-background-color: #04B5CD;
+    -fx-border-width: 10;
+    -fx-border-radius: 5;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 0);
+    -fx-padding: 5;
+}
+
+.red-card {
+    -fx-border-color: #FFB87E;
+    -fx-background-color: #F97829;
+    -fx-border-width: 10;
+    -fx-border-radius: 5;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 0);
+    -fx-padding: 5;
+}
+
+
+
+.white-card {
+    -fx-border-color: #F7E0C4;
+    -fx-background-color: #F4D8B5;
+    -fx-border-width: 10;
+    -fx-border-radius: 5;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 0);
+    -fx-padding: 5;
+}
+
+.black-card {
+    -fx-border-color: #949494;
+    -fx-background-color: #5D5D5D;
+    -fx-border-width: 10;
+    -fx-border-radius: 5;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 0);
+    -fx-padding: 5;
+}
+
+
 
 /* En-tête de la carte */
 .card-header {
@@ -199,6 +244,7 @@
 /* Contenu principal de la carte */
 .card-content {
     -fx-background-color: #ffffff;
+    -fx-background-radius: 5 ;
     -fx-border-color: #000000;
     -fx-border-width: 1;
     -fx-border-radius: 5;

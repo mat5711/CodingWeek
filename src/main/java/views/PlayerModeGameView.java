@@ -7,6 +7,7 @@ import common.SubjectObserver;
 import controllers.PlayerModeGameController;
 import gameInterface.MainApp;
 import javafx.application.Platform;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.layout.GridPane;
 import model.*;
@@ -98,14 +99,31 @@ public class PlayerModeGameView implements SubjectObserver {
         // Cartes déjà jouées
 
 
+
+
+
+
+
         for (List<GameCard> row : game.getGrid().getGrid()) {
             for (GameCard gameCard : row) {
                 if (gameCard.getIsChosen() != null) {
                     int rowNumber = gameCard.getRow();
                     int colNumber = gameCard.getCol();
                     // change the color of the border of the button
-                    String newColor = InterfaceConfiguration.getShared().getStringColorBasedOnCardType(gameCard.getCardType());
-                    gameGridPane.getChildren().get(rowNumber * game.getGrid().getCols() + colNumber).setStyle("-fx-border-color: "+newColor+";");
+
+
+                    String color = InterfaceConfiguration.getShared().getStringColorBasedOnCardType(gameCard.getCardType());
+                    String cardClass = color + "-card";
+
+
+                    Node button = gameGridPane.getChildren().get(rowNumber * game.getGrid().getCols() + colNumber);
+
+                    // Effacez toutes les classes CSS existantes et ajoutez la nouvelle classe
+                    button.getStyleClass().removeAll("red-card", "blue-card"); // Retirer d'autres classes si nécessaire
+                    button.getStyleClass().add(cardClass);
+
+//                    String newColor = InterfaceConfiguration.getShared().getStringColorBasedOnCardType(gameCard.getCardType());
+//                    gameGridPane.getChildren().get(rowNumber * game.getGrid().getCols() + colNumber).setStyle("-fx-border-color: "+newColor+";");
 
                 }
             }
