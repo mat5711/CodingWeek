@@ -41,4 +41,14 @@ public class InterfaceConfiguration {
         }
     }
 
+    private static final class BlitzConfig {
+        // le temps de réflexion de l'espion
+        static final int DEFAULT_SPY_TIME = 60;
+        // le temps de réflexion des joueurs
+        static final int DEFAULT_PLAYER_TIME = 60;
+    }
+
+
+    public int getDefaultSpyTime() {return BlitzConfig.DEFAULT_SPY_TIME;}
+    public int getDefaultPlayerTime() {return BlitzConfig.DEFAULT_PLAYER_TIME;}
 }

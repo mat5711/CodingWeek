@@ -1,5 +1,6 @@
 package controllers;
 
+import common.GameModes;
 import common.GameParameters;
 import gameInterface.MainApp;
 import javafx.event.ActionEvent;
@@ -13,6 +14,7 @@ import javafx.scene.layout.VBox;
 import model.Game;
 
 import model.Hourglass;
+import model.InterfaceConfiguration;
 import utils.CollectionListManager;
 import views.MasterModeGameView;
 
@@ -22,8 +24,14 @@ public class SettingsController {
 
     private final MainApp mainApp;
 
-    public SettingsController(MainApp mainApp) {
+    /**
+     * Le mode de jeu choisi
+     */
+    private GameModes gameMode;
+
+    public SettingsController(MainApp mainApp, GameModes gameMode) {
         this.mainApp = mainApp;
+        this.gameMode = gameMode;
     }
 
     @FXML
@@ -77,6 +85,16 @@ public class SettingsController {
             invinsibleHboxPlayer.setVisible(newValue);
             invinsibleHboxPlayer.setManaged(newValue);
         });
+
+        // si on est en blitz, on coche les cases, et on pré-remplit avec des valeurs arbitraires, et on ne peut pas les décocher
+        if (gameMode == GameModes.BLITZ) {
+            timeLimitSpy.setSelected(true);
+            timeLimitPlayer.setSelected(true);
+            reflexionTimeSpy.setText(InterfaceConfiguration.getShared().getDefaultSpyTime() + "");
+            reflexionTimePlayer.setText(InterfaceConfiguration.getShared().getDefaultPlayerTime() + "");
+            timeLimitSpy.setDisable(true);
+            timeLimitPlayer.setDisable(true);
+        }
 
 
         // remplir la liste déroulante des thèmes
