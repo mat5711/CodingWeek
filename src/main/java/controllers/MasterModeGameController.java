@@ -14,7 +14,6 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.stage.FileChooser;
-import javafx.util.Pair;
 import model.*;
 import views.PlayerModeGameView;
 import javafx.geometry.Insets;
@@ -23,7 +22,6 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectOutputStream;
-import java.util.Optional;
 
 public class MasterModeGameController {
 
@@ -118,22 +116,12 @@ public class MasterModeGameController {
             gameGridPane.getRowConstraints().add(rc);
         }
 
-// Créer et ajouter les cartes
-        for (int i = 0; i < grid.getRows(); i++) {
-            for (int j = 0; j < grid.getCols(); j++) {
-                try {
-                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/cardStyle.fxml"));
-                    AnchorPane cardRoot = loader.load();
-                    CardController cardController = loader.getController();
-                    cardController.setCardText(grid.getCell(i, j).getWord());
-
-                    GridPane.setHalignment(cardRoot, HPos.CENTER);
-                    GridPane.setValignment(cardRoot, VPos.CENTER);
-                    gameGridPane.add(cardRoot, j, i);
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
-            }
+        // Créer et ajouter les cartes
+        if(game.isWordModeOn()){
+            createWordCards(grid, gameGridPane);
+        }
+        else{
+            createImageCards(grid, gameGridPane);
         }
 
 // Ajouter les listeners de redimensionnement
@@ -157,6 +145,50 @@ public class MasterModeGameController {
 
         game.notifyObservers();
 
+    }
+
+    /**
+     * Crée les différentes cartes en mode de jeu mot
+     */
+    public void createWordCards(GameGrid grid, GridPane gameGridPane) {
+        for (int i = 0; i < grid.getRows(); i++) {
+            for (int j = 0; j < grid.getCols(); j++) {
+                try {
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/wordCardStyle.fxml"));
+                    AnchorPane cardRoot = loader.load();
+                    WordCardController wordCardController = loader.getController();
+                    wordCardController.setCardText(grid.getCell(i, j).getWord());
+
+                    GridPane.setHalignment(cardRoot, HPos.CENTER);
+                    GridPane.setValignment(cardRoot, VPos.CENTER);
+                    gameGridPane.add(cardRoot, j, i);
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+    }
+
+    /**
+     * Crée les différentes cartes en mode de jeu mot
+     */
+    public void createImageCards(GameGrid grid, GridPane gameGridPane) {
+        for (int i = 0; i < grid.getRows(); i++) {
+            for (int j = 0; j < grid.getCols(); j++) {
+                try {
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/imageCardStyleOLD.fxml"));
+                    AnchorPane cardRoot = loader.load();
+                    ImageCardController imageCardController = loader.getController();
+                    imageCardController.setCardImage(grid.getCell(i, j));
+
+                    GridPane.setHalignment(cardRoot, HPos.CENTER);
+                    GridPane.setValignment(cardRoot, VPos.CENTER);
+                    gameGridPane.add(cardRoot, j, i);
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
     }
 
 

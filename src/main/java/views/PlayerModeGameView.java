@@ -62,7 +62,6 @@ public class PlayerModeGameView implements SubjectObserver {
 
         // Schedule the update method to run every 0.5 seconds
         scheduler.scheduleAtFixedRate(this::update, 0, 500, TimeUnit.MILLISECONDS);
-
     }
 
     public void update() {

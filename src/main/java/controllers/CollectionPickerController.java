@@ -73,12 +73,10 @@ public class CollectionPickerController {
     void onEditListClicked(ActionEvent event) {
         CollectionList collection = getSelectedWordlist();
         if(collection instanceof WordList){
-            System.out.println("On edite une WordList");
             WordlistEditorView wordlistEditorView = new WordlistEditorView(mainApp, collection);
             mainApp.setSceneContent(wordlistEditorView.create());
         }
         else{
-            System.out.println("On edite une ImageList");
             ImageListEditorView imageListEditorView = new ImageListEditorView(mainApp, collection);
             mainApp.setSceneContent(imageListEditorView.create());
         }

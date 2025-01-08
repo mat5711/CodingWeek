@@ -47,10 +47,8 @@ public abstract class Observable {
         Iterator<SubjectObserver> iterator = observators.iterator();
         while (iterator.hasNext()) {
             SubjectObserver observator = iterator.next();
-            System.out.println("observable class: " + observator.getClass());
             if (clazz.isInstance(observator)) {
                 iterator.remove();
-                System.out.println("removed");
             }
         }
     }

@@ -9,9 +9,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.geometry.HPos;
 import javafx.geometry.VPos;
 import javafx.scene.Node;
-import javafx.scene.control.Button;
-import javafx.scene.control.ButtonType;
-import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
@@ -19,9 +16,7 @@ import javafx.stage.FileChooser;
 import model.Game;
 import model.GameGrid;
 import model.Hourglass;
-import model.Team;
 import views.MasterModeGameView;
-import javafx.geometry.Insets;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -109,32 +104,11 @@ public class PlayerModeGameController {
             gameGridPane.getRowConstraints().add(rc);
         }
 
-// Créer et ajouter les cartes
-        for (int i = 0; i < grid.getRows(); i++) {
-            for (int j = 0; j < grid.getCols(); j++) {
-                try {
-                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/cardStyle.fxml"));
-                    AnchorPane cardRoot = loader.load();
-                    CardController cardController = loader.getController();
-                    cardController.setCardText(grid.getCell(i, j).getWord());
-
-                    GridPane.setHalignment(cardRoot, HPos.CENTER);
-                    GridPane.setValignment(cardRoot, VPos.CENTER);
-
-                    final int row = i;
-                    final int col = j;
-
-                    // on click on card
-                    cardRoot.setOnMouseClicked(event -> {
-                            askVerification(row, col);
-
-                    });
-
-                    gameGridPane.add(cardRoot, j, i);
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
-            }
+        if(game.isWordModeOn()){
+            createWordCards(grid,gameGridPane);
+        }
+        else{
+            createImageCards(grid,gameGridPane);
         }
 
 // Ajouter les listeners de redimensionnement
@@ -153,6 +127,69 @@ public class PlayerModeGameController {
         game.notifyObservers();
     }
 
+    /**
+     * Crée les cartes pour le mode mot
+     */
+    private void createWordCards(GameGrid grid,GridPane gameGridPane) {
+        for (int i = 0; i < grid.getRows(); i++) {
+            for (int j = 0; j < grid.getCols(); j++) {
+                try {
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/wordCardStyle.fxml"));
+                    AnchorPane cardRoot = loader.load();
+                    WordCardController wordCardController = loader.getController();
+                    wordCardController.setCardText(grid.getCell(i, j).getWord());
+
+                    GridPane.setHalignment(cardRoot, HPos.CENTER);
+                    GridPane.setValignment(cardRoot, VPos.CENTER);
+
+                    final int row = i;
+                    final int col = j;
+
+                    // on click on card
+                    cardRoot.setOnMouseClicked(event -> {
+                        askVerification(row, col);
+
+                    });
+
+                    gameGridPane.add(cardRoot, j, i);
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+    }
+
+    /**
+     * Crée les cartes pour le mode image
+     */
+    private void createImageCards(GameGrid grid,GridPane gameGridPane) {
+        for (int i = 0; i < grid.getRows(); i++) {
+            for (int j = 0; j < grid.getCols(); j++) {
+                try {
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/imageCardStyleOLD.fxml"));
+                    AnchorPane cardRoot = loader.load();
+                    ImageCardController imageCardController = loader.getController();
+                    imageCardController.setCardImage(grid.getCell(i, j));
+
+                    GridPane.setHalignment(cardRoot, HPos.CENTER);
+                    GridPane.setValignment(cardRoot, VPos.CENTER);
+
+                    final int row = i;
+                    final int col = j;
+
+                    // on click on card
+                    cardRoot.setOnMouseClicked(event -> {
+                        askVerification(row, col);
+
+                    });
+
+                    gameGridPane.add(cardRoot, j, i);
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+    }
 
 
     @FXML

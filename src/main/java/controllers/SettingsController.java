@@ -138,9 +138,7 @@ public class SettingsController {
 
     @FXML
     void switchGameMode(ActionEvent event) {
-        System.out.println("Mode de jeu modifié");
         wordMode = !wordMode;
-        System.out.println(wordMode);
         updateThemesList();
     }
 
@@ -173,7 +171,9 @@ public class SettingsController {
         }
 
 
-        GameParameters parameters = new GameParameters(numberPlayersInt, gridSizeInt, themeListText, checkBoxClickedSpy, checkBoxClickedPlayer, reflexionTimeIntSpy, reflexionTimeIntPlayer, hourglassSpy, hourglassPlayer);
+        GameParameters parameters = new GameParameters(numberPlayersInt, gridSizeInt, themeListText, checkBoxClickedSpy,
+                checkBoxClickedPlayer, reflexionTimeIntSpy, reflexionTimeIntPlayer, hourglassSpy, hourglassPlayer
+        ,wordMode);
         Game game = new Game(parameters);
         MasterModeGameView gameView = new MasterModeGameView(mainApp, game);
         game.spyTurn();

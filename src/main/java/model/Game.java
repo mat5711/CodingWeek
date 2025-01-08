@@ -45,13 +45,13 @@ public class Game extends Observable implements Serializable {
     /**
      * L'équipe bleue (1)
      */
-    Team blueTeam;
+    private Team blueTeam;
 
 
     /**
      * L'équipe rouge (2)
      */
-    Team redTeam;
+    private Team redTeam;
 
     /**
      * Indique de quel côté la partie est actuellement
@@ -62,6 +62,12 @@ public class Game extends Observable implements Serializable {
      * Vrai si (il y a un temps limite) & (le temps du tour actuel est écoulé)
      */
     private boolean isTimeElapsed;
+
+    /**
+     * Vaut vrai s'il s'agit d'une partie en mode mot
+     * Faux s'il s'agit d'une partie en mode image
+     */
+    private final boolean wordMode;
 
     public Game(GameParameters parameters) {
         super();
@@ -78,8 +84,8 @@ public class Game extends Observable implements Serializable {
 
         int gridSize = parameters.getGridSizeInt();
         String thematic = parameters.getThemeListText();
-        grid = new GameGrid(gridSize, gridSize, thematic);
-
+        wordMode = parameters.getWordMode();
+        grid = new GameGrid(gridSize, gridSize, thematic, this);
         CardType startingColor = grid.getStartingColor();
         playingTeam = teams.stream()
                 .filter(team -> team.getTeamColor() == startingColor)
@@ -94,6 +100,7 @@ public class Game extends Observable implements Serializable {
         currentHintCount = -1;
 
         isSpyTurn = true;
+
     }
 
     public Team getPlayingTeam() {
@@ -273,5 +280,13 @@ public class Game extends Observable implements Serializable {
 
     public boolean isSpyTurn() {
         return isSpyTurn;
+    }
+
+    /**
+     * Permet de savoir si la partie est en mode mot
+     * @return Vrai si la partie est en mode mot, faux sinon
+     */
+    public final boolean isWordModeOn(){
+        return wordMode;
     }
 }

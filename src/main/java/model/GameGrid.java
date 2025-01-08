@@ -1,8 +1,8 @@
 package model;
 
+import javafx.scene.image.Image;
 import utils.CollectionListManager;
 
-import javax.smartcardio.Card;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -29,13 +29,18 @@ public class GameGrid implements Serializable {
     private int redAgents;
 
     /**
+     * La partie dont la grille correspond
+     */
+    private Game game;
+
+    /**
      * Constructeur pour initialiser une grille de jeu avec un nombre de rangées, de colonnes et une thématique spécifique.
      *
      * @param rows     Le nombre de rangées de la grille.
      * @param cols     Le nombre de colonnes de la grille.
      * @param thematic La thématique du jeu, utilisée pour déterminer les types de cartes.
      */
-    public GameGrid(int rows, int cols, String thematic) {
+    public GameGrid(int rows, int cols, String thematic, Game game) {
         this.rows = rows;
         this.cols = cols;
         this.thematic = thematic;
@@ -45,6 +50,7 @@ public class GameGrid implements Serializable {
         this.redAgents = 0;
         // 50/50 chance de commencer avec l'équipe bleue ou rouge
         this.startingColor = Math.random() < 0.5 ? CardType.BLUE_AGENT : CardType.RED_AGENT;
+        this.game = game;
 
         initializeCards();
 
@@ -92,8 +98,9 @@ public class GameGrid implements Serializable {
             gameCards.add(new GameCard(-1, -1, words.remove(0), CardType.NEUTRAL));
         }
 
-        Collections.shuffle(gameCards);
     }
+
+
 
     /**
      * Distribue les cartes sur la grille.
