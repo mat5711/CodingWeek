@@ -2,36 +2,32 @@
 
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.AnchorPane?>
-
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.geometry.Insets?>
-<AnchorPane fx:id="card" styleClass="card" prefHeight="100.0" prefWidth="200.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.CardController">
-   <children>
+<?import javafx.scene.layout.VBox?>
 
+<AnchorPane fx:id="card" styleClass="card" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.CardController">
+   <VBox spacing="10" AnchorPane.topAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.bottomAnchor="0.0">
+      <padding>
+         <Insets top="10" right="10" bottom="10" left="10" />
+      </padding>
 
+      <HBox alignment="CENTER_LEFT" spacing="10">
+         <Label fx:id="labelCardReverse" style="-fx-font-size: 16px; -fx-font-weight: bold;" HBox.hgrow="ALWAYS" />
+         <ImageView fx:id="imageView" styleClass="image-card" fitWidth="70" fitHeight="70" preserveRatio="true">
+            <image>
+               <Image url="/image/codeNameHead.png" />
+            </image>
+         </ImageView>
+      </HBox>
 
-
-
-      <ImageView fx:id="imageView" styleClass="image-card" layoutX="210" layoutY="10" fitWidth="70" fitHeight="70">
-         <image>
-            <Image url="/image/codeNameHead.png" />
-         </image>
-      </ImageView>
-      <!-- Étiquette pour le texte supérieur -->
-      <Label fx:id="labelCardReverse" layoutX="20" layoutY="20" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
-
-      <!-- Zone pour la grande étiquette au centre -->
-      <Pane styleClass="rounded-pane" layoutX="20" layoutY="100" prefWidth="260" prefHeight="60" style="-fx-background-color: #ffffff; -fx-border-color: #000000; -fx-border-width: 1;">
-         <Label  fx:id="labelCard" layoutX="70" layoutY="15" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+      <Pane styleClass="rounded-pane" VBox.vgrow="ALWAYS" style="-fx-background-color: #ffffff; -fx-border-color: #000000; -fx-border-width: 1;">
+         <Label fx:id="labelCard" style="-fx-font-size: 20px; -fx-font-weight: bold;"
+                layoutX="10" layoutY="10" />
       </Pane>
-
-
-   </children>
-   <padding>
-      <Insets top="15" right="15" bottom="15" left="15" />
-   </padding>
+   </VBox>
 </AnchorPane>
