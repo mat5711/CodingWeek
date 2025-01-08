@@ -171,14 +171,15 @@ public class PlayerModeGameView implements SubjectObserver {
         }
 
         // stats on the left :
-        Label amountStackCard1 = (Label) root.lookup("#amountStackCard1");
-        Label amountFoundCards1 = (Label) root.lookup("#amountFoundCards1");
+        //Pareil, je mets en commentaires les labels retirés du fxml
+        //Label amountStackCard1 = (Label) root.lookup("#amountStackCard1");
+        //Label amountFoundCards1 = (Label) root.lookup("#amountFoundCards1");
         Label amountRemainingCards1 = (Label) root.lookup("#amountRemainingCards1");
-        Label amountStackCard2 = (Label) root.lookup("#amountStackCard2");
-        Label amountFoundCards2 = (Label) root.lookup("#amountFoundCards2");
+        //Label amountStackCard2 = (Label) root.lookup("#amountStackCard2");
+        //Label amountFoundCards2 = (Label) root.lookup("#amountFoundCards2");
         Label amountRemainingCards2 = (Label) root.lookup("#amountRemainingCards2");
 
-        if (amountFoundCards1 != null && amountFoundCards2 != null && amountRemainingCards1 != null && amountRemainingCards2 != null && amountStackCard1 != null && amountStackCard2 != null) {
+        if (amountRemainingCards1 != null && amountRemainingCards2 != null) {
             Team blueTeam = game.getTeams().get(0);
             Team redTeam = game.getTeams().get(1);
 
@@ -199,11 +200,7 @@ public class PlayerModeGameView implements SubjectObserver {
 
             Platform.runLater(
                     () -> {
-                        amountStackCard1.setText(remainingStackBlue + "");
-                        amountFoundCards1.setText(revealedBlue + "");
                         amountRemainingCards1.setText(blueAgents - revealedBlue + "");
-                        amountStackCard2.setText(remainingStackRed + "");
-                        amountFoundCards2.setText(revealedRed + "");
                         amountRemainingCards2.setText(redAgents - revealedRed + "");
                     }
             );
