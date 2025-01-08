@@ -2,6 +2,8 @@ package common;
 
 import javafx.application.Platform;
 import javafx.scene.control.*;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.util.Pair;
 import javafx.geometry.Insets;
@@ -14,6 +16,20 @@ import java.util.function.Consumer;
 
 public class PopupUtil {
 
+    private static final String CSS_PATH = "/styles/Styles.css";
+
+    // Appliquez le CSS aux alertes
+    private static void applyCSS(Alert alert) {
+        alert.getDialogPane().getStylesheets().add(PopupUtil.class.getResource(CSS_PATH).toExternalForm());
+    }
+
+    private static void setCustomImage(Alert alert) {
+        Image image = new Image(PopupUtil.class.getResourceAsStream("/image/codeNameHead.png"));
+        ImageView imageView = new ImageView(image);
+        imageView.setFitWidth(40);
+        imageView.setFitHeight(40);
+        alert.setGraphic(imageView);
+    }
 
     public static void showConfirmationDialog(String title, String header, String content, Consumer<Boolean> callback) {
         Platform.runLater(() -> {
@@ -21,6 +37,10 @@ public class PopupUtil {
             alert.setTitle(title);
             alert.setHeaderText(header);
             alert.setContentText(content);
+            applyCSS(alert);
+            alert.setGraphic(null);
+            setCustomImage(alert); // Ajouter une image personnalisée
+
 
             Optional<ButtonType> result = alert.showAndWait();
             boolean confirmed = result.isPresent() && result.get() == ButtonType.OK;
@@ -28,16 +48,6 @@ public class PopupUtil {
         });
     }
 
-    //public static  boolean sureToContinue() {
-    //    return showConfirmationDialog("Confirmation", "Êtes-vous sûr ?", "Voulez-vous continuer ? Les données non sauvegardées seront perdues.");
-    //}
-
-
-    /**
-     * Utilisée lors du tour des espions pour entrer un indice et le nombre de mots à deviner
-     * @param playingTeam Le numéro de l'équipe à qui c'est le tour
-     * @return Une paire contenant l'indice et le nombre de mots à deviner
-     */
     public static Optional<Pair<String, Integer>> hintAndCountPopup(Team playingTeam) {
         Dialog<Pair<String, Integer>> dialog = new Dialog<>();
         dialog.setTitle("Tour des joueurs de l'équipe " + playingTeam.getId());
@@ -63,6 +73,9 @@ public class PopupUtil {
 
         dialog.getDialogPane().setContent(grid);
 
+        // Appliquer le CSS
+        dialog.getDialogPane().getStylesheets().add(PopupUtil.class.getResource(CSS_PATH).toExternalForm());
+
         dialog.setResultConverter(dialogButton -> {
             if (dialogButton == confirmButtonType) {
                 try {
@@ -84,6 +97,7 @@ public class PopupUtil {
             alert.setTitle("Temps écoulé");
             alert.setHeaderText(null);
             alert.setContentText(message);
+            applyCSS(alert); // Appliquez le CSS
             alert.showAndWait();
         });
     }
@@ -94,8 +108,8 @@ public class PopupUtil {
             alert.setTitle("Information");
             alert.setHeaderText(null);
             alert.setContentText(message);
+            applyCSS(alert); // Appliquez le CSS
             alert.showAndWait();
         });
     }
-
 }
