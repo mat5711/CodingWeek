@@ -1,5 +1,6 @@
 package controllers;
 
+import common.JsonValidator;
 import common.PopupUtil;
 import gameInterface.MainApp;
 import javafx.fxml.FXML;
@@ -10,11 +11,15 @@ import javafx.scene.control.TextField;
 import javafx.event.ActionEvent;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+import model.ImageList;
 import model.WordList;
 import utils.CollectionListManager;
 import views.CollectionPickerView;
+import views.WordlistEditorView;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -82,9 +87,20 @@ public class WordlistEditorController extends CollectionListEditorController{
         );
         File selectedFile = fileChooser.showOpenDialog(stage);
         if(selectedFile != null) {
-            WordList wl = WordList.loadWordList(selectedFile.getPath());
-            wordList = wl;
-            initialize();
+            try{
+                String jsonContent = new String(Files.readAllBytes(selectedFile.toPath()));
+                if(JsonValidator.isValidJson(jsonContent)) {
+                    WordList wl = WordList.loadWordList(selectedFile.getPath());
+                    wordList = wl;
+                    initialize();
+                }
+                else{
+                    showAlertInvalidJSON();
+                }
+            }
+            catch (IOException e){
+                showAlertCantReadJSON();
+            }
         }
     }
 

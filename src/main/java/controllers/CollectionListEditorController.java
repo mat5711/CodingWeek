@@ -76,6 +76,11 @@ public abstract class CollectionListEditorController {
             alert.showAndWait();
     }
 
+    /**
+     * Affiche une fenêtre d'alerte lorsque l'utilisateur essaie de sauvegarder une collection avec des
+     * éléments en doubles
+     * @param duplicates La liste des éléments qui sont au moins présents deux fois
+     */
     protected void showAlertDuplicateElement(ArrayList<String> duplicates){
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Items incorrects");
@@ -88,6 +93,28 @@ public abstract class CollectionListEditorController {
             builder.append(duplicate).append("\n");
         }
         alert.setContentText(builder.toString());
+        alert.showAndWait();
+    }
+
+    /**
+     * Affiche une fenêtre d'alerte lorsque le fichier que l'utilisateur essaie d'importer est illisible
+     */
+    protected void showAlertCantReadJSON(){
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Fichier incorrect");
+        alert.setHeaderText("Impossible de lire le fichier");
+        alert.setContentText("Le fichier est illisible. Veuillez vérifier le format et le contenu du fichier.");
+        alert.showAndWait();
+    }
+
+    /**
+     * Affiche une fenêtre d'alerte lorsque le fichier que l'utilisateur essaie d'importer est illisible
+     */
+    protected void showAlertInvalidJSON(){
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Fichier JSON incompatible");
+        alert.setHeaderText("Impossible de charger le fichier car il est incompatible avec notre jeu");
+        alert.setContentText("Le fichier est incompatible. Veuillez vérifier le format et le contenu du fichier.\n");
         alert.showAndWait();
     }
 
