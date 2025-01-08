@@ -24,8 +24,9 @@
          </ImageView>
       </HBox>
 
-      <VBox alignment="CENTER" VBox.vgrow="ALWAYS" styleClass="card-content">
-         <ImageView fx:id="guessCard" fitHeight="400.0" fitWidth="600.0" layoutX="-1.0" layoutY="-1.0" pickOnBounds="true" preserveRatio="true" VBox.vgrow="ALWAYS" />
+      <VBox alignment="CENTER" VBox.vgrow="NEVER" styleClass="card-content" >
+         <ImageView fx:id="guessCard" layoutX="-1.0" layoutY="-1.0" pickOnBounds="false" preserveRatio="true" fitWidth="200" fitHeight="150" VBox.vgrow="NEVER" />
+
       </VBox>
    </VBox>
 </AnchorPane>

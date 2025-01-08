@@ -94,6 +94,16 @@ public class MasterModeGameController {
                         card.setPrefHeight(cardHeight);
                         card.setMaxWidth(cardWidth);
                         card.setMaxHeight(cardHeight);
+                        try {
+                            ImageView guessCard = (ImageView) card.lookup("#guessCard");
+                            if (guessCard != null) {
+                                guessCard.fitHeightProperty().bind(card.heightProperty());
+                                guessCard.fitWidthProperty().bind(card.widthProperty());
+                            }
+
+                        } catch (ClassCastException e) {
+                            // blk
+                        }
                         card.setMinWidth(0);  // Permettre la réduction
                         card.setMinHeight(0); // Permettre la réduction
                     }

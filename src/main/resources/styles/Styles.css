@@ -290,6 +290,18 @@
     -fx-scale-y: 1.03;
 }
 
+
+
+
+#guessCard {
+    
+}
+
+
+
+
+
+
 /* Style pour le conteneur de la grille */
 #gameGridPane {
     -fx-alignment: center;
