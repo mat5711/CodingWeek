@@ -1,0 +1,12 @@
+{
+  "title": "ImagesTests",
+  "items": [
+    "src/main/resources/imagesPourTests/background.png",
+    "src/main/resources/imagesPourTests/blue_agent_1.png",
+    "src/main/resources/imagesPourTests/blue_agent_2.png",
+    "src/main/resources/imagesPourTests/codeNames.png",
+    "src/main/resources/imagesPourTests/neutral_1.png",
+    "src/main/resources/imagesPourTests/neutral_2.png",
+    "src/main/resources/imagesPourTests/red_agent_1.png"
+  ]
+}

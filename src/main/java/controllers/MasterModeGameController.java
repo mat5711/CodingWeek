@@ -176,7 +176,7 @@ public class MasterModeGameController {
         for (int i = 0; i < grid.getRows(); i++) {
             for (int j = 0; j < grid.getCols(); j++) {
                 try {
-                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/imageCardStyleOLD.fxml"));
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/imageCardStyle.fxml"));
                     AnchorPane cardRoot = loader.load();
                     ImageCardController imageCardController = loader.getController();
                     imageCardController.setCardImage(grid.getCell(i, j));
