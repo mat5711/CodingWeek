@@ -158,16 +158,29 @@
 }
 
 #wordListEditor {
-
-    -fx-background-color: transparent;
+    -fx-font-family: "Codename Coder Free 4F";
+    -fx-background-color: linear-gradient(to bottom, #f5deb3, #deb887); /* Gradient from wheat to burlywood */
+    -fx-background-size: cover;
+    -fx-background-repeat: no-repeat; /* Prevents the image from repeating */
+    -fx-background-position: center center; /* Centers the image */
 }
+
+/*
+#wordListPicker {
+    -fx-font-family: "Codename Coder Free 4F";
+    -fx-background-image: url("/image/wooden_table.jpg");
+    -fx-background-size: cover;
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center center;
+}
+*/
 
 #wordListPicker {
     -fx-font-family: "Codename Coder Free 4F";
-    -fx-background-image: url("/image/background.png"); /* Assurez-vous que le chemin est correct */
+    -fx-background-color: linear-gradient(to bottom, #f5deb3, #deb887); /* Gradient from wheat to burlywood */
     -fx-background-size: cover;
-    -fx-background-repeat: no-repeat; /* Empêche la répétition de l'image */
-    -fx-background-position: center center; /* Centre l'image */
+    -fx-background-repeat: no-repeat; /* Prevents the image from repeating */
+    -fx-background-position: center center; /* Centers the image */
 }
 
 
@@ -296,6 +309,220 @@
     }
 }
 
+
+/*
+Menu collection picker
+ */
+
+/* Menu collection picker */
+
+
+
+/* Style pour le SplitPane */
+.split-pane-collection-picker {
+    -fx-background-color: rgba(0, 0, 0, 0.5);
+    -fx-border-color: #B8A387;
+    -fx-border-width: 2;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}
+
+/* Style pour le panneau de gauche */
+.left-pane-collection-picker {
+    -fx-background-color: rgba(255, 255, 255, 0.8);
+    -fx-border-color: #B8A387;
+    -fx-border-width: 2;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}
+
+/* Style pour le panneau de droite */
+.right-pane-collection-picker {
+    -fx-background-color: rgba(255, 255, 255, 0.8);
+    -fx-border-color: #B8A387;
+    -fx-border-width: 2;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}
+
+/* Style pour la ListView */
+.list-view-collection-picker {
+    -fx-background-color: transparent;
+    -fx-border-color: #B8A387;
+    -fx-border-width: 2;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-padding: 5;
+}
+
+/* Style for the right panel VBox */
+.vbox-collection-picker {
+    -fx-spacing: 10;
+    -fx-padding: 10;
+    -fx-background-color: rgba(255, 255, 255, 0.8);
+    -fx-border-color: #B8A387;
+    -fx-border-width: 2;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}
+
+/* Style for the options label */
+.label-options {
+    -fx-font-family: "Codename Coder Free 4F";
+    -fx-font-size: 18px;
+    -fx-text-fill: #000000;
+    -fx-padding: 10;
+}
+
+.button-new-word-list, .button-new-image-list, .button-delete-list, .button-edit-list {
+    -fx-text-fill: #f1f0e2;
+    -fx-border: 2px;
+    -fx-cursor: pointer;
+    -fx-border-radius: 8px;
+    -fx-background-color: rgba(0, 0, 0, 0.3); /* Darker background */
+    -fx-font-size: 18px; /* Larger font size */
+    -fx-padding: 15px; /* Larger padding */
+    -fx-pref-width: 500px; /* Same width for all buttons */
+    -fx-alignment: center; /* Centered text */
+}
+
+.button-new-word-list:hover, .button-new-image-list:hover, .button-delete-list:hover, .button-edit-list:hover {
+    -fx-background-color: rgba(0, 0, 0, 0.4); /* Darker hover background */
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
+    -fx-transition: all 0.3s ease;
+}
+
+/* Style pour la ToolBar */
+/*.toolbar-collection-picker {
+    -fx-background-color: rgba(0, 0, 0, 0.5);
+    -fx-border-color: #B8A387;
+    -fx-border-width: 2;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}
+*/
+
+
+/* Style pour les boutons de la ToolBar
+.button-previous-page, .button-exit {
+    -fx-text-fill: #f1f0e2;
+    -fx-border: 2px;
+    -fx-cursor: pointer;
+    -fx-border-radius: 8px;
+    -fx-background-color: rgba(0, 0, 0, 0.1);
+    -fx-font-size: 16px;
+    -fx-padding: 10px;
+}
+
+.button-previous-page:hover, .button-exit:hover {
+    -fx-background-color: rgba(0, 0, 0, 0.2);
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
+    -fx-transition: all 0.3s ease;
+} */
+
+/* Accessibilité : focus visible */
+.list-view-collection-picker:focus {
+    -fx-border-color: #FFD700;
+    -fx-border-width: 3px;
+}
+
+/* Animations amusantes */
+@keyframes buttonBounce {
+    0%, 20%, 50%, 80%, 100% {
+        -fx-translate-y: 0;
+    }
+    40% {
+        -fx-translate-y: -10px;
+    }
+    60% {
+        -fx-translate-y: -5px;
+    }
+}
+
+.button:hover {
+    -fx-animation: buttonBounce 1s;
+}
+
+
+.list-view-collection-picker {
+    -fx-background-color: transparent;
+    -fx-border-color: #B8A387;
+    -fx-border-width: 2;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-padding: 5;
+    -fx-font-family: "Codename Coder Free 4F";
+    -fx-font-size: 14px;
+    -fx-text-fill: #000000;
+}
+
+/* Style for the ListView cells */
+.list-view-collection-picker .list-cell {
+    /*-fx-background-color: rgba(255, 255, 255, 0.8);*/
+    -fx-border-color: #B8A387;
+    -fx-border-width: 1;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-padding: 5;
+    -fx-text-fill: #000000;
+}
+
+/* Style for the ListView cells on hover */
+.list-view-collection-picker .list-cell:hover {
+    -fx-background-color: rgba(0, 0, 0, 0.1);
+    -fx-text-fill: #000000;
+    -fx-cursor: pointer;
+}
+
+/* Style for the ListView cells when selected */
+.list-view-collection-picker .list-cell:selected {
+    -fx-background-color: #B8A387;
+    -fx-text-fill: #000000;
+}
+
+/* Animation pour les cellules de la ListView */
+@keyframes listCellBounce {
+    0%, 20%, 50%, 80%, 100% {
+        -fx-translate-y: 0;
+    }
+    40% {
+        -fx-translate-y: -5px;
+    }
+    60% {
+        -fx-translate-y: -2.5px;
+    }
+}
+
+.list-view-collection-picker .list-cell:hover {
+    -fx-animation: listCellBounce 0.5s;
+}
+
+/* Style for the TextField */
+.titleTextField {
+    -fx-background-color: transparent;
+    -fx-border-color: #B8A387;
+    -fx-text-fill: #000000;
+    -fx-border-width: 2px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 5px;
+    -fx-font-family: "Codename Coder Free 4F";
+    -fx-font-size: 14px;
+}
+
+/* Style for the TextField when focused */
+.titleTextField:focused {
+    -fx-border-color: #FFD700;
+    -fx-background-color: rgba(255, 255, 255, 0.2);
+    -fx-background-insets: 2;
+}
+
+#collection-iterable-textfield {
+    -fx-text-fill: #000000;
+}
+
 #gameMasterPage{
     -fx-background-image: url("/image/backgroundInGame14.jpg");
     -fx-background-size: cover;
@@ -313,6 +540,7 @@
 #redTeam{
     /*-fx-text-fill: rgba(255, 0, 0, 0.44);*/
     -fx-text-fill: #F97829;
+
 }
 
 
@@ -370,6 +598,15 @@
 
 
 
+
+
+
+
+
+
+
+
+
 /* Style pour les cellules dans la liste déroulante */
 #countToSend .list-cell {
     -fx-text-fill: black;
@@ -388,8 +625,31 @@
 #hintToSend{
     -fx-font-family: "Codename Coder Free 4F";
     -fx-text-fill: black;
+
+.alert {
+    -fx-background-color: #ffcc00;  /* Couleur de fond de l'alerte */
+    -fx-text-fill: #333333;  /* Couleur du texte */
+    -fx-font-size: 14px;  /* Taille de police */
+    -fx-border-radius: 10px;  /* Coins arrondis */
+}
+
+.alert .label {
+    -fx-font-weight: bold;  /* Texte en gras */
+    -fx-font-size: 16px;  /* Taille du texte */
+}
+
+.alert .button {
+    -fx-text-fill: #f1f0e2;
     -fx-border: 2px;
     -fx-cursor: pointer;
     -fx-border-radius: 8px;
     -fx-background-color: rgba(0, 0, 0, 0.1);
+}
+
+.alert .button:hover {
+    -fx-text-fill: #f1f0e2;
+    -fx-border: 2px;
+    -fx-cursor: hand;
+    -fx-border-radius: 8px;
+    -fx-background-color: rgba(0, 0, 0, 0.2); /* Couleur au survol du bouton */
 }

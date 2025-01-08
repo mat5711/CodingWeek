@@ -1,18 +1,17 @@
 package controllers;
 
+import common.GameModes;
 import common.GameParameters;
 import gameInterface.MainApp;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import model.Game;
 
 import model.Hourglass;
+import model.InterfaceConfiguration;
 import utils.CollectionListManager;
 import views.MasterModeGameView;
 
@@ -22,8 +21,14 @@ public class SettingsController {
 
     private final MainApp mainApp;
 
-    public SettingsController(MainApp mainApp) {
+    /**
+     * Le mode de jeu choisi
+     */
+    private GameModes gameMode;
+
+    public SettingsController(MainApp mainApp, GameModes gameMode) {
         this.mainApp = mainApp;
+        this.gameMode = gameMode;
     }
 
     @FXML
@@ -67,6 +72,32 @@ public class SettingsController {
 
     @FXML
     public void initialize() {
+        // ajouter de la validation sur les champs
+        // gridSize, numberPlayers, reflexionTimeSpy, reflexionTimePlayer doivent être des entiers
+        gridSize.textProperty().addListener((observable, oldValue, newValue) -> {
+            if (!newValue.matches("\\d*")) {
+                gridSize.setText(newValue.replaceAll("[^\\d]", ""));
+            }
+        });
+
+        numberPlayers.textProperty().addListener((observable, oldValue, newValue) -> {
+            if (!newValue.matches("\\d*")) {
+                numberPlayers.setText(newValue.replaceAll("[^\\d]", ""));
+            }
+        });
+
+        reflexionTimeSpy.textProperty().addListener((observable, oldValue, newValue) -> {
+            if (!newValue.matches("\\d*")) {
+                reflexionTimeSpy.setText(newValue.replaceAll("[^\\d]", ""));
+            }
+        });
+
+        reflexionTimePlayer.textProperty().addListener((observable, oldValue, newValue) -> {
+            if (!newValue.matches("\\d*")) {
+                reflexionTimePlayer.setText(newValue.replaceAll("[^\\d]", ""));
+            }
+        });
+
         // permet d'afficher la ligne invisible lorsqu'on coche la checkBox
         timeLimitSpy.selectedProperty().addListener((observable, oldValue, newValue) -> {
             invinsibleHboxSpy.setVisible(newValue);
@@ -77,6 +108,16 @@ public class SettingsController {
             invinsibleHboxPlayer.setVisible(newValue);
             invinsibleHboxPlayer.setManaged(newValue);
         });
+
+        // si on est en blitz, on coche les cases, et on pré-remplit avec des valeurs arbitraires, et on ne peut pas les décocher
+        if (gameMode == GameModes.BLITZ) {
+            timeLimitSpy.setSelected(true);
+            timeLimitPlayer.setSelected(true);
+            reflexionTimeSpy.setText(InterfaceConfiguration.getShared().getDefaultSpyTime() + "");
+            reflexionTimePlayer.setText(InterfaceConfiguration.getShared().getDefaultPlayerTime() + "");
+            timeLimitSpy.setDisable(true);
+            timeLimitPlayer.setDisable(true);
+        }
 
 
         // remplir la liste déroulante des thèmes
@@ -130,8 +171,11 @@ public class SettingsController {
         boolean checkBoxClickedSpy = this.timeLimitSpy.isSelected();
         boolean checkBoxClickedPlayer = this.timeLimitPlayer.isSelected();
 
+
+
         int numberPlayersInt = Integer.parseInt(numberPlayersText);
         int gridSizeInt = Integer.parseInt(gridSizeText);
+
 
         Integer reflexionTimeIntSpy = null;
         Integer reflexionTimeIntPlayer = null;

@@ -1,5 +1,6 @@
 package controllers;
 
+import common.GameModes;
 import common.PopupUtil;
 import gameInterface.MainApp;
 import javafx.event.ActionEvent;
@@ -10,6 +11,7 @@ import javafx.stage.FileChooser;
 import model.Game;
 import views.MasterModeGameView;
 import views.PlayerModeGameView;
+import views.SettingsView;
 
 import java.io.File;
 import java.io.IOException;
@@ -43,7 +45,8 @@ public class GameModeController {
 
     @FXML
     void onBlitzMode(ActionEvent event) {
-        mainApp.setSceneContent(views.SettingsView.create(mainApp));
+        SettingsView settingsView = new SettingsView(mainApp, GameModes.BLITZ);
+        mainApp.setSceneContent(settingsView.create());
     }
 
     @FXML
@@ -53,7 +56,8 @@ public class GameModeController {
 
     @FXML
     void onNormalMode(ActionEvent event) {
-        mainApp.setSceneContent(views.SettingsView.create(mainApp));
+        SettingsView settingsView = new SettingsView(mainApp, GameModes.NORMAL);
+        mainApp.setSceneContent(settingsView.create());
     }
 
     @FXML
@@ -64,7 +68,8 @@ public class GameModeController {
 
     @FXML
     void onSoloMode(ActionEvent event) {
-        mainApp.setSceneContent(views.SettingsView.create(mainApp));
+        SettingsView settingsView = new SettingsView(mainApp, GameModes.SOLO);
+        mainApp.setSceneContent(settingsView.create());
     }
 
     @FXML

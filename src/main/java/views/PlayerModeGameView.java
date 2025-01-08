@@ -67,8 +67,19 @@ public class PlayerModeGameView implements SubjectObserver {
     }
 
     public void update() {
+//        if (game.isSpyTurn()) {
+//            game.removeObserver(this);
+//
+//            if (scheduler != null) {
+//                scheduler.shutdown();
+//            }
+//            return;
+//        }
+
         if (!game.getObservators().contains(this)) {
-            scheduler.shutdown();
+            if (scheduler != null) {
+                scheduler.shutdown();
+            }
             return;
         }
 

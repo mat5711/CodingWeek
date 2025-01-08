@@ -164,4 +164,6 @@ public class WordlistEditorController extends CollectionListEditorController{
     void onTitleModified(ActionEvent event) {
         wordList.setTitle(collectionListListView.getSelectionModel().getSelectedItem().getText());
     }
+
+
 }
