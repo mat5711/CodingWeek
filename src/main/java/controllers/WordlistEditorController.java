@@ -29,8 +29,8 @@ public class WordlistEditorController extends CollectionListEditorController{
 
     private WordList wordList;
 
-    public WordlistEditorController(MainApp mainApp, WordList wordList) {
-        super(mainApp);
+    public WordlistEditorController(MainApp mainApp, WordList wordList, boolean justCreated) {
+        super(mainApp,justCreated);
         this.wordList = wordList;
         updateTitle();
     }
@@ -99,18 +99,29 @@ public class WordlistEditorController extends CollectionListEditorController{
                 invalidWords.add(word);
             }
         }
+        // Vérifie la validée des mots
         if(!invalidWords.isEmpty()){
             showInvalidWordAlert(invalidWords);
         }
         else{
-            updateTitle();
-            if(CollectionListManager.getInstance().containCollectionListWithThisTitle(wordList.getTitle())){
-                showAlertInvalidTitle();
+            // Vérifie l'unicité des mots
+            ArrayList<String> duplicates = wordList.getDuplicates();
+            if(duplicates != null){
+                showAlertDuplicateElement(duplicates);
             }
             else{
-                wordList.setItems(words);
-                wordList.saveCollection();
-                CollectionListManager.getInstance().loadAllCollectionLists();
+                // Vérifie l'unicité du titre
+                updateTitle();
+                if(justCreated && CollectionListManager.getInstance().containCollectionListWithThisTitle(wordList.getTitle())){
+                    showAlertInvalidTitle();
+                }
+                // Si toutes les vérifications ont été passées
+                else{
+                    justCreated = false;
+                    wordList.setItems(words);
+                    wordList.saveCollection();
+                    CollectionListManager.getInstance().loadAllCollectionLists();
+                }
             }
         }
     }

@@ -8,6 +8,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+import model.CollectionList;
 import model.ImageList;
 import utils.CollectionListManager;
 import views.CollectionPickerView;
@@ -27,25 +28,14 @@ public class ImageListEditorController extends CollectionListEditorController {
     private ImageList imageList;
 
     /**
-     * Le constructeur par défaut
-     * @param mainApp L'application principale
-     */
-    public ImageListEditorController(MainApp mainApp) {
-        super(mainApp);
-        updateTitle();
-        CollectionListManager.getInstance().addImageList(imageList);
-    }
-
-    /**
      * Le constructeur avec imageList associée
      * @param mainApp L'application principale
      * @param imageList L'imageList associée
      */
-    public ImageListEditorController(MainApp mainApp, ImageList imageList) {
-        super(mainApp);
+    public ImageListEditorController(MainApp mainApp, ImageList imageList, boolean justCreated) {
+        super(mainApp, justCreated);
         this.imageList = imageList;
         updateTitle();
-        CollectionListManager.getInstance().addImageList(imageList);
     }
 
     /**
@@ -111,14 +101,37 @@ public class ImageListEditorController extends CollectionListEditorController {
                 invalidFilePaths.add(filepath);
             }
         }
+        // Vérifie les mots invalides
         if(!invalidFilePaths.isEmpty()){
             showInvalidWordAlert(invalidFilePaths);
         }
         else{
-            updateTitle();
-            imageList.setItems(filePaths);
-            imageList.saveCollection();
-            CollectionListManager.getInstance().loadAllCollectionLists();
+            // Vérifie les doublons sur les items
+            ArrayList<String> duplicates = imageList.getDuplicates();
+            if(duplicates != null){
+                showAlertDuplicateElement(duplicates);
+            }
+            else{
+                // Vérifie le titre
+                updateTitle();
+                if(justCreated && CollectionListManager.getInstance().containCollectionListWithThisTitle(imageList.getTitle())){
+                    System.out.println("CollectionList:");
+                    System.out.println(CollectionListManager.getInstance().getTitles());
+                    showAlertInvalidTitle();
+                }
+                else{
+                    System.out.println("TESTEST");
+                    justCreated = false;
+                    imageList.setItems(filePaths);
+                    imageList.saveCollection();
+                    CollectionListManager.getInstance().loadAllCollectionLists();
+                }
+                System.out.println("---------------------");
+                for(CollectionList collection: CollectionListManager.getInstance().getCollectionLists()){
+                    System.out.println(collection.getTitle());
+                }
+                System.out.println("---------------------");
+            }
         }
     }
 

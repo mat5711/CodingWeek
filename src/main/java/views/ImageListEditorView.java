@@ -38,7 +38,7 @@ public class ImageListEditorView implements SubjectObserver {
     public ImageListEditorView(MainApp mainApp){
         collectionListManager.addObserver(this);
         ImageList il = new ImageList("Changer nom");
-        root = SceneLoader.loadFXML("collectionListEditor.fxml", new ImageListEditorController(mainApp, il));
+        root = SceneLoader.loadFXML("collectionListEditor.fxml", new ImageListEditorController(mainApp, il, true));
     }
 
     /**
@@ -48,7 +48,7 @@ public class ImageListEditorView implements SubjectObserver {
     public ImageListEditorView(MainApp mainApp, CollectionList collection){
         collectionListManager.addObserver(this);
         imageList = (ImageList) collection;
-        root = SceneLoader.loadFXML("collectionListEditor.fxml", new ImageListEditorController(mainApp, imageList));
+        root = SceneLoader.loadFXML("collectionListEditor.fxml", new ImageListEditorController(mainApp, imageList, false));
     }
 
     public void update() {
