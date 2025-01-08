@@ -24,7 +24,7 @@ import java.util.concurrent.TimeUnit;
 public class MasterModeGameView implements SubjectObserver {
 
     /**
-     * Le jeu
+     * Le jeu !
      */
     private Game game;
 
