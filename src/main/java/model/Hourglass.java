@@ -14,6 +14,10 @@ public class Hourglass implements Serializable {
     private long remainingTime;
     private TimerTask callback;
 
+    private TimerTask tickingCallback;
+    private int tickingInterval;
+    private Timer tickingTimer;
+
     /**
      * Constructeur pour initialiser le sablier avec une durée donnée.
      *
@@ -24,6 +28,42 @@ public class Hourglass implements Serializable {
         this.timer = new Timer();
         this.active = false;
         this.remainingTime = durationInMilliSeconds;
+
+        this.tickingCallback = null;
+        this.tickingInterval = 0;
+        this.tickingTimer = new Timer();
+    }
+
+    /**
+     * Permet de mettre une tâche à effectuer en parallèle pendant qu'il est actif
+     */
+    public void setTickingTask(TimerTask tickingCallback, int tickingInterval) {
+        // if a ticking task is alreany running, obliterate it, if the main task is already running, directly start the ticking task
+        stopTickingTask();
+
+        // Set the new ticking task and interval
+        this.tickingCallback = tickingCallback;
+        this.tickingInterval = tickingInterval;
+
+        // If the main task is already running, start the ticking task
+        if (active && tickingCallback != null) {
+            tickingTimer.scheduleAtFixedRate(new TimerTask() {
+                @Override
+                public void run() {
+                    tickingCallback.run();
+                }
+            }, 0, tickingInterval);
+        }
+    }
+
+    public void stopTickingTask() {
+        //if (tickingCallback != null) {
+        //    tickingCallback.cancel();
+        //}
+        if (tickingTimer != null) {
+            tickingTimer.cancel();
+            tickingTimer = new Timer();
+        }
     }
 
     /**
@@ -52,11 +92,23 @@ public class Hourglass implements Serializable {
                 }
             }
         }, remainingTime);
+
+        System.out.println("Hourglass.start : tickingCallback = " + tickingCallback);
+        // if present, run the ticking task if not already running
+        if (tickingCallback != null) {
+            tickingTimer.scheduleAtFixedRate(new TimerTask() {
+                @Override
+                public void run() {
+                    tickingCallback.run();
+                }
+            }, 0, tickingInterval);
+        }
     }
 
     public void stop() {
         if (active) {
             timer.cancel(); // Annule le timer
+            stopTickingTask(); // Stop the ticking task
             active = false;
         }
     }
@@ -65,6 +117,7 @@ public class Hourglass implements Serializable {
         System.out.println("Hourglass.pause : " + this);
         if (active) {
             timer.cancel(); // Annule le timer
+            stopTickingTask(); // Stop the ticking task
             active = false;
             long elapsedTime = System.currentTimeMillis() - startTime;
             remainingTime -= elapsedTime; // Met à jour le temps restant
@@ -113,5 +166,17 @@ public class Hourglass implements Serializable {
         this.timer.cancel();
         this.timer = new Timer();
 
+        // Stop any existing ticking task
+        stopTickingTask();
+
+        // If the main task is active, restart the ticking task
+//        if (active && tickingCallback != null) {
+//            tickingTimer.scheduleAtFixedRate(new TimerTask() {
+//                @Override
+//                public void run() {
+//                    tickingCallback.run();
+//                }
+//            }, 0, tickingInterval);
+//        }
     }
 }

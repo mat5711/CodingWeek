@@ -14,6 +14,7 @@ import model.*;
 
 import javax.smartcardio.Card;
 import java.util.List;
+import java.util.TimerTask;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
@@ -36,11 +37,6 @@ public class MasterModeGameView implements SubjectObserver {
      */
     private Parent root = null;
 
-    /**
-     * Pour mettre à jour l'affichage du temps restant
-     */
-    private ScheduledExecutorService scheduler;
-
 
 
     /**
@@ -56,11 +52,26 @@ public class MasterModeGameView implements SubjectObserver {
         game.addObserver(this);
         root = SceneLoader.loadFXML("masterModeGameView.fxml", new MasterModeGameController(mainApp, game));
 
-        // Run every 0.5sec update() for the hourglass
-        scheduler = Executors.newScheduledThreadPool(1);
 
-        // Schedule the update method to run every 0.5 seconds
-        scheduler.scheduleAtFixedRate(this::update, 0, 500, TimeUnit.MILLISECONDS);
+        if (game.getParameters().getHourglassSpy() != null) {
+            TimerTask updateTimeRemainingLabel = new TimerTask() {
+                @Override
+                public void run() {
+                    Platform.runLater(() -> {
+                        Label timeRemainingLabel = (Label) root.lookup("#timeRemaining");
+                        if (timeRemainingLabel != null) {
+                            Hourglass hourglass = game.getHourglass();
+                            if (hourglass != null) {
+                                System.out.println("updated label time remaining : label = " + timeRemainingLabel + " hourglass = " + hourglass);
+                                int timeRemaining = hourglass.getRemainingTime();
+                                timeRemainingLabel.setText(timeRemaining + " sec");
+                            }
+                        }
+                    });
+                }
+            };
+            game.getParameters().getHourglassSpy().setTickingTask(updateTimeRemainingLabel, 500);
+        }
     }
 
     public void update() {
@@ -73,12 +84,7 @@ public class MasterModeGameView implements SubjectObserver {
 //            return;
 //        }
 
-        if (!game.getObservators().contains(this)) {
-            if (scheduler != null) {
-                scheduler.shutdown();
-            }
-            return;
-        }
+
         if (root == null) {
             return;
         }
@@ -111,18 +117,19 @@ public class MasterModeGameView implements SubjectObserver {
 
 
         // Temps restant si nécessaire
-        Hourglass hourglass = game.getHourglass();
-        if (hourglass != null) {
-            int timeRemaining = hourglass.getRemainingTime();
-            Label timeRemainingLabel = (Label) root.lookup("#timeRemaining");
-            Platform.runLater(() -> timeRemainingLabel.setText(timeRemaining + " sec"));
-        }
+//        Hourglass hourglass = game.getHourglass();
+//        if (hourglass != null) {
+//            int timeRemaining = hourglass.getRemainingTime();
+//            Label timeRemainingLabel = (Label) root.lookup("#timeRemaining");
+//            Platform.runLater(() -> timeRemainingLabel.setText(timeRemaining + " sec"));
+//        }
 
         if (game.isTimeElapsed()) {
             game.switchPlayingTeam();
             PopupUtil.informTimeElapsed("Temps écoulé, c'est maintenant à l'équipe " + game.getPlayingTeam().getId() + " de jouer");
             // stop the scheduler
-            game.spyTurn();
+
+            game.spyTurn(true);
         }
 
         // stats on the left :
@@ -152,12 +159,17 @@ public class MasterModeGameView implements SubjectObserver {
             int revealedBlue = game.getGrid().getRevealedCards(CardType.BLUE_AGENT).size();
             int revealedRed = game.getGrid().getRevealedCards(CardType.RED_AGENT).size();
 
-            amountStackCard1.setText(remainingStackBlue + "");
-            amountFoundCards1.setText(revealedBlue + "");
-            amountRemainingCards1.setText(blueAgents - revealedBlue + "");
-            amountStackCard2.setText(remainingStackRed + "");
-            amountFoundCards2.setText(revealedRed + "");
-            amountRemainingCards2.setText(redAgents - revealedRed + "");
+
+            Platform.runLater(
+                    () -> {
+                        amountStackCard1.setText(remainingStackBlue + "");
+                        amountFoundCards1.setText(revealedBlue + "");
+                        amountRemainingCards1.setText(blueAgents - revealedBlue + "");
+                        amountStackCard2.setText(remainingStackRed + "");
+                        amountFoundCards2.setText(revealedRed + "");
+                        amountRemainingCards2.setText(redAgents - revealedRed + "");
+                    }
+            );
         }
 
     }
