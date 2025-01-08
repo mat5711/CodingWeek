@@ -46,6 +46,34 @@ public class CollectionListManager extends Observable {
     }
 
     /**
+     * Récupère les noms des titres des wordlists
+     * @return La liste des titres des wordlists
+     */
+    public List<String> getWordsTitles(){
+        ArrayList<String> wordsTitles = new ArrayList<>();
+        for(CollectionList collection : collectionLists){
+            if(collection instanceof WordList){
+                wordsTitles.add(((WordList) collection).getTitle());
+            }
+        }
+        return wordsTitles;
+    }
+
+    /**
+     * Récupère les noms des titres des imagelists
+     * @return La liste des titres des imagelists
+     */
+    public List<String> getImagesTitles(){
+        ArrayList<String> imageTitles = new ArrayList<>();
+        for(CollectionList collection : collectionLists){
+            if(collection instanceof ImageList){
+                imageTitles.add(((ImageList) collection).getTitle());
+            }
+        }
+        return imageTitles;
+    }
+
+    /**
      * Donne l'instance unique de WordListManager
      * @return L'instance de WordListManager
      */

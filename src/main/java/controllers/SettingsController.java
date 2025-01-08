@@ -22,9 +22,15 @@ public class SettingsController {
 
     private final MainApp mainApp;
 
+    private boolean wordMode;
+
     public SettingsController(MainApp mainApp) {
         this.mainApp = mainApp;
+        this.wordMode = true;
     }
+
+    @FXML
+    private CheckBox gameMode;
 
     @FXML
     private Button exitButton;
@@ -80,8 +86,19 @@ public class SettingsController {
 
 
         // remplir la liste déroulante des thèmes
-        List<String> themes = CollectionListManager.getInstance().getTitles();
-        themeList.getItems().addAll(themes);
+        updateThemesList();
+    }
+
+    private void updateThemesList(){
+        themeList.getItems().clear();
+        if(wordMode){
+            List<String> themes = CollectionListManager.getInstance().getWordsTitles();
+            themeList.getItems().addAll(themes);
+        }
+        else{
+            List<String> themes = CollectionListManager.getInstance().getImagesTitles();
+            themeList.getItems().addAll(themes);
+        }
     }
 
     @FXML
@@ -117,6 +134,14 @@ public class SettingsController {
     @FXML
     void onTimeLimitPlayer(ActionEvent event) {
 
+    }
+
+    @FXML
+    void switchGameMode(ActionEvent event) {
+        System.out.println("Mode de jeu modifié");
+        wordMode = !wordMode;
+        System.out.println(wordMode);
+        updateThemesList();
     }
 
     @FXML
