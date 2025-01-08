@@ -75,7 +75,7 @@
          <items>
             <Button fx:id="buttonKey" mnemonicParsing="false" onAction="#onDisplayKeyClicked" text="Afficher la carte clé" />
             <Separator orientation="VERTICAL" />
-            <TextField fx:id="hintToSend" promptText="L'indice à envoyer" />
+            <TextField fx:id="hintToSend" prefHeight="27.0" prefWidth="149.0" promptText="Indice à envoyer" />
             <ComboBox fx:id="countToSend" prefWidth="150.0" promptText="Nombre de mots" />
             <Button fx:id="sendToPlayers" mnemonicParsing="false" onAction="#onPlayerTurnClicked" text="Envoyer" />
          </items>

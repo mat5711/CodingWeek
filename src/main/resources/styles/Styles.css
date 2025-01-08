@@ -543,7 +543,13 @@ Menu collection picker
 
 }
 
+#amountRemainingCards1{
+    -fx-text-fill: #04B5CD;
+}
 
+#amountRemainingCards2{
+    -fx-text-fill: #F97829;
+}
 
 #buttonKey{
     -fx-font-family: "Codename Coder Free 4F";
@@ -597,16 +603,6 @@ Menu collection picker
 
 
 
-
-
-
-
-
-
-
-
-
-
 /* Style pour les cellules dans la liste déroulante */
 #countToSend .list-cell {
     -fx-text-fill: black;
@@ -625,6 +621,11 @@ Menu collection picker
 #hintToSend {
     -fx-font-family: "Codename Coder Free 4F";
     -fx-text-fill: black;
+    -fx-border: 2px;
+    -fx-border-radius: 8px;
+    -fx-background-color: rgba(0, 0, 0, 0.1);
+    -fx-min-width: 40px;
+    -fx-cursor: hand;
 }
 .alert {
     -fx-background-color: #ffcc00;  /* Couleur de fond de l'alerte */
@@ -652,4 +653,12 @@ Menu collection picker
     -fx-cursor: hand;
     -fx-border-radius: 8px;
     -fx-background-color: rgba(0, 0, 0, 0.2); /* Couleur au survol du bouton */
+}
+
+
+#playerPage{
+    -fx-background-image: url("/image/backgroundInGame14.jpg");
+    -fx-background-size: cover;
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center center; /* Centre l'image */
 }
