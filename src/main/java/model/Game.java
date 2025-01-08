@@ -3,11 +3,14 @@ package model;
 import common.GameParameters;
 
 import javax.smartcardio.Card;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.TimerTask;
 
-public class Game extends Observable {
+public class Game extends Observable implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     /**
      * Les équipes qui jouent
@@ -266,5 +269,9 @@ public class Game extends Observable {
 
     public Team getRedTeam() {
         return redTeam;
+    }
+
+    public boolean isSpyTurn() {
+        return isSpyTurn;
     }
 }

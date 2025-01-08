@@ -1,10 +1,20 @@
 package controllers;
 
+import common.PopupUtil;
 import gameInterface.MainApp;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.stage.FileChooser;
+import model.Game;
+import views.MasterModeGameView;
+import views.PlayerModeGameView;
+
+import java.io.File;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.FileInputStream;
 
 public class GameModeController {
 
@@ -57,6 +67,28 @@ public class GameModeController {
         mainApp.setSceneContent(views.SettingsView.create(mainApp));
     }
 
+    @FXML
+    void onLoadGame(ActionEvent event) {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Load Game");
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Game Files", "*"));
+        File file = fileChooser.showOpenDialog(mainApp.getPrimaryStage());
+        if (file != null) {
+            try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(file))) {
+                Game loadedGame = (Game) in.readObject();
+                if (loadedGame.isSpyTurn()) {
+                    MasterModeGameView masterModeGameView = new MasterModeGameView(mainApp, loadedGame);
+                    mainApp.setSceneContent(masterModeGameView.create());
+                } else {
+                    PlayerModeGameView playerModeGameView = new PlayerModeGameView(mainApp, loadedGame);
+                    mainApp.setSceneContent(playerModeGameView.create());
+                }
+            } catch (IOException | ClassNotFoundException e) {
+                e.printStackTrace();
+                PopupUtil.basicInformation("Failed to load the game.");
+            }
+        }
+    }
 
 
 }

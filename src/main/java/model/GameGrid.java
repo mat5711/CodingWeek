@@ -3,11 +3,14 @@ package model;
 import utils.CollectionListManager;
 
 import javax.smartcardio.Card;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class GameGrid {
+public class GameGrid implements Serializable {
+    private static final long serialVersionUID = 4L;
+
     private int rows;
     private int cols;
     private List<List<GameCard>> grid;
@@ -48,10 +51,7 @@ public class GameGrid {
         distributeCards();
 
 
-
     }
-
-
 
 
     /**
@@ -118,11 +118,11 @@ public class GameGrid {
      * Calcule le nombre d'agents d'une équipe sur la grille.
      *
      * @param totalCards  Le nombre total de cartes.
-     * @param isFirstTeam  Si c'est la première équipe (agents rouges).
+     * @param isFirstTeam Si c'est la première équipe (agents rouges).
      * @return Le nombre d'agents pour l'équipe spécifiée.
      */
     private int calculateTeamAgents(int totalCards, boolean isFirstTeam) {
-        return (int)(totalCards * 0.3); // Distribution par défaut ~30%
+        return (int) (totalCards * 0.3); // Distribution par défaut ~30%
     }
 
     /**
@@ -155,17 +155,25 @@ public class GameGrid {
     }
 
 
+    public List<List<GameCard>> getGrid() {
+        return grid;
+    }
 
-    public List<List<GameCard>> getGrid() {return grid;}
+    public int getRows() {
+        return rows;
+    }
 
-    public int getRows() {return rows;}
+    public int getCols() {
+        return cols;
+    }
 
-    public int getCols() {return cols;}
-
-    public GameCard getCell(int row, int col) {return grid.get(row).get(col);}
+    public GameCard getCell(int row, int col) {
+        return grid.get(row).get(col);
+    }
 
     /**
      * Retourne toutes les cartes d'un type donné
+     *
      * @param type
      * @return
      */
@@ -195,6 +203,7 @@ public class GameGrid {
 
     /**
      * Retourne toutes les cartes d'une équipe donnée
+     *
      * @param team
      * @return
      */
@@ -216,8 +225,8 @@ public class GameGrid {
     }
 
     public int getBlueAgents() {
-            return blueAgents;
-        }
+        return blueAgents;
+    }
 
     public CardType getStartingColor() {
         return startingColor;
@@ -237,10 +246,6 @@ public class GameGrid {
         }
         return revealedCards;
     }
-
-
-
-
 
 
 }

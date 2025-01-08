@@ -70,4 +70,8 @@ public class MainApp extends Application {
     public static void main(String[] args) {
         launch(args);
     }
+
+    public Stage getPrimaryStage() {
+        return primaryStage;
+    }
 }

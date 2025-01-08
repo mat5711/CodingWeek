@@ -1,6 +1,10 @@
 package model;
 
-public class Player {
+import java.io.Serializable;
+
+public class Player implements Serializable {
+    private static final long serialVersionUID = 6L;
+
     private String name;
     private boolean isSpymaster;
     private Team team;
@@ -14,8 +18,16 @@ public class Player {
         this.team = team;
     }
 
-    public String getName() {return name;}
-    public boolean isSpymaster() {return isSpymaster;}
-    public Team getTeam() {return team;}
+    public String getName() {
+        return name;
+    }
+
+    public boolean isSpymaster() {
+        return isSpymaster;
+    }
+
+    public Team getTeam() {
+        return team;
+    }
 
 }

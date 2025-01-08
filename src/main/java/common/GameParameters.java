@@ -2,8 +2,11 @@ package common;
 
 import model.Hourglass;
 
-public class GameParameters {
+import java.io.Serializable;
 
+public class GameParameters implements Serializable {
+
+    private static final long serialVersionUID = 3L;
 
     private int numberPlayersInt;
     private int gridSizeInt;
