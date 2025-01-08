@@ -3,31 +3,29 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
-<?import javafx.scene.shape.Rectangle?>
-<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.layout.VBox?>
 
 <AnchorPane fx:id="card" styleClass="card" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.CardController">
-   <VBox spacing="10" AnchorPane.topAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.bottomAnchor="0.0">
+   <VBox alignment="CENTER" spacing="10" AnchorPane.topAnchor="0.0" AnchorPane.leftAnchor="0.0"
+         AnchorPane.rightAnchor="0.0" AnchorPane.bottomAnchor="0.0">
       <padding>
-         <Insets top="10" right="10" bottom="10" left="10" />
+         <Insets top="5" right="5" bottom="5" left="5" />
       </padding>
 
-      <HBox alignment="CENTER_LEFT" spacing="10">
-         <Label fx:id="labelCardReverse" style="-fx-font-size: 16px; -fx-font-weight: bold;" HBox.hgrow="ALWAYS" />
-         <ImageView fx:id="imageView" styleClass="image-card" fitWidth="70" fitHeight="70" preserveRatio="true">
+      <HBox alignment="CENTER" spacing="5" VBox.vgrow="NEVER" styleClass="card-header">
+         <Label fx:id="labelCardReverse" styleClass="card-label-reverse" HBox.hgrow="ALWAYS" />
+         <ImageView fx:id="imageView" styleClass="image-card" preserveRatio="true">
             <image>
                <Image url="/image/codeNameHead.png" />
             </image>
          </ImageView>
       </HBox>
 
-      <Pane styleClass="rounded-pane" VBox.vgrow="ALWAYS" style="-fx-background-color: #ffffff; -fx-border-color: #000000; -fx-border-width: 1;">
-         <Label fx:id="labelCard" style="-fx-font-size: 20px; -fx-font-weight: bold;"
-                layoutX="10" layoutY="10" />
-      </Pane>
+      <VBox alignment="CENTER" VBox.vgrow="ALWAYS" styleClass="card-content">
+         <Label fx:id="labelCard" styleClass="card-label" wrapText="true" VBox.vgrow="ALWAYS" />
+      </VBox>
    </VBox>
 </AnchorPane>

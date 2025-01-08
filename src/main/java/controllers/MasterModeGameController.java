@@ -2,14 +2,17 @@ package controllers;
 
 import common.PopupUtil;
 import gameInterface.MainApp;
+import javafx.application.Platform;
+import javafx.beans.value.ChangeListener;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.HPos;
+import javafx.geometry.VPos;
+import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.Region;
+import javafx.scene.layout.*;
 import javafx.stage.FileChooser;
 import javafx.util.Pair;
 import model.*;
@@ -61,40 +64,91 @@ public class MasterModeGameController {
         // Récupération de la grille (logique du jeu)
         GameGrid grid = game.getGrid();
 
-        // Création du GridPane
+        // Dans la méthode initialize()
         GridPane gameGridPane = new GridPane();
-        gameGridPane.setPrefSize(Region.USE_COMPUTED_SIZE, Region.USE_COMPUTED_SIZE);
-        gameGridPane.setHgap(10);
-        gameGridPane.setVgap(10);
-        gameGridPane.setPadding(new Insets(20, 150, 10, 10));
         gameGridPane.setId("gameGridPane");
 
-        // On ajoute ce GridPane dans votre conteneur principal (mainPane)
-        mainPane.getChildren().add(gameGridPane);
+// Ratio hauteur/largeur souhaité pour les cartes
+        final double CARD_RATIO = 0.75; // height = width * 1.5
 
-        // Pour chaque cellule de la grille...
+// Listener pour le redimensionnement
+        ChangeListener<Number> sizeListener = (obs, oldVal, newVal) -> {
+            Platform.runLater(() -> {
+                double availableWidth = mainPane.getWidth() - (gameGridPane.getPadding().getLeft() + gameGridPane.getPadding().getRight());
+                double availableHeight = mainPane.getHeight() - (gameGridPane.getPadding().getTop() + gameGridPane.getPadding().getBottom());
+
+                // Soustraire l'espace pour les gaps
+                availableWidth -= gameGridPane.getHgap() * (grid.getCols() - 1);
+                availableHeight -= gameGridPane.getVgap() * (grid.getRows() - 1);
+
+                // Calculer la taille optimale des cartes
+                double cardWidth = Math.min(
+                        availableWidth / grid.getCols(),
+                        availableHeight / (grid.getRows() * CARD_RATIO)
+                );
+                double cardHeight = cardWidth * CARD_RATIO;
+
+                // Mettre à jour la taille de toutes les cartes
+                for (Node node : gameGridPane.getChildren()) {
+                    if (node instanceof AnchorPane) {
+                        AnchorPane card = (AnchorPane) node;
+                        card.setPrefWidth(cardWidth);
+                        card.setPrefHeight(cardHeight);
+                        card.setMaxWidth(cardWidth);
+                        card.setMaxHeight(cardHeight);
+                        card.setMinWidth(0);  // Permettre la réduction
+                        card.setMinHeight(0); // Permettre la réduction
+                    }
+                }
+            });
+        };
+
+// Configurer le GridPane
+        for (int i = 0; i < grid.getCols(); i++) {
+            ColumnConstraints cc = new ColumnConstraints();
+            cc.setHalignment(HPos.CENTER);
+            cc.setFillWidth(true);
+            gameGridPane.getColumnConstraints().add(cc);
+        }
+
+        for (int i = 0; i < grid.getRows(); i++) {
+            RowConstraints rc = new RowConstraints();
+            rc.setValignment(VPos.CENTER);
+            rc.setFillHeight(true);
+            gameGridPane.getRowConstraints().add(rc);
+        }
+
+// Créer et ajouter les cartes
         for (int i = 0; i < grid.getRows(); i++) {
             for (int j = 0; j < grid.getCols(); j++) {
-
                 try {
-                    // 1. Charger le FXML de la carte
                     FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/cardStyle.fxml"));
-                    AnchorPane cardRoot = loader.load();  // cardRoot est le AnchorPane racine du Card.fxml
-
-                    // 2. Récupérer le contrôleur associé
+                    AnchorPane cardRoot = loader.load();
                     CardController cardController = loader.getController();
-
-                    // 3. Définir le texte du label en fonction du mot de la grille
                     cardController.setCardText(grid.getCell(i, j).getWord());
 
-                    // 4. Ajouter la carte (cardRoot) au GridPane
+                    GridPane.setHalignment(cardRoot, HPos.CENTER);
+                    GridPane.setValignment(cardRoot, VPos.CENTER);
                     gameGridPane.add(cardRoot, j, i);
-
                 } catch (IOException e) {
                     e.printStackTrace();
                 }
             }
         }
+
+// Ajouter les listeners de redimensionnement
+        mainPane.widthProperty().addListener(sizeListener);
+        mainPane.heightProperty().addListener(sizeListener);
+
+// Ajouter le GridPane au mainPane
+        AnchorPane.setTopAnchor(gameGridPane, 0.0);
+        AnchorPane.setBottomAnchor(gameGridPane, 0.0);
+        AnchorPane.setLeftAnchor(gameGridPane, 0.0);
+        AnchorPane.setRightAnchor(gameGridPane, 0.0);
+        mainPane.getChildren().add(gameGridPane);
+
+// Déclencher le calcul initial des tailles
+        Platform.runLater(() -> sizeListener.changed(null, null, mainPane.getWidth()));
 
         // Fill combo box with numbers from 1 to max grid size
         for (int i = 1; i <= grid.getRows() * grid.getCols(); i++) {
