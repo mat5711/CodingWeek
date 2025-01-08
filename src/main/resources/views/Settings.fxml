@@ -65,7 +65,7 @@
                   <TextField fx:id="reflexionTimePlayer" prefHeight="20.0" prefWidth="43.0" />
                </children>
             </HBox>
-            <Button fx:id="nextPageButton" mnemonicParsing="false" onAction="#onNextPage" prefHeight="26.0" prefWidth="63.0" text="Next" />
+            <Button fx:id="nextPageButton" mnemonicParsing="false" onAction="#onNextPage" prefHeight="26.0" prefWidth="63.0" text="Jouer" />
          </children>
       </VBox>
    </center>

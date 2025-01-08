@@ -537,3 +537,48 @@ Menu collection picker
 #redTeam{
     -fx-text-fill: red;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.alert {
+    -fx-background-color: #ffcc00;  /* Couleur de fond de l'alerte */
+    -fx-text-fill: #333333;  /* Couleur du texte */
+    -fx-font-size: 14px;  /* Taille de police */
+    -fx-border-radius: 10px;  /* Coins arrondis */
+}
+
+.alert .label {
+    -fx-font-weight: bold;  /* Texte en gras */
+    -fx-font-size: 16px;  /* Taille du texte */
+}
+
+.alert .button {
+    -fx-text-fill: #f1f0e2;
+    -fx-border: 2px;
+    -fx-cursor: pointer;
+    -fx-border-radius: 8px;
+    -fx-background-color: rgba(0, 0, 0, 0.1);
+}
+
+.alert .button:hover {
+    -fx-text-fill: #f1f0e2;
+    -fx-border: 2px;
+    -fx-cursor: hand;
+    -fx-border-radius: 8px;
+    -fx-background-color: rgba(0, 0, 0, 0.2); /* Couleur au survol du bouton */
+}
