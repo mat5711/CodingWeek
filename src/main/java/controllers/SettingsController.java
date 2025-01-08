@@ -20,6 +20,7 @@ import java.util.List;
 public class SettingsController {
 
     private final MainApp mainApp;
+    private boolean wordMode;
 
     /**
      * Le mode de jeu choisi
@@ -28,8 +29,12 @@ public class SettingsController {
 
     public SettingsController(MainApp mainApp, GameModes gameMode) {
         this.mainApp = mainApp;
+        this.wordMode = true;
         this.gameMode = gameMode;
     }
+
+    @FXML
+    private CheckBox imageOrGameMode;
 
     @FXML
     private Button exitButton;
@@ -121,8 +126,19 @@ public class SettingsController {
 
 
         // remplir la liste déroulante des thèmes
-        List<String> themes = CollectionListManager.getInstance().getTitles();
-        themeList.getItems().addAll(themes);
+        updateThemesList();
+    }
+
+    private void updateThemesList(){
+        themeList.getItems().clear();
+        if(wordMode){
+            List<String> themes = CollectionListManager.getInstance().getWordsTitles();
+            themeList.getItems().addAll(themes);
+        }
+        else{
+            List<String> themes = CollectionListManager.getInstance().getImagesTitles();
+            themeList.getItems().addAll(themes);
+        }
     }
 
     @FXML
@@ -161,6 +177,12 @@ public class SettingsController {
     }
 
     @FXML
+    void switchGameMode(ActionEvent event) {
+        wordMode = !wordMode;
+        updateThemesList();
+    }
+
+    @FXML
     void onNextPage(ActionEvent event) {
 
         //Récupération des champs pour les envoyer dans GameParameters lorsqu'on appuie sur le bouton Next
@@ -192,7 +214,9 @@ public class SettingsController {
         }
 
 
-        GameParameters parameters = new GameParameters(numberPlayersInt, gridSizeInt, themeListText, checkBoxClickedSpy, checkBoxClickedPlayer, reflexionTimeIntSpy, reflexionTimeIntPlayer, hourglassSpy, hourglassPlayer);
+        GameParameters parameters = new GameParameters(numberPlayersInt, gridSizeInt, themeListText, checkBoxClickedSpy,
+                checkBoxClickedPlayer, reflexionTimeIntSpy, reflexionTimeIntPlayer, hourglassSpy, hourglassPlayer
+        ,wordMode);
         Game game = new Game(parameters);
         MasterModeGameView gameView = new MasterModeGameView(mainApp, game);
         game.spyTurn(true);

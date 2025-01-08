@@ -10,6 +10,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
+<?import javafx.scene.control.ToggleButton?>
 <BorderPane fx:id="settingsPage" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <top>
       <ToolBar prefHeight="40.0" prefWidth="200.0" BorderPane.alignment="CENTER">
@@ -22,6 +23,12 @@
    <center>
       <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
          <children>
+            <HBox prefHeight="63.0" prefWidth="600.0" alignment="CENTER" BorderPane.alignment="CENTER">
+               <children>
+                  <Label text="Jouer en mode image" />
+                  <CheckBox fx:id="imageOrGameMode" onAction="#switchGameMode" prefHeight="24.0" prefWidth="43.0" />
+               </children>
+            </HBox>
             <HBox prefHeight="63.0" prefWidth="600.0" alignment="CENTER" BorderPane.alignment="CENTER">
                <children>
                   <Label text="Nombre de joueurs : " />

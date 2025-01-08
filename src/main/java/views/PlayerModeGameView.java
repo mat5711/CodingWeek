@@ -76,6 +76,7 @@ public class PlayerModeGameView implements SubjectObserver {
             game.getParameters().getHourglassPlayer().setTickingTask(updateTimeRemainingLabel, 500);
         }
 
+
     }
 
     public void update() {

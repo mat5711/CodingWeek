@@ -1,6 +1,7 @@
 package model;
 
 
+import common.GameParameters;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -22,7 +23,7 @@ class GameGridTest {
     void setUp() {
         // Initialisation d'une grille avec des dimensions 4x4 et une thématique "TestThematic"
         wordList = WordList.loadWordList("src/main/resources/wordlists/Animaux.json");
-        gameGrid = new GameGrid(4, 4, "Animaux");
+        gameGrid = new GameGrid(4, 4, "Animaux", new Game(new GameParameters(4,4,"Animaux",false,false,400,400,new Hourglass(400000),new Hourglass(400000),true)));
         gameGrid.displayCards();
 
 

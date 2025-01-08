@@ -10,7 +10,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.util.Duration;
 
-public class CardController {
+public class WordCardController {
 
     @FXML
     private Label labelCard;

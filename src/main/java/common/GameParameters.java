@@ -18,7 +18,15 @@ public class GameParameters implements Serializable {
     private Hourglass hourglassSpy;
     private Hourglass hourglassPlayer;
 
-    public GameParameters(int numberPlayersInt, int gridSizeInt, String themeListText, boolean checkBoxClickedSpy, boolean checkBoxClickedPlayer, Integer reflexionTimeIntSpy, Integer reflexionTimeIntPlayer, Hourglass hourglassSpy, Hourglass hourglassPlayer) {
+    /**
+     * Détermine s'il s'agit d'une partie avec des mots ou des images
+     * Vaut vrai si la partie est en mode mot, faux si elle est en mode image
+     */
+    private boolean wordMode;
+
+    public GameParameters(int numberPlayersInt, int gridSizeInt, String themeListText, boolean checkBoxClickedSpy,
+                          boolean checkBoxClickedPlayer, Integer reflexionTimeIntSpy, Integer reflexionTimeIntPlayer,
+                          Hourglass hourglassSpy, Hourglass hourglassPlayer, boolean wordMode) {
         this.numberPlayersInt = numberPlayersInt;
         this.gridSizeInt = gridSizeInt;
         this.themeListText = themeListText;
@@ -28,6 +36,7 @@ public class GameParameters implements Serializable {
         this.reflexionTimeIntPlayer = reflexionTimeIntPlayer;
         this.hourglassSpy = hourglassSpy;
         this.hourglassPlayer = hourglassPlayer;
+        this.wordMode = wordMode;
     }
 
     public int getNumberPlayersInt() {
@@ -66,4 +75,11 @@ public class GameParameters implements Serializable {
         return this.hourglassPlayer;
     }
 
+    /**
+     * Permet de récupérer le booléen wordMode
+     * @return Le booléen wordMode
+     */
+    public boolean getWordMode() {
+        return this.wordMode;
+    }
 }

@@ -3,6 +3,7 @@ package model;
 import javafx.scene.image.Image;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 public class GameCard implements Serializable {
     private static final long serialVersionUID = 7L;
@@ -10,7 +11,6 @@ public class GameCard implements Serializable {
     private int row;
     private int col;
     private String word;
-    private Image image;
     private CardType cardType;
     private Integer isChosen; // null si non choisie, sinon le numéro de l'équipe qui l'a choisie
 
@@ -20,7 +20,6 @@ public class GameCard implements Serializable {
         this.col = col;
         this.word = word;
         this.cardType = cardType;
-        this.image = null;
         isChosen = null;
     }
 
@@ -56,14 +55,6 @@ public class GameCard implements Serializable {
         this.cardType = cardType;
     }
 
-    public Image getImage() {
-        return image;
-    }
-
-    public void setImage(Image image) {
-        this.image = image;
-    }
-
     public Integer getIsChosen() {
         return isChosen;
     }
@@ -95,5 +86,16 @@ public class GameCard implements Serializable {
         } else {
             return null;
         }
+    }
+
+    /**
+     * Génère une image associée au path dans word
+     * @return
+     */
+    public Image createImage() {
+        // TODO : vérifier que path est une image valide
+        // example of word : src/main/resources/imagesPourTests/red_agent_1.png
+        Image image = new Image(getClass().getResource(word.substring(18)).toExternalForm());
+        return image;
     }
 }
