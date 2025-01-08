@@ -29,10 +29,10 @@ public class InterfaceConfiguration {
 
     public String getStringColorBasedOnCardType(CardType type) {
         HashMap<CardType, String> mapper = new HashMap<>();
-        mapper.put(CardType.BLUE_AGENT, "#0000ff");
-        mapper.put(CardType.RED_AGENT, "#ff0000");
-        mapper.put(CardType.ASSASSIN, "#eeeeee");
-        mapper.put(CardType.NEUTRAL, "#555555");
+        mapper.put(CardType.BLUE_AGENT, "blue");
+        mapper.put(CardType.RED_AGENT, "red");
+        mapper.put(CardType.ASSASSIN, "black");
+        mapper.put(CardType.NEUTRAL, "white");
 
         if (mapper.containsKey(type)) {
             return mapper.get(type);
