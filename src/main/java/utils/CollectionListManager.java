@@ -156,7 +156,7 @@ public class CollectionListManager extends Observable {
             notifyObservers();
         }
         else{
-            throw new IllegalArgumentException("Une iamgelist avec ce titre existe déjà.");
+            throw new IllegalArgumentException("Une imagelist avec ce titre existe déjà.");
         }
     }
 

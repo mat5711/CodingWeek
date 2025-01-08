@@ -22,10 +22,10 @@ class WordListTest {
     @BeforeEach
     void setUp() {
         wl = new WordList("Prenoms");
-        wl.addWord("Mathieu");
-        wl.addWord("Ewan");
-        wl.addWord("Lancelot");
-        wl.addWord("Marc");
+        wl.addItem("Mathieu");
+        wl.addItem("Ewan");
+        wl.addItem("Lancelot");
+        wl.addItem("Marc");
         wl.saveCollection();
         wl2 = new WordList("Prenoms_copie",wl);
     }
@@ -62,7 +62,7 @@ class WordListTest {
 
     @Test
     public void testAddWord(){
-        wl.addWord("Vincent");
+        wl.addItem("Vincent");
         assertTrue(wl.getItems().contains("Vincent"));
         Assertions.assertEquals(wl.getItems().size(),5);
     }
@@ -71,7 +71,7 @@ class WordListTest {
     public void testRemoveWordWhenExisting(){
         assertTrue(wl.getItems().contains("Marc"));
         Assertions.assertEquals(wl.getItems().size(),4);
-        wl.removeWord("Marc");
+        wl.removeItem("Marc");
         Assertions.assertFalse(wl.getItems().contains("Marc"));
         Assertions.assertEquals(wl.getItems().size(),3);
     }
@@ -80,7 +80,7 @@ class WordListTest {
     public void testRemoveWordWhenNotExisting(){
         Assertions.assertFalse(wl.getItems().contains("Emmanuel"));
         Assertions.assertEquals(wl.getItems().size(),4);
-        Assertions.assertThrows(IllegalArgumentException.class,()->wl.removeWord("Emmanuel"));
+        Assertions.assertThrows(IllegalArgumentException.class,()->wl.removeItem("Emmanuel"));
     }
 
     @Test

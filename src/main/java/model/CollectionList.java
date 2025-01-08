@@ -122,4 +122,23 @@ public abstract class CollectionList {
      * - ImageList dans le dossier "imagelists"
      */
     public abstract void saveCollection();
+
+    /**
+     * Donne l'ensemble des mots qui sont au moins présents deux fois dans la collection
+     * @return la liste des mots présents plusieurs fois, null si aucun doublon
+     */
+    public ArrayList<String> getDuplicates() {
+        ArrayList<String> duplicates = new ArrayList<>();
+        for(int i = 0; i < items.size()-1; i++) {
+            for(int j = i+1; j < items.size(); j++) {
+                if(items.get(i).equals(items.get(j))) {
+                    duplicates.add(items.get(i));
+                }
+            }
+        }
+        if(duplicates.size() == 0){
+            duplicates = null;
+        }
+        return duplicates;
+    }
 }

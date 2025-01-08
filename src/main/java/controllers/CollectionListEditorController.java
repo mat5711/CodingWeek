@@ -9,11 +9,20 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import views.CollectionPickerView;
 
+import java.util.ArrayList;
+
 /**
  * Classe abstraite permettant de gérer les controllers pour la partie gestion d'une collection
  * dans le jeu par l'utilisateur
  */
 public abstract class CollectionListEditorController {
+
+    /**
+     * Boolean permettant de savoir si la collection vient d'être crée et donc qu'il va falloir vérifier
+     * que le titre donné soit bien unique
+     */
+    protected boolean justCreated;
+
     protected MainApp mainApp;
 
     @FXML
@@ -25,8 +34,9 @@ public abstract class CollectionListEditorController {
     @FXML
     protected Label amountOfItemsLabel;
 
-    protected CollectionListEditorController(MainApp mainApp) {
+    protected CollectionListEditorController(MainApp mainApp, boolean justCreated) {
         this.mainApp = mainApp;
+        this.justCreated = justCreated;
     };
 
     /**
@@ -64,6 +74,21 @@ public abstract class CollectionListEditorController {
                     "une autre collection porte déjà ce titre.\n";
             alert.setContentText(content);
             alert.showAndWait();
+    }
+
+    protected void showAlertDuplicateElement(ArrayList<String> duplicates){
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Items incorrects");
+        alert.setHeaderText("La collection possède des doublons");
+        StringBuilder builder = new StringBuilder();
+        builder.append("Impossible de sauvegarder la collection car il y a des items présents au moins deux fois" +
+                "alors que chaque élément d'une collection doit être unique.\n" +
+                "Voilà la liste des éléments présents au moins deux fois:\n");
+        for(String duplicate: duplicates){
+            builder.append(duplicate).append("\n");
+        }
+        alert.setContentText(builder.toString());
+        alert.showAndWait();
     }
 
 }
