@@ -46,6 +46,7 @@ public abstract class CollectionListEditorController {
     @FXML
     void onAddButtonClicked(ActionEvent event) {
         TextField textField = new TextField();
+        textField.setId("collection-iterable-textfield");
         collectionListListView.getItems().add(textField);
         amountOfItemsLabel.setText(collectionListListView.getItems().size() + " words");
     }
@@ -117,5 +118,11 @@ public abstract class CollectionListEditorController {
         alert.setContentText("Le fichier est incompatible. Veuillez vérifier le format et le contenu du fichier.\n");
         alert.showAndWait();
     }
+
+    @FXML
+    public void onExit(ActionEvent event) {
+        System.exit(0);
+    }
+
 
 }
