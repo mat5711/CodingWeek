@@ -96,39 +96,7 @@ public class CardController {
     }
 
 
-//    private void setCardAnimation() {
-//        // Transition pour le mouvement vertical
-//        TranslateTransition translateTransition = new TranslateTransition(Duration.millis(150), card);
-//
-//        // Transition pour l'effet d'ombre
-//        ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(150), card);
-//
-//        // Animation au survol
-//        card.setOnMouseEntered(event -> {
-//            translateTransition.setToY(-10);
-//            translateTransition.play();
-//
-//            scaleTransition.setToX(1.03);
-//            scaleTransition.setToY(1.03);
-//            scaleTransition.play();
-//
-//            // Augmente l'ombre
-//            card.setEffect(new DropShadow(15, Color.rgb(0, 0, 0, 0.4)));
-//        });
-//
-//        // Animation quand la souris quitte la carte
-//        card.setOnMouseExited(event -> {
-//            translateTransition.setToY(0);
-//            translateTransition.play();
-//
-//            scaleTransition.setToX(1.0);
-//            scaleTransition.setToY(1.0);
-//            scaleTransition.play();
-//
-//            // Réduit l'ombre
-//            card.setEffect(new DropShadow(10, Color.rgb(0, 0, 0, 0.2)));
-//        });
-//    }
+
 
 
 
