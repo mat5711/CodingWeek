@@ -53,7 +53,7 @@ public class PlayerModeGameController {
 
     @FXML
     public void initialize() {
-        hourglassImageView.setImage(new Image(getClass().getResource("/assets/sablier.jpg").toString()));
+        //hourglassImageView.setImage(new Image(getClass().getResource("/assets/sablier.jpg").toString()));
 
         GameGrid grid = game.getGrid();
         GridPane gameGridPane = new GridPane();
