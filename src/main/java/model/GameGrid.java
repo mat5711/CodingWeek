@@ -66,13 +66,8 @@ public class GameGrid implements Serializable {
      */
     private void initializeCards() {
         int totalCards = rows * cols;
-        redAgents = calculateTeamAgents(totalCards, true); // Agent rouge (~30% par défaut).
-        blueAgents = calculateTeamAgents(totalCards, false); // Agent bleu (~30% par défaut).
-        if (startingColor == CardType.BLUE_AGENT) {
-            blueAgents++;
-        } else {
-            redAgents++;
-        }
+        redAgents = calculateTeamAgents(totalCards, startingColor.equals(CardType.RED_AGENT)); // Agent rouge (~30% par défaut).
+        blueAgents = calculateTeamAgents(totalCards, startingColor.equals(CardType.BLUE_AGENT)); // Agent bleu (~30% par défaut).
 
         int neutrals = calculateNeutrals(totalCards);
 
@@ -97,6 +92,9 @@ public class GameGrid implements Serializable {
         for (int i = 0; i < neutrals; i++) {
             gameCards.add(new GameCard(-1, -1, words.remove(0), CardType.NEUTRAL));
         }
+
+        Collections.shuffle(gameCards);
+
 
     }
 
@@ -129,7 +127,16 @@ public class GameGrid implements Serializable {
      * @return Le nombre d'agents pour l'équipe spécifiée.
      */
     private int calculateTeamAgents(int totalCards, boolean isFirstTeam) {
-        return (int) (totalCards * 0.3); // Distribution par défaut ~30%
+        System.out.println("Total cards: " + totalCards);
+        System.out.println("Total cards * 0.3: " + totalCards * 0.3);
+        System.out.println("Floor: " + Math.floor(totalCards * 0.3));
+        System.out.println("(int)Floor: " + (int) Math.floor(totalCards * 0.3));
+        System.out.println("isFirstTeam ? 1 : 0: " + (isFirstTeam ? 1 : 0));
+        int base = (int) Math.floor(totalCards * 0.3);
+        int bonus = (isFirstTeam ? 1 : 0);
+        int total = base + bonus;
+        System.out.println("Distribution par défaut ~30%: " + total);
+        return total; // Distribution par défaut ~30%
     }
 
     /**
@@ -140,9 +147,8 @@ public class GameGrid implements Serializable {
      */
     private int calculateNeutrals(int totalCards) {
         int assassins = 1;
-        int teamAgents = calculateTeamAgents(totalCards, true) +
-                calculateTeamAgents(totalCards, false);
-        return totalCards - teamAgents - assassins;
+
+        return totalCards - (getRedAgents() + getBlueAgents()) - assassins;
     }
 
 
