@@ -158,6 +158,10 @@ public class Game extends Observable implements Serializable {
     private void runHourglass() {
         System.out.println("Game.runHourglass");
         isTimeElapsed = false;
+        if (hourglass != null) {
+            hourglass.stop();
+        }
+
         if (isSpyTurn) {
             hourglass = parameters.getHourglassSpy();
         } else {

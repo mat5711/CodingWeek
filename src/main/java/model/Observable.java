@@ -35,7 +35,11 @@ public abstract class Observable {
      * @param observator L'observateur que l'on veut retirer
      */
     public void removeObserver(SubjectObserver observator) {
-        observators.remove(observator);
+        try {
+            observators.remove(observator);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     /**
