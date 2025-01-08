@@ -46,6 +46,7 @@ public abstract class CollectionListEditorController {
     @FXML
     void onAddButtonClicked(ActionEvent event) {
         TextField textField = new TextField();
+        textField.setId("collection-iterable-textfield");
         collectionListListView.getItems().add(textField);
         amountOfItemsLabel.setText(collectionListListView.getItems().size() + " words");
     }

@@ -471,3 +471,7 @@ Menu collection picker
     -fx-background-color: rgba(255, 255, 255, 0.2);
     -fx-background-insets: 2;
 }
+
+#collection-iterable-textfield {
+    -fx-text-fill: #000000;
+}
