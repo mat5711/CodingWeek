@@ -14,6 +14,7 @@ import model.*;
 import javafx.scene.control.Label;
 
 import java.util.List;
+import java.util.TimerTask;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
@@ -34,10 +35,6 @@ public class PlayerModeGameView implements SubjectObserver {
     private Parent root = null;
 
 
-    /**
-     * Pour mettre à jour l'affichage du temps restant
-     */
-    private ScheduledExecutorService scheduler;
 
     private PlayerModeGameController playerModeGameController;
 
@@ -59,10 +56,25 @@ public class PlayerModeGameView implements SubjectObserver {
         root = SceneLoader.loadFXML("playerModeGameView.fxml", playerModeGameController);
 
         // Run every 0.5sec update() for the hourglass
-        scheduler = Executors.newScheduledThreadPool(1);
-
-        // Schedule the update method to run every 0.5 seconds
-        scheduler.scheduleAtFixedRate(this::update, 0, 500, TimeUnit.MILLISECONDS);
+        if (game.getParameters().getHourglassPlayer() != null) {
+            TimerTask updateTimeRemainingLabel = new TimerTask() {
+                @Override
+                public void run() {
+                    Platform.runLater(() -> {
+                        Label timeRemainingLabel = (Label) root.lookup("#timeRemaining");
+                        if (timeRemainingLabel != null) {
+                            Hourglass hourglass = game.getHourglass();
+                            if (hourglass != null) {
+                                System.out.println("updated label time remaining : label = " + timeRemainingLabel + " hourglass = " + hourglass);
+                                int timeRemaining = hourglass.getRemainingTime();
+                                timeRemainingLabel.setText(timeRemaining + " sec");
+                            }
+                        }
+                    });
+                }
+            };
+            game.getParameters().getHourglassPlayer().setTickingTask(updateTimeRemainingLabel, 500);
+        }
 
     }
 
@@ -76,12 +88,7 @@ public class PlayerModeGameView implements SubjectObserver {
 //            return;
 //        }
 
-        if (!game.getObservators().contains(this)) {
-            if (scheduler != null) {
-                scheduler.shutdown();
-            }
-            return;
-        }
+
 
         if (root == null) {
             return;
@@ -90,7 +97,6 @@ public class PlayerModeGameView implements SubjectObserver {
         // check fin de jeu
         Game.GameOverResult gameOver = game.isGameOver();
         if (gameOver != null) {
-            scheduler.shutdown();
             // finito
 
             PopupUtil.showConfirmationDialog("Fin de partie", gameOver.message(), "Confirmez lorsque vous avez terminé.", confirmed -> {
@@ -162,7 +168,6 @@ public class PlayerModeGameView implements SubjectObserver {
             playerModeGameController.onEndTurnClicked();
             PopupUtil.informTimeElapsed("Temps écoulé, c'est maintenant à l'équipe " + game.getPlayingTeam().getId() + " de jouer");
             // stop the scheduler
-            scheduler.shutdown();
         }
 
         // stats on the left :
@@ -193,12 +198,13 @@ public class PlayerModeGameView implements SubjectObserver {
             int revealedBlue = game.getGrid().getRevealedCards(CardType.BLUE_AGENT).size();
             int revealedRed = game.getGrid().getRevealedCards(CardType.RED_AGENT).size();
 
-            //amountStackCard1.setText(remainingStackBlue + "");
-            //amountFoundCards1.setText(revealedBlue + "");
-            amountRemainingCards1.setText(blueAgents - revealedBlue + "");
-            //amountStackCard2.setText(remainingStackRed + "");
-            //amountFoundCards2.setText(revealedRed + "");
-            amountRemainingCards2.setText(redAgents - revealedRed + "");
+            Platform.runLater(
+                    () -> {
+                        amountRemainingCards1.setText(blueAgents - revealedBlue + "");
+                        amountRemainingCards2.setText(redAgents - revealedRed + "");
+                    }
+            );
+
 
         }
     }

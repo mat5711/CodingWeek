@@ -172,9 +172,9 @@ public class MasterModeGameController {
             return;
         }
 
-        game.setCurrentHint(hintText, count.intValue());
+        game.setCurrentHint(hintText, count);
         PlayerModeGameView playerModeGameView = new PlayerModeGameView(mainApp, game);
-        game.playerTurn();
+        game.playerTurn(true);
         mainApp.setSceneContent(playerModeGameView.create());
         game.notifyObservers();
 
