@@ -59,7 +59,7 @@ public class MasterModeGameController {
 
     @FXML
     public void initialize() {
-        hourglassImageView.setImage(new Image(getClass().getResource("/assets/sablier.jpg").toString()));
+        //hourglassImageView.setImage(new Image(getClass().getResource("/assets/sablier.jpg").toString()));
 
         // Récupération de la grille (logique du jeu)
         GameGrid grid = game.getGrid();
