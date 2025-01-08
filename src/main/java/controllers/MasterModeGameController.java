@@ -10,12 +10,16 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Region;
+import javafx.stage.FileChooser;
 import javafx.util.Pair;
 import model.*;
 import views.PlayerModeGameView;
 import javafx.geometry.Insets;
 
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.ObjectOutputStream;
 import java.util.Optional;
 
 public class MasterModeGameController {
@@ -156,5 +160,35 @@ public class MasterModeGameController {
         return isPrompting;
     }
 
+
+    /**
+     * Affiche les règles du jeu
+     */
+    @FXML
+    public void onRulesMenuClicked() {
+        PopupUtil.basicInformation("Règles du jeu : \n\nLe but du jeu est de trouver tous les mots de votre équipe avant l'équipe adverse.\n" +
+                "Les espions doivent donner un indice et le nombre de mots à deviner, tandis que les joueurs doivent deviner les mots.\n" +
+                "Attention, il y a des cartes neutres et une carte assassin. Bonne chance !");
+    }
+
+    /**
+     * Permet de sauvegarder la partie dans un fichier
+     */
+    @FXML
+    public void saveGameClicked() {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Save Game");
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Game Files", "*.game"));
+        File file = fileChooser.showSaveDialog(mainApp.getPrimaryStage());
+        if (file != null) {
+            try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(file))) {
+                out.writeObject(game);
+                PopupUtil.basicInformation("Game saved successfully.");
+            } catch (IOException e) {
+                e.printStackTrace();
+                PopupUtil.basicInformation("Failed to save the game.");
+            }
+        }
+    }
 
 }
