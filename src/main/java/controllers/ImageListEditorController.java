@@ -115,22 +115,15 @@ public class ImageListEditorController extends CollectionListEditorController {
                 // Vérifie le titre
                 updateTitle();
                 if(justCreated && CollectionListManager.getInstance().containCollectionListWithThisTitle(imageList.getTitle())){
-                    System.out.println("CollectionList:");
                     System.out.println(CollectionListManager.getInstance().getTitles());
                     showAlertInvalidTitle();
                 }
                 else{
-                    System.out.println("TESTEST");
                     justCreated = false;
                     imageList.setItems(filePaths);
                     imageList.saveCollection();
                     CollectionListManager.getInstance().loadAllCollectionLists();
                 }
-                System.out.println("---------------------");
-                for(CollectionList collection: CollectionListManager.getInstance().getCollectionLists()){
-                    System.out.println(collection.getTitle());
-                }
-                System.out.println("---------------------");
             }
         }
     }
