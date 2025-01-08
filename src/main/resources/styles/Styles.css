@@ -524,18 +524,74 @@ Menu collection picker
 }
 
 #gameMasterPage{
-    -fx-background-image: url("/image/backgroundInGame4.jpg");
+    -fx-background-image: url("/image/backgroundInGame14.jpg");
     -fx-background-size: cover;
     -fx-background-repeat: no-repeat;
     -fx-background-position: center center; /* Centre l'image */
 }
 
+
+
 #blueTeam{
-    -fx-text-fill: blue;
+    /*-fx-text-fill: rgba(0, 0, 255, 0.44);*/
+    -fx-text-fill: #04B5CD;
 }
 
 #redTeam{
-    -fx-text-fill: red;
+    /*-fx-text-fill: rgba(255, 0, 0, 0.44);*/
+    -fx-text-fill: #F97829;
+
+}
+
+
+
+#buttonKey{
+    -fx-font-family: "Codename Coder Free 4F";
+    -fx-text-fill: black;
+    -fx-border: 2px;
+    -fx-cursor: pointer;
+    -fx-border-radius: 8px;
+    -fx-background-color: rgba(0, 0, 0, 0.1);
+
+}
+
+
+#buttonKey:hover{
+    -fx-text-fill: #f1f0e2;
+    -fx-border: 2px;
+    -fx-cursor: hand;
+    -fx-border-radius: 8px;
+    -fx-background-color: rgba(0, 0, 0, 0.2);
+
+}
+
+#sendToPlayers{
+    -fx-font-family: "Codename Coder Free 4F";
+    -fx-text-fill: black;
+    -fx-border: 2px;
+    -fx-cursor: pointer;
+    -fx-border-radius: 8px;
+    -fx-background-color: rgba(0, 0, 0, 0.1);
+}
+
+#sendToPlayers:hover{
+    -fx-text-fill: #f1f0e2;
+    -fx-border: 2px;
+    -fx-cursor: hand;
+    -fx-border-radius: 8px;
+    -fx-background-color: rgba(0, 0, 0, 0.2);
+
+}
+
+#countToSend{
+    -fx-font-family: "Codename Coder Free 4F";
+    -fx-text-fill: black;
+    -fx-border: 2px;
+    -fx-cursor: pointer;
+    -fx-border-radius: 8px;
+    -fx-background-color: rgba(0, 0, 0, 0.1);
+    -fx-padding: 0px;
+
 }
 
 
@@ -551,9 +607,24 @@ Menu collection picker
 
 
 
+/* Style pour les cellules dans la liste déroulante */
+#countToSend .list-cell {
+    -fx-text-fill: black;
+    -fx-background-color: #dad0be;
+}
 
+#countToSend .button-cell {
+    -fx-text-fill:#f1f0e2;
+    -fx-background-color: transparent;
+}
 
+#countToSend .arrow{
+    -fx-background-color:#f1f0e2;
+}
 
+#hintToSend{
+    -fx-font-family: "Codename Coder Free 4F";
+    -fx-text-fill: black;
 
 .alert {
     -fx-background-color: #ffcc00;  /* Couleur de fond de l'alerte */
