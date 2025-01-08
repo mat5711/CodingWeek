@@ -9,75 +9,66 @@
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.ToolBar?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
 <BorderPane fx:id="gameMasterPage" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <left>
-      <VBox prefHeight="362.0" prefWidth="104.0" BorderPane.alignment="CENTER">
+      <VBox prefHeight="335.0" prefWidth="145.0" BorderPane.alignment="CENTER">
          <children>
-            <VBox>
+            <VBox fx:id="masterGameVbox1" alignment="CENTER" prefHeight="58.0" prefWidth="145.0">
                <children>
-                  <Label fx:id="blueTeam" text="Equipe 1" />
-                  <HBox prefHeight="100.0" prefWidth="200.0">
+                  <Label fx:id="blueTeam" text="Equipe bleue">
+                     <font>
+                        <Font name="System Bold" size="20.0" />
+                     </font></Label>
+                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
                      <children>
-                        <Label text="Cartes à poser" />
-                        <Label fx:id="amountStackCard1" />
+                        <Label text="Cartes à trouver :" />
+                        <Label fx:id="amountRemainingCards1">
+                           <font>
+                              <Font size="72.0" />
+                           </font>
+                        </Label>
                      </children>
-                  </HBox>
-                  <HBox prefHeight="100.0" prefWidth="200.0">
-                     <children>
-                        <Label text="Cartes trouvées" />
-                        <Label fx:id="amountFoundCards1" />
-                     </children>
-                  </HBox>
-                  <HBox prefHeight="100.0" prefWidth="200.0">
-                     <children>
-                        <Label text="Cartes restantes" />
-                        <Label fx:id="amountRemainingCards1" />
-                     </children>
-                  </HBox>
+                  </VBox>
                </children>
             </VBox>
             <Separator />
-            <VBox>
+            <VBox fx:id="masterGameVbox2" alignment="CENTER" prefHeight="58.0" prefWidth="145.0">
                <children>
-                  <Label fx:id="redTeam" text="Equipe 2" />
-                  <HBox prefHeight="100.0" prefWidth="200.0">
+                  <Label fx:id="redTeam" text="Equipe rouge">
+                     <font>
+                        <Font name="System Bold" size="20.0" />
+                     </font></Label>
+                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
                      <children>
-                        <Label text="Cartes à poser" />
-                        <Label fx:id="amountStackCard2" />
+                        <Label text="Cartes à trouver : " />
+                        <Label fx:id="amountRemainingCards2">
+                           <font>
+                              <Font size="72.0" />
+                           </font></Label>
                      </children>
-                  </HBox>
-                  <HBox prefHeight="100.0" prefWidth="200.0">
-                     <children>
-                        <Label text="Cartes trouvées" />
-                        <Label fx:id="amountFoundCards2" />
-                     </children>
-                  </HBox>
-                  <HBox prefHeight="100.0" prefWidth="200.0">
-                     <children>
-                        <Label text="Cartes restantes" />
-                        <Label fx:id="amountRemainingCards2" />
-                     </children>
-                  </HBox>
-                  <Separator />
+                  </VBox>
                </children>
             </VBox>
-            <VBox prefHeight="168.0" prefWidth="115.0">
+            <Separator prefHeight="68.0" prefWidth="145.0" />
+            <VBox alignment="CENTER" prefHeight="168.0" prefWidth="115.0">
                <children>
-                  <ImageView fx:id="hourglassImageView" fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" />
-                  <Label fx:id="timeRemaining" />
+                  <Label text="Temps restant :" />
+                  <Label fx:id="timeRemaining">
+                     <font>
+                        <Font size="50.0" />
+                     </font></Label>
                </children>
             </VBox>
          </children>
       </VBox>
    </left>
    <center>
-      <AnchorPane fx:id="mainPane" BorderPane.alignment="CENTER" />
+      <AnchorPane fx:id="mainPane" prefHeight="339.0" prefWidth="474.0" BorderPane.alignment="CENTER" />
    </center>
    <bottom>
       <ToolBar BorderPane.alignment="CENTER">
