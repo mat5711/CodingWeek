@@ -1,5 +1,6 @@
 package controllers;
 
+import common.JsonValidator;
 import common.PopupUtil;
 import gameInterface.MainApp;
 import javafx.event.ActionEvent;
@@ -14,6 +15,9 @@ import utils.CollectionListManager;
 import views.CollectionPickerView;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -75,7 +79,7 @@ public class ImageListEditorController extends CollectionListEditorController {
     }
 
     @FXML
-    void onImportButtonClicked(ActionEvent event) {
+    void onImportButtonClicked(ActionEvent event){
         Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Importer une liste d'images");
@@ -84,9 +88,20 @@ public class ImageListEditorController extends CollectionListEditorController {
         );
         File selectedFile = fileChooser.showOpenDialog(stage);
         if(selectedFile != null) {
-            ImageList wl = ImageList.loadImageList(selectedFile.getPath());
-            imageList = wl;
-            initialize();
+            try{
+                String jsonContent = new String(Files.readAllBytes(selectedFile.toPath()));
+                if(JsonValidator.isValidJson(jsonContent)) {
+                    ImageList wl = ImageList.loadImageList(selectedFile.getPath());
+                    imageList = wl;
+                    initialize();
+                }
+                else{
+                    showAlertInvalidJSON();
+                }
+            }
+            catch (IOException e){
+                showAlertCantReadJSON();
+            }
         }
     }
 
