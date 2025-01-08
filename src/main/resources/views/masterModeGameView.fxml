@@ -9,17 +9,17 @@
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.ToolBar?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
 
 <BorderPane fx:id="gameMasterPage" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <left>
       <VBox prefHeight="362.0" prefWidth="104.0" BorderPane.alignment="CENTER">
          <children>
-            <VBox prefHeight="152.0" prefWidth="104.0">
+            <VBox>
                <children>
                   <Label fx:id="blueTeam" text="Equipe 1" />
                   <HBox prefHeight="100.0" prefWidth="200.0">
@@ -43,7 +43,7 @@
                </children>
             </VBox>
             <Separator />
-            <VBox prefHeight="159.0" prefWidth="104.0">
+            <VBox>
                <children>
                   <Label fx:id="redTeam" text="Equipe 2" />
                   <HBox prefHeight="100.0" prefWidth="200.0">
@@ -67,12 +67,10 @@
                   <Separator />
                </children>
             </VBox>
-            <VBox prefHeight="41.0" prefWidth="104.0">
+            <VBox prefHeight="168.0" prefWidth="115.0">
                <children>
-                  <Label fx:id="timeRemaining" prefHeight="38.0" prefWidth="121.0">
-                     <font>
-                        <Font size="25.0" />
-                     </font></Label>
+                  <ImageView fx:id="hourglassImageView" fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" />
+                  <Label fx:id="timeRemaining" />
                </children>
             </VBox>
          </children>
@@ -84,7 +82,7 @@
    <bottom>
       <ToolBar BorderPane.alignment="CENTER">
          <items>
-            <Button mnemonicParsing="false" onAction="#onDisplayKeyClicked" text="Afficher la carte clé" />
+            <Button fx:id="buttonKey" mnemonicParsing="false" onAction="#onDisplayKeyClicked" text="Afficher la carte clé" />
             <Separator orientation="VERTICAL" />
             <TextField fx:id="hintToSend" promptText="L'indice à envoyer" />
             <ComboBox fx:id="countToSend" prefWidth="150.0" promptText="Nombre de mots" />

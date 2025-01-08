@@ -297,7 +297,7 @@
 }
 
 #gameMasterPage{
-    -fx-background-image: url("/image/backgroundInGame4.jpg");
+    -fx-background-image: url("/image/backgroundInGame14.jpg");
     -fx-background-size: cover;
     -fx-background-repeat: no-repeat;
     -fx-background-position: center center; /* Centre l'image */
@@ -309,4 +309,79 @@
 
 #redTeam{
     -fx-text-fill: red;
+}
+
+#buttonKey{
+    -fx-font-family: "Codename Coder Free 4F";
+    -fx-text-fill: black;
+    -fx-border: 2px;
+    -fx-cursor: pointer;
+    -fx-border-radius: 8px;
+    -fx-background-color: rgba(0, 0, 0, 0.1);
+
+}
+
+
+#buttonKey:hover{
+    -fx-text-fill: #f1f0e2;
+    -fx-border: 2px;
+    -fx-cursor: hand;
+    -fx-border-radius: 8px;
+    -fx-background-color: rgba(0, 0, 0, 0.2);
+
+}
+
+#sendToPlayers{
+    -fx-font-family: "Codename Coder Free 4F";
+    -fx-text-fill: black;
+    -fx-border: 2px;
+    -fx-cursor: pointer;
+    -fx-border-radius: 8px;
+    -fx-background-color: rgba(0, 0, 0, 0.1);
+}
+
+#sendToPlayers:hover{
+    -fx-text-fill: #f1f0e2;
+    -fx-border: 2px;
+    -fx-cursor: hand;
+    -fx-border-radius: 8px;
+    -fx-background-color: rgba(0, 0, 0, 0.2);
+
+}
+
+#countToSend{
+    -fx-font-family: "Codename Coder Free 4F";
+    -fx-text-fill: black;
+    -fx-border: 2px;
+    -fx-cursor: pointer;
+    -fx-border-radius: 8px;
+    -fx-background-color: rgba(0, 0, 0, 0.1);
+}
+
+
+
+
+
+/* Style pour les cellules dans la liste déroulante */
+#countToSend .list-cell {
+    -fx-text-fill: black;
+    -fx-background-color: #dad0be;
+}
+
+#countToSend .button-cell {
+    -fx-text-fill:#f1f0e2;
+    -fx-background-color: transparent;
+}
+
+#countToSend .arrow{
+    -fx-background-color:#f1f0e2;
+}
+
+#hintToSend{
+    -fx-font-family: "Codename Coder Free 4F";
+    -fx-text-fill: black;
+    -fx-border: 2px;
+    -fx-cursor: pointer;
+    -fx-border-radius: 8px;
+    -fx-background-color: rgba(0, 0, 0, 0.1);
 }
