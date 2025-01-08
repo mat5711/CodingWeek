@@ -74,7 +74,8 @@ public class ImageListEditorController extends CollectionListEditorController {
         fileChooser.setInitialFileName(imageList.getTitle()+".json");
         File fileToSave = fileChooser.showSaveDialog(stage);
         if (fileToSave != null) {
-            imageList.saveCollection(fileToSave.getPath());
+            String forcedFileName = fileToSave.getParent() + File.separator + imageList.getTitle() + ".json";
+            imageList.saveCollection(forcedFileName);
         }
     }
 
