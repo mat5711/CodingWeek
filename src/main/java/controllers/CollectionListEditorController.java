@@ -118,4 +118,10 @@ public abstract class CollectionListEditorController {
         alert.showAndWait();
     }
 
+    @FXML
+    public void onExit(ActionEvent event) {
+        System.exit(0);
+    }
+
+
 }
