@@ -73,7 +73,8 @@ public class WordlistEditorController extends CollectionListEditorController{
         fileChooser.setInitialFileName(wordList.getTitle()+".json");
         File fileToSave = fileChooser.showSaveDialog(stage);
         if (fileToSave != null) {
-            wordList.saveCollection(fileToSave.getPath());
+            String forcedFileName = fileToSave.getParent() + File.separator + wordList.getTitle() + ".json";
+            wordList.saveCollection(forcedFileName);
         }
     }
 
