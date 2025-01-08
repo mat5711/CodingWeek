@@ -196,6 +196,7 @@ public class SettingsController {
         Game game = new Game(parameters);
         MasterModeGameView gameView = new MasterModeGameView(mainApp, game);
         game.spyTurn(true);
+        game.notifyObservers();
         mainApp.setSceneContent(gameView.create());
     }
 

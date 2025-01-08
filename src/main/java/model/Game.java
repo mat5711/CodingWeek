@@ -168,11 +168,11 @@ public class Game extends Observable implements Serializable {
         } else {
             hourglass = parameters.getHourglassPlayer();
         }
-        hourglass.reset();
         System.out.println("Game.runHourglass: hourglass = " + hourglass);
         if (hourglass == null) {
             return;
         }
+        hourglass.reset();
 
         TimerTask mainHourGlassTask = new TimerTask() {
             @Override
