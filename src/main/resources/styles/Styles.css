@@ -10,11 +10,12 @@
 }
 
 .button{
-    -fx-text-fill: #f1f0e2;
+    /*-fx-text-fill: #f1f0e2;*/
+    -fx-text-fill: #000000;
     -fx-border: 2px;
     -fx-cursor: pointer;
     -fx-border-radius: 8px;
-    -fx-background-color: rgba(0, 0, 0, 0.1);
+    -fx-background-color: #688b9e;
 
 }
 
@@ -120,26 +121,19 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 #mainMenu{
     -fx-font-family: "Codename Coder Free 4F";
-    -fx-background-image: url("/image/background.png"); /* Assurez-vous que le chemin est correct */
+    -fx-background-image: url("/image/menuBgOpacite.png"); /* Assurez-vous que le chemin est correct */
     -fx-background-size: cover;
     -fx-background-repeat: no-repeat; /* Empêche la répétition de l'image */
     -fx-background-position: center center; /* Centre l'image */
 }
 
+#MainMenuController{
+    -fx-background-color: rgba(255, 255, 255, 0.4);
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
 
 #settingsPage{
     -fx-font-family: "Codename Coder Free 4F";
