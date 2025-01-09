@@ -10,12 +10,46 @@
 }
 
 .button{
-    /*-fx-text-fill: #f1f0e2;*/
+    -fx-text-fill: black;
+    -fx-border: 2px;
+    -fx-cursor: pointer;
+    -fx-border-radius: 8px;
+    -fx-background-color: rgba(0, 0, 0, 0.1);
+}
+
+#mainMenu .button{
     -fx-text-fill: #000000;
     -fx-border: 2px;
     -fx-cursor: pointer;
     -fx-border-radius: 8px;
     -fx-background-color: #688b9e;
+
+}
+
+#mainMenu .button:hover{
+    -fx-text-fill: #f1f0e2;
+    -fx-border: 2px;
+    -fx-cursor: hand;
+    -fx-border-radius: 8px;
+    -fx-background-color: rgba(0, 0, 0, 0.2);
+
+}
+
+#gameModePage .button{
+    -fx-text-fill: #000000;
+    -fx-border: 2px;
+    -fx-cursor: pointer;
+    -fx-border-radius: 8px;
+    -fx-background-color: #688b9e;
+
+}
+
+#gameModePage .button:hover{
+    -fx-text-fill: #f1f0e2;
+    -fx-border: 2px;
+    -fx-cursor: hand;
+    -fx-border-radius: 8px;
+    -fx-background-color: rgba(0, 0, 0, 0.2);
 
 }
 
@@ -79,13 +113,45 @@
 
 
 
+
+
+#settingsPage .combo-box:focused {
+    -fx-border-color: rgb(227, 37, 37);
+}
+
+#settingsPage .combo-box {
+    -fx-background-color: rgba(0, 0, 255, 0.47);
+    -fx-border-color: rgb(0, 0, 0);
+    -fx-text-fill: black;
+    -fx-border-width: 2px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 5px;
+}
+
+/* Style pour les cellules dans la liste déroulante */
+#settingsPage .combo-box .list-cell {
+    -fx-text-fill: black;
+    -fx-background-color: transparent;
+}
+
+#settingsPage .combo-box .button-cell {
+    -fx-text-fill: black;
+    -fx-background-color: green;
+}
+
+#settingsPage .combo-box .arrow{
+    -fx-background-color:#f1f0e2;
+}
+
+
 .check-box {
     -fx-padding: 5px;
 }
 
 .check-box .box {
     -fx-background-color: transparent;
-    -fx-border-color: rgb(241, 240, 226, 0.3);
+    -fx-border-color: rgb(0, 0, 0);
     -fx-border-width: 2px;
     -fx-border-radius: 100px;
     -fx-background-radius: 100px;
@@ -93,7 +159,8 @@
 }
 
 .check-box:hover .box {
-    -fx-border-color: rgb(241, 240, 226, 0.6);
+    /*-fx-border-color: rgb(241, 240, 226, 0.6);*/
+    -fx-border-color: black;
 }
 
 
@@ -103,7 +170,9 @@
 
 
 .check-box:selected .box {
-    -fx-background-color: rgb(241, 240, 226, 0.7);
+    /*-fx-background-color: rgb(241, 240, 226, 0.7);*/
+    -fx-background-color: black;
+
 }
 
 
@@ -130,31 +199,6 @@
     -fx-background-size: cover;
     -fx-background-repeat: no-repeat;
     -fx-background-position: center center; /* Centre l'image */
-}
-
-#blueSpyListView{
-    -fx-background-color: #04B5CD;
-}
-
-/* Appliquer la couleur de fond au fond du contrôle */
-#blueSpyListView .list-view {
-    -fx-background-color: #04B5CD;
-}
-
-/* Et si tu veux aussi que les cellules vides soient bleues */
-#blueSpyListView .list-cell:empty {
-    -fx-background-color: #04B5CD;
-}
-
-#blueSpyListView .list-cell {
-    -fx-background-color: #04B5CD;
-    /* Pour la couleur du texte, par exemple */
-    -fx-text-fill: white;
-}
-
-#blueSpyListView .list-cell:filled:selected {
-    -fx-background-color: #028299; /* Un bleu plus foncé par ex. */
-    -fx-text-fill: white;
 }
 
 

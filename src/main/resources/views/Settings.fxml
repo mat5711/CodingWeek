@@ -34,7 +34,7 @@
             <HBox alignment="CENTER" prefHeight="58.0" prefWidth="600.0" BorderPane.alignment="CENTER">
                <children>
                   <Label text="Taille de la grille : " />
-                  <ComboBox fx:id="gridSize" prefHeight="18.0" prefWidth="62.0" />
+                  <ComboBox fx:id="sizeOfGrid" prefHeight="30.0" prefWidth="74.0" />
                </children>
             </HBox>
             <HBox alignment="CENTER" prefHeight="61.0" prefWidth="1000.0" BorderPane.alignment="CENTER">
@@ -88,8 +88,8 @@
                <children>
                   <VBox spacing="5">
                      <children>
-                        <Label fx:id="blueTeamSettings" style="-fx-font-weight: bold" text="Equipe Bleue" />
-                        <Label text="Spy Masters" />
+                        <Label fx:id="blueTeamSettings" alignment="CENTER" style="-fx-font-weight: bold" text="Equipe Bleue" />
+                        <Label text="Espions" />
                         <ListView fx:id="blueSpyListView" prefHeight="200.0" prefWidth="247.0" />
                         <Label text="Joueurs" />
                         <ListView fx:id="bluePlayerListView" prefHeight="350.0" prefWidth="247.0" />
@@ -113,8 +113,8 @@
                   <Separator orientation="VERTICAL" />
                   <VBox spacing="5">
                      <children>
-                        <Label fx:id="redTeamSettings" style="-fx-font-weight: bold" text="Equipe Rouge" />
-                        <Label text="Spy Masters" />
+                        <Label fx:id="redTeamSettings" alignment="CENTER" style="-fx-font-weight: bold" text="Equipe Rouge" />
+                        <Label text="Espions" />
                         <ListView fx:id="redSpyListView" prefHeight="200.0" prefWidth="247.0" />
                         <Label text="Joueurs" />
                         <ListView fx:id="redPlayerListView" prefHeight="350.0" prefWidth="247.0" />
