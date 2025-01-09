@@ -119,6 +119,8 @@ public class DuoGameGrid implements Serializable {
                 throw new IllegalStateException("Pas assez de mots disponibles pour remplir la grille !");
             }
 
+            Collections.shuffle(words);
+
             // Création des cartes
             for (int i = 0; i < greenAgents; i++) {
                 gameCards.add(new DuoGameCard(-1, -1, words.remove(0)));
@@ -130,7 +132,6 @@ public class DuoGameGrid implements Serializable {
                 gameCards.add(new DuoGameCard(-1, -1, words.remove(0)));
             }
 
-            Collections.shuffle(words);
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -278,5 +279,37 @@ public class DuoGameGrid implements Serializable {
         return res;
     }
 
+    /**
+     * Tous les noms non associés à une carte prise
+     * @return
+     */
+    public List<String> getAvailableStrings() {
+        List<String> res = new ArrayList<>();
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < cols; j++) {
+                if (grid.get(i).get(j).getIsChosen() == null || grid.get(i).get(j).getIsChosen() < 0) {
+                    res.add(grid.get(i).get(j).getWord());
+                }
+            }
+        }
+        return res;
+    }
 
+    public List<String> getGreenStringsByNumber(int i) {
+        List<String> res = new ArrayList<>();
+        for (int row = 0; row < rows; row++) {
+            for (int col = 0; col < cols; col++) {
+                if (i == 1) {
+                    if (firstKey.get(row).get(col) == CardType.DUO_GREEN) {
+                        res.add(grid.get(row).get(col).getWord());
+                    }
+                } else {
+                    if (secondKey.get(row).get(col) == CardType.DUO_GREEN) {
+                        res.add(grid.get(row).get(col).getWord());
+                    }
+                }
+            }
+        }
+        return res;
+    }
 }

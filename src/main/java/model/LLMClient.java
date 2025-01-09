@@ -1,5 +1,6 @@
 package model;
 
+import java.io.InputStream;
 import java.net.http.*;
 import java.net.URI;
 import java.util.*;
@@ -11,6 +12,23 @@ public class LLMClient {
 
     public LLMClient(String apiKey) {
         this.apiKey = apiKey;
+    }
+
+    public LLMClient() {
+        // read .env in resouce file
+        Properties prop = new Properties();
+        try (InputStream input = LLMClient.class.getClassLoader().getResourceAsStream(".env")) {
+            if (input == null) {
+                throw new RuntimeException("No .env file found");
+            }
+            prop.load(input);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        this.apiKey = prop.getProperty("GEMINI_KEY");
+        if (this.apiKey == null) {
+            System.out.println("API key not found in .env file");
+        }
     }
 
     public String sendPrompt(String prompt) throws Exception {

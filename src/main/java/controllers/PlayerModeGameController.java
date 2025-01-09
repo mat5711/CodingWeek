@@ -251,11 +251,10 @@ public class PlayerModeGameController {
         Integer verified = game.onPlayerClicked(row, col);
         if (verified == null) {
             // La carte est mal choisie, on passe le tour
-            PopupUtil.showAcceptDialog("Mauvais choix", "La carte était à l'autre équipe", "Confirmez pour passer au tour suivant.", confirmed1 -> {
-                if (confirmed1) {
+            PopupUtil.showAcceptDialog("Mauvais choix", "La n'était pas de la couleur de votre équipe", "Confirmez pour passer au tour suivant.", confirmed1 -> {
                     onEndTurnClicked();
                     return;
-                }
+
             });
         }
     }

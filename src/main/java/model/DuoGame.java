@@ -1,8 +1,10 @@
 package model;
 
+import common.AiStrategy;
 import common.DuoGameParameters;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
 
 public class DuoGame extends Observable implements Serializable {
@@ -18,6 +20,7 @@ public class DuoGame extends Observable implements Serializable {
 
     private DuoGameParameters parameters;
 
+    List<String> hintHistory = new ArrayList<>();
 
     /**
      * La grille associée au joueur 1
@@ -59,6 +62,11 @@ public class DuoGame extends Observable implements Serializable {
      */
     private boolean wasAssassinChosen;
 
+    /**
+     * Dans le cas d'une IA, sa stratégie
+     */
+    private AiStrategy aiStrategy;
+
     public DuoGame(DuoGameParameters parameters) {
         super();
         this.parameters = parameters;
@@ -75,6 +83,8 @@ public class DuoGame extends Observable implements Serializable {
 
         wasAssassinChosen = false;
         isFirstTurn = true;
+
+        aiStrategy = new AiStrategy(this);
 
     }
 
@@ -152,7 +162,6 @@ public class DuoGame extends Observable implements Serializable {
             card.setIsChosen(getNumberPlayingPlayer());
         }
         System.out.println("onPlayerClicked row = " + row + ", col = " + col + ", res = " + res);
-        notifyObservers();
         return res;
     }
 
@@ -183,10 +192,17 @@ public class DuoGame extends Observable implements Serializable {
      * @param count
      */
     public void sendCurrentHint(String hint, int count) {
+        System.out.println("sendCurrentHint");
+        System.out.println("hint = " + hint + ", count = " + count);
         isFirstTurn = false;
+        if (getNumberPlayingPlayer() == 1) {
+            aiStrategy.setJustReceivedHint(true);
+            aiStrategy.setReceivedHint(hint, count);
+        }
         switchPlayer();
         currentHint = hint;
         currentHintCount = count;
+        hintHistory.add(0, hint + " (" + count + ")");
     }
 
     public String getCurrentHint() {
@@ -197,8 +213,16 @@ public class DuoGame extends Observable implements Serializable {
         return currentHintCount;
     }
 
+    public void playAsAI() {
+        AiStrategy.AiAction aiAction= aiStrategy.act();
+        if (!(aiAction.action().equals("nothing") || aiAction.action().equals("boardToHint"))) {
+            playAsAI(); // la récursion :)
+        }
+    }
 
-
+    public List<String> getHintHistory() {
+        return hintHistory;
+    }
 
 
     /**
@@ -243,6 +267,14 @@ public class DuoGame extends Observable implements Serializable {
 
     public boolean isFirstTurn() {
         return isFirstTurn;
+    }
+
+    public boolean getAIAsSecondPlayer() {
+        return parameters.getAIAsSecondPlayer();
+    }
+
+    public boolean getWasAssassinChosen() {
+        return wasAssassinChosen;
     }
 
 }
