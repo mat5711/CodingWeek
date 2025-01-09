@@ -10,7 +10,6 @@ import javafx.geometry.HPos;
 import javafx.geometry.VPos;
 import javafx.scene.Node;
 import javafx.scene.control.*;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.stage.FileChooser;
@@ -230,7 +229,9 @@ public class MasterModeGameController {
         dialog.setHeaderText("Affichage de la clé du jeu");
 
         ButtonType closeButtonType = new ButtonType("Fermer", ButtonBar.ButtonData.CANCEL_CLOSE);
+
         dialog.getDialogPane().getButtonTypes().addAll(closeButtonType);
+
 
         GridPane gridPane = new GridPane();
         gridPane.setHgap(10);
@@ -242,13 +243,41 @@ public class MasterModeGameController {
             for (int j = 0; j < grid.getCols(); j++) {
                 GameCard card = grid.getCell(i, j);
                 Label label = new Label();
+                label.setText(card.getWord());
                 label.setPrefSize(50, 50);
                 label.setStyle("-fx-background-color: " + InterfaceConfiguration.getShared().getStringColorBasedOnCardType(card.getCardType()) + "; -fx-border-color: black;");
                 gridPane.add(label, j, i);
             }
         }
 
+        String defaultStyle =
+                """
+                 -fx-text-fill: black;
+                 -fx-border: 2px;
+                 -fx-cursor: pointer;
+                 -fx-border-radius: 8px;
+                 -fx-background-color: rgba(0, 0, 0, 0.1);
+                 """;
+        String hoverStyle =
+                """
+                -fx-text-fill: black;
+                -fx-border: 2px;
+                -fx-cursor: hand;
+                -fx-border-radius: 8px;
+                -fx-background-color: rgba(0, 0, 0, 0.2);
+                """;
+
+
+
         dialog.getDialogPane().setContent(gridPane);
+        dialog.getDialogPane().lookupButton(closeButtonType).setStyle(defaultStyle);
+        dialog.getDialogPane().lookupButton(closeButtonType).setOnMouseEntered(event ->
+                dialog.getDialogPane().lookupButton(closeButtonType).setStyle(hoverStyle)
+        );
+        dialog.getDialogPane().lookupButton(closeButtonType).setOnMouseExited(event ->
+                dialog.getDialogPane().lookupButton(closeButtonType).setStyle(defaultStyle)
+        );
+
         dialog.showAndWait();
     }
 
