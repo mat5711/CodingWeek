@@ -84,6 +84,8 @@ public class SettingsController {
         numberPlayers.getItems().add("6");
         numberPlayers.getItems().add("7");
         numberPlayers.getItems().add("8");
+        gridSize.getItems().add("2");
+        gridSize.getItems().add("3");
         gridSize.getItems().add("4");
         gridSize.getItems().add("5");
         gridSize.getItems().add("6");

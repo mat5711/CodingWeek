@@ -23,7 +23,7 @@ dependencies {
     implementation 'org.openjfx:javafx-fxml:23'
     implementation 'com.google.code.gson:gson:2.10.1'
     implementation 'org.json:json:20230227'
-    implementation 'com.jfoenix:jfoenix:9.0.10'
+    implementation 'org.xerial:sqlite-jdbc:3.42.0.0'
 }
 
 application {
@@ -32,7 +32,7 @@ application {
 
 jar {
     manifest {
-        attributes "Main-Class": "Main"
+        attributes "Main-Class": "main"
     }
 
     from {
