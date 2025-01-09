@@ -116,11 +116,11 @@
 
 
 #settingsPage .combo-box:focused {
-    -fx-border-color: rgb(227, 37, 37);
+    -fx-border-color: rgba(57, 54, 54, 0.44);
 }
 
 #settingsPage .combo-box {
-    -fx-background-color: rgba(0, 0, 255, 0.47);
+    -fx-background-color: transparent;
     -fx-border-color: rgb(0, 0, 0);
     -fx-text-fill: black;
     -fx-border-width: 2px;
@@ -137,13 +137,21 @@
 
 #settingsPage .combo-box .button-cell {
     -fx-text-fill: black;
-    -fx-background-color: green;
+    -fx-background-color: transparent;
 }
 
 #settingsPage .combo-box .arrow{
-    -fx-background-color:#f1f0e2;
+    -fx-background-color: rgba(57, 54, 54, 0.44);
 }
 
+
+#reflexionTimeSpy{
+    -fx-border-color: rgba(57, 54, 54, 0.44);
+}
+
+#reflexionTimePlayer{
+    -fx-border-color: rgba(57, 54, 54, 0.44);
+}
 
 .check-box {
     -fx-padding: 5px;
@@ -151,7 +159,7 @@
 
 .check-box .box {
     -fx-background-color: transparent;
-    -fx-border-color: rgb(0, 0, 0);
+    -fx-border-color: rgb(43, 41, 41);
     -fx-border-width: 2px;
     -fx-border-radius: 100px;
     -fx-background-radius: 100px;
@@ -160,7 +168,7 @@
 
 .check-box:hover .box {
     /*-fx-border-color: rgb(241, 240, 226, 0.6);*/
-    -fx-border-color: black;
+    -fx-border-color: rgba(57, 54, 54, 0.44);
 }
 
 
@@ -171,11 +179,15 @@
 
 .check-box:selected .box {
     /*-fx-background-color: rgb(241, 240, 226, 0.7);*/
-    -fx-background-color: black;
+    -fx-background-color: rgba(57, 54, 54, 0.44);
+    -fx-border-color: rgba(57, 54, 54, 0.44);
 
 }
 
-
+#nextPageButton{
+    /*-fx-font-family: "Codename Coder Free 4F";*/
+    -fx-font-size: 20px;
+}
 
 
 
