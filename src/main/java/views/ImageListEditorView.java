@@ -3,23 +3,14 @@ package views;
 import common.SceneLoader;
 import common.SubjectObserver;
 import controllers.ImageListEditorController;
-import controllers.WordlistEditorController;
 import gameInterface.MainApp;
 import javafx.scene.Parent;
-import model.CollectionList;
 import model.ImageList;
-import model.WordList;
-import utils.CollectionListManager;
 
 /**
  * Vue représentant l'éditeur des wordlistes
  */
 public class ImageListEditorView implements SubjectObserver {
-
-    /**
-     * Le jeu
-     */
-    private CollectionListManager collectionListManager = CollectionListManager.getInstance();
 
     /**
      * Si une wordlist est sélectionnée, elle sera dedans
@@ -36,8 +27,7 @@ public class ImageListEditorView implements SubjectObserver {
      * @param mainApp L'application principale
      */
     public ImageListEditorView(MainApp mainApp){
-        collectionListManager.addObserver(this);
-        ImageList il = new ImageList("Changer nom");
+        ImageList il = new ImageList();
         root = SceneLoader.loadFXML("collectionListEditor.fxml", new ImageListEditorController(mainApp, il, true));
     }
 
@@ -45,9 +35,8 @@ public class ImageListEditorView implements SubjectObserver {
      * Le constructeur avec wordlist si elle est sélectionnée
      * @param mainApp L'application principale
      */
-    public ImageListEditorView(MainApp mainApp, CollectionList collection){
-        collectionListManager.addObserver(this);
-        imageList = (ImageList) collection;
+    public ImageListEditorView(MainApp mainApp, ImageList imageList){
+        this.imageList = imageList;
         root = SceneLoader.loadFXML("collectionListEditor.fxml", new ImageListEditorController(mainApp, imageList, false));
     }
 
