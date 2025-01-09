@@ -57,7 +57,7 @@ public class DuoGameCard implements Serializable {
     }
 
     public void setIsChosen(Integer isChosen) {
-        this.isChosen = isChosen;
+            this.isChosen = isChosen;
     }
 
 

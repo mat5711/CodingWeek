@@ -78,14 +78,14 @@ public class DuoPlayerModeGameView implements SubjectObserver {
 
         GridPane gameGridPane = (GridPane) root.lookup("#gameGridPane");
 
-        System.out.println("SoloPlayerModeGameView.update");
+        System.out.println("DuoPlayerModeGameView.update");
 
         // Cartes déjà jouées
 
 
         for (List<DuoGameCard> row : game.getGrid().getGrid()) {
             for (DuoGameCard gameCard : row) {
-                if (gameCard.getIsChosen() >= 0) {
+                if (gameCard.getIsChosen() != null && gameCard.getIsChosen() >= 0) {
                     // si verte
                     int rowNumber = gameCard.getRow();
                     int colNumber = gameCard.getCol();
@@ -113,11 +113,20 @@ public class DuoPlayerModeGameView implements SubjectObserver {
 
                 Platform.runLater(() -> {
                     currentTurnLabel.setText("Equipe " + game.getNumberPlayingPlayer());
-                    currentTurnLabel.setMaxWidth(Double.MAX_VALUE);
-                    currentTurnLabel.setMaxHeight(Double.MAX_VALUE);
+
 
                     // fit the text size so that it is not wrapped
                     currentTurnLabel.setStyle("-fx-font-size: " + (currentTurnLabel.getWidth() / currentTurnLabel.getText().length()) + "px;");
+                });
+            }
+
+            // tours restants
+            Label remainingTurnsLabel = (Label) root.lookup("#remainingTurns");
+            if (remainingTurnsLabel != null) {
+                Platform.runLater(() -> {
+                    remainingTurnsLabel.setText(game.getRemainingTurns() + "");
+                    // fit the text size so that it is not wrapped
+                    //remainingTurnsLabel.setStyle("-fx-font-size: " + (remainingTurnsLabel.getWidth() / remainingTurnsLabel.getText().length()) + "px;");
                 });
             }
         }

@@ -34,6 +34,7 @@ public class DuoPlayerModeGameController {
     private DuoGame game;
 
 
+
     public DuoPlayerModeGameController(MainApp mainApp, DuoGame game) {
         this.mainApp = mainApp;
         this.game = game;
@@ -197,9 +198,14 @@ public class DuoPlayerModeGameController {
      */
     public void askVerification(int row, int col) {
 
+        if (game.isFirstTurn()) {
+            PopupUtil.basicInformation("Vous devez d'abord envoyer un indice pour commencer à jouer.");
+            return;
+        }
+
         Integer verified = game.onPlayerClicked(row, col);
         if (verified != null && verified == 0) {
-            // La carte est mal choisie, on passe le tour
+            // La carte est mal choisie, et elle est neutre pour la personne qui l'avait sélectionnée
 //            PopupUtil.showAcceptDialog("Mauvais choix", "La carte était neutre, le tour est consommé !", "La personne qui joue change.", confirmed1 -> {
 //                   // prompt for hint
 //                    game.notifyObservers();
@@ -217,6 +223,7 @@ public class DuoPlayerModeGameController {
                 }
             }
         }
+        game.notifyObservers();
     }
 
     /**
@@ -268,7 +275,6 @@ public class DuoPlayerModeGameController {
         DuoGameGrid grid = game.getGrid();
         for (int i = 0; i < grid.getRows(); i++) {
             for (int j = 0; j < grid.getCols(); j++) {
-                DuoGameCard card = grid.getCell(i, j);
                 Label label = new Label();
                 label.setPrefSize(50, 50);
                 label.setStyle("-fx-background-color: " + InterfaceConfiguration.getShared().getStringColorBasedOnCardType(key.get(i).get(j)) + "; -fx-border-color: black;");

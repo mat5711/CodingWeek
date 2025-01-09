@@ -105,7 +105,7 @@ public class DuoGameGrid implements Serializable {
     private void initializeCards() {
         int totalCards = rows * cols;
         greenAgents = calculateTeamAgents(totalCards);
-        int assassins = calculateTeamAgents(totalCards);
+        assassins = calculateTeamAgents(totalCards);
 
         int neutrals = calculateNeutrals(totalCards);
 
@@ -248,20 +248,27 @@ public class DuoGameGrid implements Serializable {
      * @return
      */
     public boolean allGreenCardsChecked(int playerNumber) {
+        System.out.println("allGreenCardsChecked");
+        boolean res = true;
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {
+                //if  (grid.get(i).get(j).getIsChosen() !=null) {System.out.println("i = " + i + ", j = " + j + ", firstKey = " + firstKey.get(i).get(j) + ", isChosen = " + grid.get(i).get(j).getIsChosen());}
                 if (playerNumber == 1) {
-                    if (!(firstKey.get(i).get(j) == CardType.DUO_GREEN && grid.get(i).get(j).getIsChosen() == 1)) {
-                        return false;
+                    if (firstKey.get(i).get(j) == CardType.DUO_GREEN) {
+                        if (grid.get(i).get(j).getIsChosen() == null || grid.get(i).get(j).getIsChosen() < 0) {
+                            res = false;
+                        }
                     }
                 } else {
-                    if (!(secondKey.get(i).get(j) == CardType.DUO_GREEN && grid.get(i).get(j).getIsChosen() == 2)) {
-                        return false;
+                    if (secondKey.get(i).get(j) == CardType.DUO_GREEN) {
+                        if (grid.get(i).get(j).getIsChosen() == null || grid.get(i).get(j).getIsChosen() < 0) {
+                            res = false;
+                        }
                     }
                 }
             }
         }
-        return true;
+        return res;
     }
 
 
