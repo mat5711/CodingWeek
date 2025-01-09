@@ -9,7 +9,7 @@ import java.util.List;
 
 
 @PersistentModel
-public class WordList implements CollectionList {
+public class WordList {
     @Column(name = "id", primaryKey = true)
     private Long id;
 

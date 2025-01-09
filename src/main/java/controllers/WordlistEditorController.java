@@ -26,7 +26,7 @@ public class WordlistEditorController extends CollectionListEditorController{
     private WordList wordList;
 
     @FXML
-    protected ListView<TextField> collectionListListView;
+    protected ListView<TextField> wordListListView;
 
     public WordlistEditorController(MainApp mainApp, WordList wordList, boolean justCreated) {
         super(mainApp,justCreated);
@@ -49,21 +49,28 @@ public class WordlistEditorController extends CollectionListEditorController{
         // Initialisation de la liste des mots
         for (String word : wordList.getWords()) {
             TextField textField = new TextField(word);
-            collectionListListView.getItems().add(textField);
+            wordListListView.getItems().add(textField);
         }
         titleField.setText(wordList.getTitle());
-        amountOfItemsLabel.setText(collectionListListView.getItems().size() + " words");
+        amountOfItemsLabel.setText(wordListListView.getItems().size() + " words");
     }
 
     @FXML
     void onSaveButtonClicked(ActionEvent event) {
         wordList.setTitle(titleField.getText());
         ArrayList<String> words = new ArrayList<>();
-        for(TextField textField : collectionListListView.getItems()) {
+        for(TextField textField : wordListListView.getItems()) {
             words.add(textField.getText());
         }
         wordList.setWords(words);
         DataManager.getInstance().save(wordList);
+    }
+
+    @FXML
+    void onRemoveButtonClicked(ActionEvent event) {
+        TextField selectedTextField = wordListListView.getSelectionModel().getSelectedItem();
+        wordListListView.getItems().remove(selectedTextField);
+        amountOfItemsLabel.setText(wordListListView.getItems().size() + " words");
     }
 
     /**
@@ -85,8 +92,18 @@ public class WordlistEditorController extends CollectionListEditorController{
 
     @FXML
     void onTitleModified(ActionEvent event) {
-        wordList.setTitle(collectionListListView.getSelectionModel().getSelectedItem().getText());
+        wordList.setTitle(wordListListView.getSelectionModel().getSelectedItem().getText());
     }
 
-
+    /**
+     * Ajoute un textfield vide à la liste actuelle
+     * @param event
+     */
+    @FXML
+    void onAddButtonClicked(ActionEvent event) {
+        TextField textField = new TextField();
+        textField.setId("collection-iterable-textfield");
+        wordListListView.getItems().add(textField);
+        amountOfItemsLabel.setText(wordListListView.getItems().size() + " words");
+    }
 }

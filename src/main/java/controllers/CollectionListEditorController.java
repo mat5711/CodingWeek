@@ -31,32 +31,10 @@ public abstract class CollectionListEditorController {
     @FXML
     protected Label amountOfItemsLabel;
 
-    @FXML
-    protected ListView<TextField> collectionListListView;
-
     protected CollectionListEditorController(MainApp mainApp, boolean justCreated) {
         this.mainApp = mainApp;
         this.justCreated = justCreated;
     };
-
-    /**
-     * Ajoute un textfield vide à la liste actuelle
-     * @param event
-     */
-    @FXML
-    void onAddButtonClicked(ActionEvent event) {
-        TextField textField = new TextField();
-        textField.setId("collection-iterable-textfield");
-        collectionListListView.getItems().add(textField);
-        amountOfItemsLabel.setText(collectionListListView.getItems().size() + " words");
-    }
-
-    @FXML
-    void onRemoveButtonClicked(ActionEvent event) {
-        TextField selectedTextField = collectionListListView.getSelectionModel().getSelectedItem();
-        collectionListListView.getItems().remove(selectedTextField);
-        amountOfItemsLabel.setText(collectionListListView.getItems().size() + " words");
-    }
 
     @FXML
     void onBackButtonClicked(ActionEvent event) {

@@ -1,9 +1,6 @@
 package common.sql;
 
 
-import common.SubjectObserver;
-import model.CollectionList;
-import model.ImageList;
 import model.Observable;
 import model.WordList;
 

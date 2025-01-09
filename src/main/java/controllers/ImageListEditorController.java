@@ -2,6 +2,8 @@ package controllers;
 
 import common.JsonValidator;
 import common.sql.DataManager;
+import common.sql.ImageDataManager;
+import common.sql.StoredImage;
 import gameInterface.MainApp;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -10,6 +12,7 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.GridPane;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import model.ImageList;
@@ -18,6 +21,8 @@ import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.Path;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -32,7 +37,7 @@ public class ImageListEditorController extends CollectionListEditorController {
     private ImageList imageList;
 
     @FXML
-    private ListView<ImageView> imageListListView;
+    private ListView<ImageView> listContainer;
 
     /**
      * Le constructeur avec imageList associée
@@ -57,21 +62,39 @@ public class ImageListEditorController extends CollectionListEditorController {
 
     @FXML
     public void initialize() {
-        for (Long id : imageList.getImageIds()) {
-            ByteArrayInputStream bis = new ByteArrayInputStream(imageList.getImageData(id));
-            Image image = new Image(bis);
-            ImageView imageView = new ImageView(image);
-            imageListListView.getItems().add(imageView);
+        try{
+            List<Long> ids = imageList.getImageIds();
+            for (Long id : ids) {
+                StoredImage storedImage = ImageDataManager.getInstance().getImage(id);
+                if (storedImage != null) {
+                    ByteArrayInputStream bis = new ByteArrayInputStream(storedImage.getData());
+                    Image image = new Image(bis);
+                    ImageView imageView = new ImageView(image);
+                    listContainer.getItems().add(imageView);
+                } else {
+                    System.out.println("IMAGE NOT FOUND");
+                }
+
+            }
+            titleField.setText(imageList.getTitle());
+            amountOfItemsLabel.setText(listContainer.getItems().size() + " items");
         }
-        titleField.setText(imageList.getTitle());
-        amountOfItemsLabel.setText(collectionListListView.getItems().size() + " items");
+        catch(SQLException e){
+            System.out.println("SQLException: " + e.getMessage());
+        }
     }
 
     @FXML
     void onSaveButtonClicked(ActionEvent event) {
         imageList.setTitle(titleField.getText());
         DataManager.getInstance().save(imageList);
+    }
 
+    @FXML
+    void onRemoveButtonClicked(ActionEvent event) {
+        ImageView selectedTextField = listContainer.getSelectionModel().getSelectedItem();
+        listContainer.getItems().remove(selectedTextField);
+        amountOfItemsLabel.setText(listContainer.getItems().size() + " words");
     }
 
     /**
@@ -91,8 +114,26 @@ public class ImageListEditorController extends CollectionListEditorController {
         alert.showAndWait();
     }
 
+    /**
+     * Ajoute un textfield vide à la liste actuelle
+     * @param event
+     */
     @FXML
-    void onTitleModified(ActionEvent event) {
-        imageList.setTitle(collectionListListView.getSelectionModel().getSelectedItem().getText());
+    void onAddButtonClicked(ActionEvent event) {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Choisir une image");
+        fileChooser.getExtensionFilters().addAll(
+                new FileChooser.ExtensionFilter("Images", "*.png", "*.jpg", "*.jpeg", "*.gif")
+        );
+        Path path = Path.of(fileChooser.showOpenDialog(mainApp.getPrimaryStage()).getPath());
+        System.out.println("Path: " + path);
+        try{
+            Long id = ImageDataManager.getInstance().saveImage(path);
+            imageList.getImageIds().add(id);
+            System.out.println("Imagelist id: " + imageList.getImageIds());
+        }
+        catch(Exception e){
+            e.printStackTrace();
+        }
     }
 }

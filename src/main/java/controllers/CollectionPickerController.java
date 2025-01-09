@@ -6,13 +6,11 @@ import gameInterface.MainApp;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.ListView;
-import model.CollectionList;
 import model.ImageList;
 import model.WordList;
 import views.ImageListEditorView;
 import views.WordlistEditorView;
 
-import javax.xml.crypto.Data;
 import java.util.List;
 
 /**
@@ -80,29 +78,6 @@ public class CollectionPickerController {
     @FXML
     public void onPreviousPage(ActionEvent event) {
         mainApp.setSceneContent(views.MainMenuView.create(mainApp));
-    }
-
-    /**
-     * Permet de récupèrer la WordList qui est sélectionné
-     * @return La WordList sélectionné
-     */
-    public CollectionList getSelectedCollection() {
-        ListView<String> currentUsedView;
-        if(wordNamesListView.getSelectionModel().getSelectedItem() != null) {
-            currentUsedView = wordNamesListView;
-        }
-        else{
-            currentUsedView = imageNamesListView;
-        }
-        String selectedList = currentUsedView.getSelectionModel().getSelectedItem();
-        selectedList = selectedList.substring(selectedList.indexOf(' ') + 1);
-        CollectionList selectedCollection = getWordListFromTitle(selectedList);
-        if(selectedCollection == null) {
-            return getImageListFromTitle(selectedList);
-        }
-       else{
-           return selectedCollection;
-        }
     }
 
     private ImageList getImageListFromTitle(String title) {

@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @PersistentModel
-public class ImageList implements CollectionList{
+public class ImageList {
     @Column(name = "id", primaryKey = true)
     private Long id;
 
@@ -34,7 +34,9 @@ public class ImageList implements CollectionList{
     public String getTitle() { return title; }
     public void setTitle(String title) { this.title = title; }
 
-    public List<Long> getImageIds() { return imageIds; }
+    public List<Long> getImageIds() {
+        System.out.println("TEST: " + imageIds);
+        return imageIds; }
     public void setImageIds(List<Long> imageIds) { this.imageIds = new ArrayList<>(imageIds); }
 
     // Méthode utilitaire pour ajouter une image
@@ -56,12 +58,8 @@ public class ImageList implements CollectionList{
         return null;
     }
 
-    public List<String> getIds() {
-        List<String> ids = new ArrayList<>();
-        for (Long imageId : imageIds) {
-            ids.add(imageId.toString());
-        }
-        return ids;
+    public List<Long> getIds() {
+        return imageIds;
     }
 }
 

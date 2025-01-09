@@ -55,9 +55,9 @@ public class ImageDataManager extends DataManager {
         }
 
         String fileName = imagePath.getFileName().toString().toLowerCase();
-        if (!fileName.endsWith(".png")) {
-            throw new IOException("Only PNG files are supported");
-        }
+//        if (!fileName.endsWith(".png")) {
+//            throw new IOException("Only PNG files are supported");
+//        }
 
         byte[] imageData = Files.readAllBytes(imagePath);
 
@@ -67,9 +67,10 @@ public class ImageDataManager extends DataManager {
                     fileName, imageData, imageData.length, "image/png"
             );
         });
-
+        notifyObservers();
         ResultSet rs = executeQuery("SELECT last_insert_rowid()");
         if (rs.next()) {
+            notifyObservers();
             return rs.getLong(1);
         }
         throw new SQLException("Failed to get generated image ID");
@@ -78,7 +79,7 @@ public class ImageDataManager extends DataManager {
     public StoredImage getImage(Long imageId) throws SQLException {
         ResultSet rs = executeQuery("SELECT * FROM images WHERE id = ?", imageId);
         if (rs.next()) {
-            return new common.sql.StoredImage(
+            return new StoredImage(
                     rs.getBytes("data"),
                     rs.getString("filename")
             );
