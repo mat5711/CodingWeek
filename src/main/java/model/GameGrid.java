@@ -2,6 +2,7 @@ package model;
 
 import common.sql.DataManager;
 import common.sql.ImageDataManager;
+import common.sql.services.ImageListService;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -121,15 +122,6 @@ public class GameGrid implements Serializable {
 
     }
 
-    private ImageList getImageListByTitle(){
-        List<ImageList> imageLists = ImageDataManager.getInstance().getAllImageLists();
-        for(ImageList imageList : imageLists){
-            if(imageList.equals(thematic)){
-                return imageList;
-            }
-        }
-        return null;
-    }
 
     private void initializeImageCards() {
         int totalCards = rows * cols;
@@ -138,7 +130,8 @@ public class GameGrid implements Serializable {
 
         int neutrals = calculateNeutrals(totalCards);
 
-        List<Long> imageLists = getImageListByTitle().getImageIds();
+        //List<Long> imageLists = getImageListByTitle().getImageIds();
+        List<Long> imageLists = ImageListService.getImageListByTitle(thematic).getImageIds();
         List<String> ids = imageLists.stream().map(imageId -> imageId.toString()).collect(Collectors.toList());
 
         if (ids.size() < totalCards) {

@@ -32,7 +32,7 @@ public class CollectionPickerController {
     public CollectionPickerController(MainApp mainApp) {
         this.mainApp = mainApp;
         dataManager = DataManager.getInstance();
-        imageDataManager = ImageDataManager.getInstance();
+        imageDataManager = ImageDataManager.shared();
     }
 
 

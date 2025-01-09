@@ -48,7 +48,7 @@ public class StatsController {
     @FXML
     public void initialize() {
         // Charger la liste des joueurs
-        List<Player> players = DataManager.shared().fetch(Player.class);
+        List<Player> players = DataManager.getInstance().fetch(Player.class);
         System.out.println(players);
         playerSelector.getItems().addAll(players);
 

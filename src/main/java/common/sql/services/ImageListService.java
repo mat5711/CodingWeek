@@ -1,7 +1,7 @@
 package common.sql.services;
 
 import common.sql.ImageDataManager;
-import common.sql.ImageList;
+import model.ImageList;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;

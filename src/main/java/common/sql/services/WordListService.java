@@ -13,10 +13,10 @@ import java.util.List;
  * Utilise le gestionnaire de données {@link DataManager} pour interagir avec la base de données.
  */
 public class WordListService {
-    private static DataManager manager = DataManager.shared();
+    private static DataManager manager = DataManager.getInstance();
 
     public WordListService() {
-        manager = DataManager.shared();
+        manager = DataManager.getInstance();
     }
 
     /**

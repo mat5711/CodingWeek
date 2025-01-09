@@ -1,6 +1,7 @@
 package controllers;
 
 import common.sql.DataManager;
+import common.sql.services.ImageListService;
 import javafx.animation.ScaleTransition;
 import javafx.scene.input.ClipboardContent;
 import javafx.scene.input.DataFormat;
@@ -8,7 +9,6 @@ import javafx.scene.input.Dragboard;
 import javafx.scene.input.TransferMode;
 import javafx.util.Callback;
 import model.*;
-import utils.CollectionListManager;
 import common.GameModes;
 import common.GameParameters;
 import common.sql.DataManager;
@@ -106,7 +106,7 @@ public class SettingsController {
     @FXML
     public void initialize() {
 
-        List<Player> players = DataManager.shared().fetch(Player.class);
+        List<Player> players = DataManager.getInstance().fetch(Player.class);
         if (players != null) {
             playerListView.getItems().addAll(players);
 
@@ -177,13 +177,6 @@ public class SettingsController {
         return titles;
     }
 
-    private List<String> getAllImageListsTitles(){
-        List<String> titles = new ArrayList<>();
-        for(ImageList imageList: ImageDataManager.getInstance().getAllImageLists()){
-            titles.add(imageList.getTitle());
-        }
-        return titles;
-    }
 
     private void updateThemesList(){
         themeList.getItems().clear();
@@ -192,7 +185,8 @@ public class SettingsController {
             themeList.getItems().addAll(themes);
         }
         else{
-            List<String> themes = getAllImageListsTitles();
+
+            List<String> themes = ImageListService.getAllImageTitles();
             themeList.getItems().addAll(themes);
         }
     }
@@ -487,7 +481,7 @@ public class SettingsController {
         String result = dialog.showAndWait().orElse(null);
         if (result != null && !result.isEmpty()) {
             Player newPlayer = new Player(result);
-            DataManager.shared().save(newPlayer);
+            DataManager.getInstance().save(newPlayer);
 
             playerListView.getItems().add(newPlayer);
         }
@@ -503,7 +497,7 @@ public class SettingsController {
         // get selected Player in playerListView
         Player selectedPlayer = playerListView.getSelectionModel().getSelectedItem();
         if (selectedPlayer != null) {
-            DataManager.shared().delete(Player.class, selectedPlayer.getId());
+            DataManager.getInstance().delete(Player.class, selectedPlayer.getId());
             playerListView.getItems().remove(selectedPlayer);
         }
 
