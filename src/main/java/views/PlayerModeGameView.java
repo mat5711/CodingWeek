@@ -80,14 +80,11 @@ public class PlayerModeGameView implements SubjectObserver {
     }
 
     public void update() {
-//        if (game.isSpyTurn()) {
-//            game.removeObserver(this);
-//
-//            if (scheduler != null) {
-//                scheduler.shutdown();
-//            }
-//            return;
-//        }
+        if (game.isSpyTurn()) {
+            game.removeObserver(this);
+
+            return;
+        }
 
 
 
@@ -99,13 +96,11 @@ public class PlayerModeGameView implements SubjectObserver {
         Game.GameOverResult gameOver = game.isGameOver();
         if (gameOver != null) {
             // finito
+            game.removeObserver(this);
 
-            PopupUtil.showConfirmationDialog("Fin de partie", gameOver.message(), "Confirmez lorsque vous avez terminé.", confirmed -> {
-                if (confirmed) {
-                    System.out.println("PlayerModeGameController.onEndTurnClicked and checked");
-                    mainApp.setSceneContent(views.MainMenuView.create(mainApp));
-                }
-            });
+            PopupUtil.basicInformation("Fin de partie\n\n" + gameOver.message());
+            mainApp.setSceneContent(views.MainMenuView.create(mainApp));
+
             return;
 
         }
@@ -120,7 +115,7 @@ public class PlayerModeGameView implements SubjectObserver {
 
 
 
-
+        // mettre à jour les cartes déjà jouées
 
         for (List<GameCard> row : game.getGrid().getGrid()) {
             for (GameCard gameCard : row) {
@@ -145,6 +140,29 @@ public class PlayerModeGameView implements SubjectObserver {
 
                 }
             }
+
+            // mettre à jour joueur actuel
+            Label currentTurnLabel = (Label) root.lookup("#currentTurn");
+            if (currentTurnLabel != null) {
+                currentTurnLabel.getStyleClass().removeAll("blue-turn-label", "red-turn-label");
+                Team currentTeam = game.getPlayingTeam();
+                switch (currentTeam.getId()) {
+                    case 1:
+                        currentTurnLabel.getStyleClass().add("blue-turn-label");
+                        break;
+                    case 2:
+                        currentTurnLabel.getStyleClass().add("red-turn-label");
+                        break;
+                }
+                Platform.runLater(() -> {
+                    currentTurnLabel.setText("Equipe " + game.getPlayingTeam().getId());
+                    currentTurnLabel.setMaxWidth(Double.MAX_VALUE);
+                    currentTurnLabel.setMaxHeight(Double.MAX_VALUE);
+
+                    // fit the text size so that it is not wrapped
+                    currentTurnLabel.setStyle("-fx-font-size: " + (currentTurnLabel.getWidth() / currentTurnLabel.getText().length()) + "px;");
+                });
+            }
         }
 
 
@@ -156,6 +174,14 @@ public class PlayerModeGameView implements SubjectObserver {
         } else {
             System.out.println("Label hintLabel not found");
         }
+
+        Label amountOfWords = (Label) root.lookup("#amountOfWords");
+        if (amountOfWords != null) {
+            Platform.runLater(() -> amountOfWords.setText(game.getCurrentHintCount() + ""));
+        } else {
+            System.out.println("Label amountOfWords not found");
+        }
+
         // mettre à jour l'affichage du temps restant
         Hourglass hourglass = game.getHourglass();
         if (hourglass != null) {
@@ -181,20 +207,9 @@ public class PlayerModeGameView implements SubjectObserver {
         Label amountRemainingCards2 = (Label) root.lookup("#amountRemainingCards2");
 
         if (amountRemainingCards1 != null && amountRemainingCards2 != null) {
-            Team blueTeam = game.getTeams().get(0);
-            Team redTeam = game.getTeams().get(1);
 
             int blueAgents = game.getGrid().getBlueAgents();
             int redAgents = game.getGrid().getRedAgents();
-
-            int blueStack = blueTeam.getAmountOfCards();
-            int redStack = redTeam.getAmountOfCards();
-
-            int blueUsed = game.getGrid().getCardByTeam(blueTeam).size();
-            int redUsed = game.getGrid().getCardByTeam(redTeam).size();
-
-            int remainingStackBlue = blueStack - blueUsed;
-            int remainingStackRed = redStack - redUsed;
 
             int revealedBlue = game.getGrid().getRevealedCards(CardType.BLUE_AGENT).size();
             int revealedRed = game.getGrid().getRevealedCards(CardType.RED_AGENT).size();

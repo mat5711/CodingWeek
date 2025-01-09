@@ -60,7 +60,10 @@ public abstract class Observable {
      * Notifie les observateurs
      */
     public void notifyObservers() {
-        for (SubjectObserver observator : observators) {
+        // iterate on a copy of the list to avoid ConcurrentModificationException
+        ArrayList<SubjectObserver> observatorsCopy = new ArrayList<>(this.observators);
+
+        for (SubjectObserver observator : observatorsCopy) {
             observator.update();
         }
     }

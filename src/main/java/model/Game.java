@@ -205,7 +205,7 @@ public class Game extends Observable implements Serializable {
     public void spyTurn(boolean hasModeChanged) {
         isSpyTurn = true;
         runHourglass(hasModeChanged);
-
+        notifyObservers();
     }
 
     public void setCurrentHint(String hint, int count) {

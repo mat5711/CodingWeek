@@ -674,3 +674,12 @@ Menu collection picker
     -fx-background-repeat: no-repeat;
     -fx-background-position: center center; /* Centre l'image */
 }
+
+.blue-turn-label {
+    -fx-text-fill: #04B5CD;
+
+}
+
+.red-turn-label {
+    -fx-text-fill: #F97829;
+}
