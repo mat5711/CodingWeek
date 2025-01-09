@@ -1,11 +1,13 @@
 package controllers;
 
+import common.sql.DataManager;
 import javafx.animation.ScaleTransition;
 import javafx.scene.input.ClipboardContent;
 import javafx.scene.input.DataFormat;
 import javafx.scene.input.Dragboard;
 import javafx.scene.input.TransferMode;
 import javafx.util.Callback;
+import model.*;
 import utils.CollectionListManager;
 import common.GameModes;
 import common.GameParameters;
@@ -15,13 +17,12 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import model.Game;
 
-import model.Hourglass;
-import model.InterfaceConfiguration;
 import views.MasterModeGameView;
 
 import javafx.util.Duration;
+
+import java.util.ArrayList;
 import java.util.List;
 
 public class SettingsController {
@@ -86,29 +87,41 @@ public class SettingsController {
     private TextField reflexionTimePlayer;
 
     @FXML
-    private ListView blueTeamListView;
+    private ListView<Player> blueSpyListView;
 
     @FXML
-    private ListView redTeamListView;
+    private ListView<Player> bluePlayerListView;
 
     @FXML
-    private ListView playerListView;
+    private ListView<Player> redSpyListView;
+
+    @FXML
+    private ListView<Player> redPlayerListView;
+
+    @FXML
+    private ListView<Player> playerListView;
 
     @FXML
     public void initialize() {
-        blueTeamListView.getItems().add("Player 1");
-        blueTeamListView.getItems().add("Player 2");
-        blueTeamListView.getItems().add("Player 3");
 
+        List<Player> players = DataManager.shared().fetch(Player.class);
+        if (players != null) {
+            playerListView.getItems().addAll(players);
+
+        }
 
         setupDragAndDrop(playerListView);
-        setupDragAndDrop(blueTeamListView);
-        setupDragAndDrop(redTeamListView);
+        setupDragAndDrop(blueSpyListView);
+        setupDragAndDrop(bluePlayerListView);
+        setupDragAndDrop(redSpyListView);
+        setupDragAndDrop(redPlayerListView);
 
         // Configuration des cellules personnalisées pour l'animation
         setupCustomCells(playerListView);
-        setupCustomCells(blueTeamListView);
-        setupCustomCells(redTeamListView);
+        setupCustomCells(blueSpyListView);
+        setupCustomCells(bluePlayerListView);
+        setupCustomCells(redSpyListView);
+        setupCustomCells(redPlayerListView);
 
         //Initialisations des ComboBox pour choisir le nbr de joueur et la taille de la grille
 
@@ -216,9 +229,19 @@ public class SettingsController {
     @FXML
     void onNextPage(ActionEvent event) {
 
+        List<Player> bluePlayersSpies = getPlayerInList(blueSpyListView);
+        List<Player> redPlayersSpies = getPlayerInList(redSpyListView);
+        List<Player> bluePlayersPlayers = getPlayerInList(bluePlayerListView);
+        List<Player> redPlayersPlayers = getPlayerInList(redPlayerListView);
 
+       List<Player> bluePlayers = new ArrayList<>();
+        List<Player> redPlayers = new ArrayList<>();
 
-        // TODO : récupérer la liste des ids des joueurs dans chaque team
+        bluePlayers.addAll(bluePlayersSpies);
+        bluePlayers.addAll(bluePlayersPlayers);
+        redPlayers.addAll(redPlayersSpies);
+        redPlayers.addAll(redPlayersPlayers);
+
 
         //Récupération des champs pour les envoyer dans GameParameters lorsqu'on appuie sur le bouton Next
         String gridSizeText = this.gridSize.getValue();
@@ -250,7 +273,7 @@ public class SettingsController {
 
         GameParameters parameters = new GameParameters(numberPlayersInt, gridSizeInt, themeListText, checkBoxClickedSpy,
                 checkBoxClickedPlayer, reflexionTimeIntSpy, reflexionTimeIntPlayer, hourglassSpy, hourglassPlayer
-        ,wordMode);
+        ,wordMode, bluePlayers, redPlayers);
         Game game = new Game(parameters);
         MasterModeGameView gameView = new MasterModeGameView(mainApp, game);
         game.spyTurn(true);
@@ -258,19 +281,24 @@ public class SettingsController {
         mainApp.setSceneContent(gameView.create());
     }
 
-    private void setupDragAndDrop(ListView<String> listView) {
+    /**
+     * Pour drag and drop entre les 3 list views
+     * @param listView
+     */
+    private void setupDragAndDrop(ListView<Player> listView) {
         listView.setOnDragDetected(event -> {
-            if (listView.getSelectionModel().getSelectedItem() == null) {
+            Player selectedPlayer = listView.getSelectionModel().getSelectedItem();
+            if (selectedPlayer == null) {
                 return;
             }
 
             Dragboard db = listView.startDragAndDrop(TransferMode.MOVE);
             ClipboardContent content = new ClipboardContent();
-            content.put(DataFormat.PLAIN_TEXT, listView.getSelectionModel().getSelectedItem());
+            content.put(DataFormat.PLAIN_TEXT, selectedPlayer.getName()); // On met le nom pour l'affichage visuel
             db.setContent(content);
 
-            // Stocker la source ListView pour validation ultérieure
-            listView.setUserData(listView.getSelectionModel().getSelectedItem());
+            // Stocker le Player complet dans userData pour le transfert
+            listView.setUserData(selectedPlayer);
 
             event.consume();
         });
@@ -301,14 +329,14 @@ public class SettingsController {
             boolean success = false;
 
             if (db.hasContent(DataFormat.PLAIN_TEXT)) {
-                ListView<String> source = (ListView<String>) event.getGestureSource();
-                String player = db.getString();
+                ListView<Player> source = (ListView<Player>) event.getGestureSource();
+                Player playerToMove = (Player) source.getUserData(); // Récupérer le Player stocké
 
                 // Supprimer de la source
-                source.getItems().remove(player);
+                source.getItems().remove(playerToMove);
 
                 // Ajouter à la destination
-                listView.getItems().add(player);
+                listView.getItems().add(playerToMove);
 
                 success = true;
             }
@@ -323,13 +351,12 @@ public class SettingsController {
         });
     }
 
-    private void setupCustomCells(ListView<String> listView) {
-        listView.setCellFactory(new Callback<ListView<String>, ListCell<String>>() {
+    private void setupCustomCells(ListView<Player> listView) {
+        listView.setCellFactory(new Callback<ListView<Player>, ListCell<Player>>() {
             @Override
-            public ListCell<String> call(ListView<String> param) {
-                return new ListCell<String>() {
+            public ListCell<Player> call(ListView<Player> param) {
+                return new ListCell<Player>() {
                     {
-                        // Configuration des événements de la cellule
                         setOnDragEntered(event -> {
                             if (getItem() != null) {
                                 ScaleTransition st = new ScaleTransition(ANIMATION_DURATION, this);
@@ -350,12 +377,12 @@ public class SettingsController {
                     }
 
                     @Override
-                    protected void updateItem(String item, boolean empty) {
-                        super.updateItem(item, empty);
-                        if (empty || item == null) {
+                    protected void updateItem(Player player, boolean empty) {
+                        super.updateItem(player, empty);
+                        if (empty || player == null) {
                             setText(null);
                         } else {
-                            setText(item);
+                            setText(player.getName()); // Utiliser getName() pour l'affichage
                         }
                     }
                 };
@@ -364,10 +391,42 @@ public class SettingsController {
     }
 
     /**
+     * Permet de récupérer dans une list view de joueurs les joueurs
+     * @param teamListView
+     * @return
+     */
+    private List<Player> getPlayerInList(ListView<Player> teamListView) {
+        return teamListView.getItems();
+    }
+
+    private List<Long> getPlayerIds(ListView<Player> teamListView) {
+        List<Long> ids = new ArrayList<>();
+        for (Player player : teamListView.getItems()) {
+            ids.add(player.getId());
+        }
+        return ids;
+    }
+
+    /**
      * Pour créer un joueur
      */
     @FXML
     public void onCreatePlayer() {
+        // popup dialog prompting for a name
+        TextInputDialog dialog = new TextInputDialog("Name");
+        dialog.setTitle("New player");
+        dialog.setHeaderText("Create a new player");
+        dialog.setContentText("Name:");
+
+        // Traditional way to get the response value.
+        String result = dialog.showAndWait().orElse(null);
+        if (result != null && !result.isEmpty()) {
+            Player newPlayer = new Player(result);
+            DataManager.shared().save(newPlayer);
+
+            playerListView.getItems().add(newPlayer);
+        }
+
 
     }
 
@@ -376,6 +435,12 @@ public class SettingsController {
      */
     @FXML
     public void onDeletePlayer() {
+        // get selected Player in playerListView
+        Player selectedPlayer = playerListView.getSelectionModel().getSelectedItem();
+        if (selectedPlayer != null) {
+            DataManager.shared().delete(Player.class, selectedPlayer.getId());
+            playerListView.getItems().remove(selectedPlayer);
+        }
 
     }
 

@@ -71,8 +71,8 @@ public class Game extends Observable implements Serializable {
 
     public Game(GameParameters parameters) {
         super();
-        Team blueTeam = new Team(CardType.BLUE_AGENT);
-        Team redTeam = new Team(CardType.RED_AGENT);
+        Team blueTeam = new Team("Blue team", parameters.getBluePlayers(), CardType.BLUE_AGENT);
+        Team redTeam = new Team("Red team", parameters.getRedPlayers(), CardType.RED_AGENT);
         this.blueTeam = blueTeam;
         this.redTeam = redTeam;
 

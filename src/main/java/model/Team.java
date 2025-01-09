@@ -37,14 +37,6 @@ public class Team implements Serializable {
         this.id = teamColor == CardType.BLUE_AGENT ? 1 : (teamColor == CardType.RED_AGENT ? 2 : -1);
     }
 
-    /**
-     * Crée une team basique fonctionnelle
-     *
-     * @param teamColor
-     */
-    public Team(CardType teamColor) {
-        this("Default", new ArrayList<>(List.of(new Player("NoName", true))), teamColor);
-    }
 
     public void setAmountOfCards(int amountOfCards) {
         this.amountOfCards = amountOfCards;
