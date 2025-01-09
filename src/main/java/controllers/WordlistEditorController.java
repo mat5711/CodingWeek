@@ -1,21 +1,14 @@
 package controllers;
 
 import common.JsonValidator;
-import common.PopupUtil;
 import gameInterface.MainApp;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.event.ActionEvent;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
-import model.ImageList;
-import model.WordList;
 import utils.CollectionListManager;
-import views.CollectionPickerView;
-import views.WordlistEditorView;
 
 import java.io.File;
 import java.io.IOException;

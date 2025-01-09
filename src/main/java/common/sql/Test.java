@@ -9,7 +9,7 @@ public class Test {
 
         try {
             // Notez que maintenant on utilise juste WordList au lieu de DataManager.WordList
-            Example wordList = new Example(
+            WordList wordList = new WordList(
                     "Test2",
                     Arrays.asList("Bonjour", "alpahbet", "alpahbet")
             );
@@ -24,12 +24,12 @@ public class Test {
 
 
 
-            System.out.println( "In main :" +  Arrays.toString(Example.class.getAnnotations()));
+            System.out.println( "In main :" +  Arrays.toString(WordList.class.getAnnotations()));
 
 
-            List<Example> allLists = dataManager.fetch(Example.class);
+            List<WordList> allLists = dataManager.fetch(WordList.class);
             System.out.println("\nToutes les listes :");
-            for (Example wl : allLists) {
+            for (WordList wl : allLists) {
                 System.out.println("- " + wl.getTitle() + ": " + wl.getWords());
             }
 

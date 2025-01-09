@@ -1,14 +1,9 @@
 package utils;
 
-import model.CollectionList;
-import model.ImageList;
 import model.Observable;
-import model.WordList;
 
-import java.awt.*;
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
 
 /**

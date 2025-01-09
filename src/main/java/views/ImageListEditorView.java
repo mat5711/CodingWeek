@@ -3,12 +3,8 @@ package views;
 import common.SceneLoader;
 import common.SubjectObserver;
 import controllers.ImageListEditorController;
-import controllers.WordlistEditorController;
 import gameInterface.MainApp;
 import javafx.scene.Parent;
-import model.CollectionList;
-import model.ImageList;
-import model.WordList;
 import utils.CollectionListManager;
 
 /**

@@ -1,7 +1,6 @@
 package controllers;
 
 import common.JsonValidator;
-import common.PopupUtil;
 import gameInterface.MainApp;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -9,15 +8,11 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
-import model.CollectionList;
-import model.ImageList;
 import utils.CollectionListManager;
-import views.CollectionPickerView;
 
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 

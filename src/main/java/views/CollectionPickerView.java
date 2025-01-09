@@ -6,7 +6,6 @@ import controllers.CollectionPickerController;
 import gameInterface.MainApp;
 import javafx.scene.Parent;
 import javafx.scene.control.ListView;
-import model.WordList;
 import utils.CollectionListManager;
 
 public class CollectionPickerView implements SubjectObserver {

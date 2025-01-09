@@ -11,7 +11,7 @@ import java.util.List;
 
 
 @PersistentModel
-public class Example {
+public class WordList {
     @Column(name = "id", primaryKey = true)
     private Long id;
 
@@ -20,11 +20,11 @@ public class Example {
 
     private List<String> words;
 
-    public Example() {
+    public WordList() {
         this.words = new ArrayList<>();
     }
 
-    public Example(String title, List<String> words) {
+    public WordList(String title, List<String> words) {
         this.title = title;
         this.words = new ArrayList<>(words);
     }

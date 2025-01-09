@@ -5,8 +5,6 @@ import common.SubjectObserver;
 import controllers.WordlistEditorController;
 import javafx.scene.Parent;
 import gameInterface.MainApp;
-import model.CollectionList;
-import model.WordList;
 import utils.CollectionListManager;
 
 /**
