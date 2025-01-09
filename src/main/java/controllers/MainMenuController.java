@@ -6,6 +6,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import views.CollectionPickerView;
+import views.StatsView;
 
 public class MainMenuController {
 
@@ -48,6 +49,12 @@ public class MainMenuController {
         CollectionPickerView collectionPickerView = new CollectionPickerView(mainApp);
         mainApp.setSceneContent(collectionPickerView.create());
         //mainApp.setSceneContent(views.WordlistEditorView.create(mainApp));
+    }
+
+    @FXML
+    public void onStats() {
+        StatsView statsView = new StatsView(mainApp);
+        mainApp.setSceneContent(statsView.create());
     }
 
 }
