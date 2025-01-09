@@ -1,12 +1,13 @@
 package common.sql;
+import model.ImageList;
 
-
-
-
-import java.sql.*;
-import java.nio.file.*;
 import java.io.IOException;
-import java.util.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Gestionnaire des données liées aux images dans la base de données.
@@ -107,7 +108,7 @@ public class ImageDataManager extends DataManager {
     public StoredImage getImage(Long imageId) throws SQLException {
         ResultSet rs = executeQuery("SELECT * FROM images WHERE id = ?", imageId);
         if (rs.next()) {
-            return new StoredImage(
+            return new common.sql.StoredImage(
                     rs.getBytes("data"),
                     rs.getString("filename")
             );
@@ -244,12 +245,13 @@ public class ImageDataManager extends DataManager {
                         "DELETE FROM imagelist_imagepaths WHERE parent_id = ?",
                         id
                 );
-
                 // Ensuite supprimer l'ImageList elle-même
                 executeUpdate(
                         "DELETE FROM imagelist WHERE id = ?",
                         id
                 );
+                System.out.println("DKBJQZOEJFOQJZSVNOK");
+                notifyObservers();
             });
             return true;
         } catch (Exception e) {
@@ -292,6 +294,18 @@ public class ImageDataManager extends DataManager {
             imageIds.add(rs.getLong("id"));
         }
         return imageIds;
+    }
+
+    /**
+     * Récupère toutes les imagelists
+     * @return Les imageslists
+     */
+    public List<ImageList> getAllImageLists(){
+        try{
+            return fetch(ImageList.class);
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to fetch all ImageLists", e);
+        }
     }
 
 }
