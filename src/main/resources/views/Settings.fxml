@@ -12,6 +12,7 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
 <BorderPane fx:id="settingsPage" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
    <top>
@@ -23,7 +24,7 @@
       </ToolBar>
    </top>
    <left>
-      <VBox alignment="CENTER" prefHeight="559.0" prefWidth="344.0" BorderPane.alignment="CENTER">
+      <VBox fx:id="optionSettingsController" alignment="CENTER" prefHeight="559.0" prefWidth="344.0" BorderPane.alignment="CENTER">
          <children>
             <HBox alignment="CENTER" prefHeight="63.0" prefWidth="600.0" BorderPane.alignment="CENTER">
                <children>
@@ -34,7 +35,7 @@
             <HBox alignment="CENTER" prefHeight="58.0" prefWidth="600.0" BorderPane.alignment="CENTER">
                <children>
                   <Label text="Taille de la grille : " />
-                  <ComboBox fx:id="gridSize" prefHeight="18.0" prefWidth="62.0" />
+                  <ComboBox fx:id="sizeOfGrid" prefHeight="30.0" prefWidth="74.0" />
                </children>
             </HBox>
             <HBox alignment="CENTER" prefHeight="61.0" prefWidth="1000.0" BorderPane.alignment="CENTER">
@@ -69,28 +70,41 @@
                </children>
             </HBox>
          </children>
+         <BorderPane.margin>
+            <Insets bottom="20.0" top="20.0" />
+         </BorderPane.margin>
       </VBox>
    </left>
    <bottom>
-      <Button fx:id="nextPageButton" mnemonicParsing="false" onAction="#onNextPage" prefHeight="26.0" prefWidth="63.0" text="Jouer" BorderPane.alignment="TOP_CENTER">
+      <Button fx:id="nextPageButton" mnemonicParsing="false" onAction="#onNextPage" prefHeight="36.0" prefWidth="85.0" text="Jouer" BorderPane.alignment="TOP_CENTER">
          <BorderPane.margin>
             <Insets bottom="20.0" />
          </BorderPane.margin>
       </Button>
    </bottom>
    <center>
-      <VBox BorderPane.alignment="CENTER">
+      <VBox fx:id="teamSettingsController" BorderPane.alignment="CENTER">
          <children>
             <HBox spacing="10">
                <children>
                   <VBox spacing="5">
                      <children>
-                        <Label text="Equipe Bleue" style="-fx-font-weight: bold"/>
-                        <Label text="Spy Masters"/>
-                        <ListView fx:id="blueSpyListView" prefHeight="200.0" prefWidth="247.0" />
-                        <Label text="Joueurs"/>
+                        <HBox alignment="CENTER" prefHeight="32.0" prefWidth="236.0">
+                           <children>
+                              <Label fx:id="blueTeamSettings" alignment="CENTER" style="-fx-font-weight: bold" text="Equipe Bleue">
+                                 <font>
+                                    <Font size="20.0" />
+                                 </font></Label>
+                           </children>
+                        </HBox>
+                        <Label text="Espions" />
+                        <ListView fx:id="blueSpyListView" prefHeight="145.0" prefWidth="236.0" />
+                        <Label text="Joueurs" />
                         <ListView fx:id="bluePlayerListView" prefHeight="350.0" prefWidth="247.0" />
                      </children>
+                     <HBox.margin>
+                        <Insets left="20.0" />
+                     </HBox.margin>
                   </VBox>
                   <Separator orientation="VERTICAL" />
                   <VBox>
@@ -101,16 +115,23 @@
                               <Button mnemonicParsing="false" onAction="#onDeletePlayer" text="-" />
                            </items>
                         </ToolBar>
-                        <ListView fx:id="playerListView" prefHeight="584.0" prefWidth="130.0" />
+                        <ListView fx:id="playerListView" prefHeight="493.0" prefWidth="124.0" />
                      </children>
                   </VBox>
                   <Separator orientation="VERTICAL" />
                   <VBox spacing="5">
                      <children>
-                        <Label text="Equipe Rouge" style="-fx-font-weight: bold"/>
-                        <Label text="Spy Masters"/>
-                        <ListView fx:id="redSpyListView" prefHeight="200.0" prefWidth="247.0" />
-                        <Label text="Joueurs"/>
+                        <HBox alignment="CENTER" prefHeight="33.0" prefWidth="236.0">
+                           <children>
+                              <Label fx:id="redTeamSettings" alignment="CENTER" style="-fx-font-weight: bold" text="Equipe Rouge">
+                                 <font>
+                                    <Font size="20.0" />
+                                 </font></Label>
+                           </children>
+                        </HBox>
+                        <Label text="Espions" />
+                        <ListView fx:id="redSpyListView" prefHeight="145.0" prefWidth="236.0" />
+                        <Label text="Joueurs" />
                         <ListView fx:id="redPlayerListView" prefHeight="350.0" prefWidth="247.0" />
                      </children>
                   </VBox>
@@ -118,7 +139,7 @@
             </HBox>
          </children>
          <BorderPane.margin>
-            <Insets bottom="20.0" right="20.0" top="20.0" />
+            <Insets />
          </BorderPane.margin>
       </VBox>
    </center>

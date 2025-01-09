@@ -54,9 +54,6 @@ public class SettingsController {
     private Button exitButton;
 
     @FXML
-    private ComboBox<String> gridSize;
-
-    @FXML
     private Button nextPageButton;
 
     @FXML
@@ -102,6 +99,9 @@ public class SettingsController {
     private ListView<Player> playerListView;
 
     @FXML
+    private ComboBox<String> sizeOfGrid;
+
+    @FXML
     public void initialize() {
 
         List<Player> players = DataManager.shared().fetch(Player.class);
@@ -118,23 +118,17 @@ public class SettingsController {
 
         // Configuration des cellules personnalisées pour l'animation
         setupCustomCells(playerListView);
-        setupCustomCells(blueSpyListView);
-        setupCustomCells(bluePlayerListView);
-        setupCustomCells(redSpyListView);
-        setupCustomCells(redPlayerListView);
+        setupBlueCells(blueSpyListView);
+        setupBlueCells(bluePlayerListView);
+        setupOrangeCells(redSpyListView);
+        setupOrangeCells(redPlayerListView);
+
 
         //Initialisations des ComboBox pour choisir le nbr de joueur et la taille de la grille
-
-        gridSize.getItems().add("4");
-        gridSize.getItems().add("5");
-        gridSize.getItems().add("6");
-        gridSize.getItems().add("7");
-        gridSize.getItems().add("8");
-
+        sizeOfGrid.getItems().addAll("2", "3", "4", "5", "6", "7", "8");
 
         // ajouter de la validation sur les champs
         // reflexionTimeSpy, reflexionTimePlayer doivent être des entiers
-
         reflexionTimeSpy.textProperty().addListener((observable, oldValue, newValue) -> {
             if (!newValue.matches("\\d*")) {
                 reflexionTimeSpy.setText(newValue.replaceAll("[^\\d]", ""));
@@ -185,15 +179,14 @@ public class SettingsController {
         }
     }
 
+
+
+
     @FXML
     void onExit(ActionEvent event) {
         System.exit(0);
     }
 
-    @FXML
-    void onGridSize(ActionEvent event) {
-
-    }
 
     @FXML
     void onNumberPlayers(ActionEvent event) {
@@ -250,7 +243,7 @@ public class SettingsController {
 
 
         //Récupération des champs pour les envoyer dans GameParameters lorsqu'on appuie sur le bouton Next
-        String gridSizeText = this.gridSize.getValue();
+        String gridSizeText = this.sizeOfGrid.getValue();
         String themeListText = this.themeList.getValue();
 
         boolean checkBoxClickedSpy = this.timeLimitSpy.isSelected();
@@ -357,6 +350,7 @@ public class SettingsController {
         });
     }
 
+
     private void setupCustomCells(ListView<Player> listView) {
         listView.setCellFactory(new Callback<ListView<Player>, ListCell<Player>>() {
             @Override
@@ -395,6 +389,53 @@ public class SettingsController {
             }
         });
     }
+
+
+    private void setupBlueCells(ListView<Player> listView) {
+        listView.setCellFactory(param -> new ListCell<Player>() {
+            @Override
+            protected void updateItem(Player player, boolean empty) {
+                super.updateItem(player, empty);
+                if (empty || player == null) {
+                    setText(null);
+                    setStyle("");
+                } else {
+                    setText(player.getName());
+                    int index = getIndex();
+                    // Alternance pair / impair
+                    if (index % 2 == 0) {
+                        setStyle("-fx-background-color: #fff; -fx-background-color: rgba(2,130,153,0.46);");
+                    } else {
+                        setStyle("-fx-background-color: #fff; -fx-background-color: rgba(4, 181, 205, 0.35);");
+                    }
+                }
+            }
+        });
+    }
+
+    private void setupOrangeCells(ListView<Player> listView) {
+        listView.setCellFactory(param -> new ListCell<Player>() {
+            @Override
+            protected void updateItem(Player player, boolean empty) {
+                super.updateItem(player, empty);
+                if (empty || player == null) {
+                    setText(null);
+                    setStyle("");
+                } else {
+                    setText(player.getName());
+                    int index = getIndex();
+                    // Alternance pair / impair
+                    if (index % 2 == 0) {
+                        setStyle("-fx-background-color: #FABC65; -fx-text-fill: black;");
+                    } else {
+                        setStyle("-fx-background-color: #FAD490; -fx-text-fill: black;");
+                    }
+                }
+            }
+        });
+    }
+
+
 
     /**
      * Permet de récupérer dans une list view de joueurs les joueurs

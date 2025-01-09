@@ -10,12 +10,46 @@
 }
 
 .button{
-    /*-fx-text-fill: #f1f0e2;*/
+    -fx-text-fill: black;
+    -fx-border: 2px;
+    -fx-cursor: pointer;
+    -fx-border-radius: 8px;
+    -fx-background-color: rgba(0, 0, 0, 0.1);
+}
+
+#mainMenu .button{
     -fx-text-fill: #000000;
     -fx-border: 2px;
     -fx-cursor: pointer;
     -fx-border-radius: 8px;
     -fx-background-color: #688b9e;
+
+}
+
+#mainMenu .button:hover{
+    -fx-text-fill: #f1f0e2;
+    -fx-border: 2px;
+    -fx-cursor: hand;
+    -fx-border-radius: 8px;
+    -fx-background-color: rgba(0, 0, 0, 0.2);
+
+}
+
+#gameModePage .button{
+    -fx-text-fill: #000000;
+    -fx-border: 2px;
+    -fx-cursor: pointer;
+    -fx-border-radius: 8px;
+    -fx-background-color: #688b9e;
+
+}
+
+#gameModePage .button:hover{
+    -fx-text-fill: #f1f0e2;
+    -fx-border: 2px;
+    -fx-cursor: hand;
+    -fx-border-radius: 8px;
+    -fx-background-color: rgba(0, 0, 0, 0.2);
 
 }
 
@@ -84,14 +118,43 @@
 
 
 
+#settingsPage .combo-box:focused {
+    -fx-border-color: rgba(57, 54, 54, 0.44);
+}
+
+#settingsPage .combo-box {
+    -fx-background-color: transparent;
+    -fx-border-color: rgb(0, 0, 0);
+    -fx-text-fill: black;
+    -fx-border-width: 2px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 5px;
+}
+
+/* Style pour les cellules dans la liste déroulante */
+#settingsPage .combo-box .list-cell {
+    -fx-text-fill: black;
+    -fx-background-color: transparent;
+}
+
+#settingsPage .combo-box .button-cell {
+    -fx-text-fill: black;
+    -fx-background-color: transparent;
+}
+
+#settingsPage .combo-box .arrow{
+    -fx-background-color: rgba(57, 54, 54, 0.44);
+}
 
 
+#reflexionTimeSpy{
+    -fx-border-color: rgba(57, 54, 54, 0.44);
+}
 
-
-
-
-
-
+#reflexionTimePlayer{
+    -fx-border-color: rgba(57, 54, 54, 0.44);
+}
 
 .check-box {
     -fx-padding: 5px;
@@ -99,7 +162,7 @@
 
 .check-box .box {
     -fx-background-color: transparent;
-    -fx-border-color: rgb(241, 240, 226, 0.3);
+    -fx-border-color: rgb(43, 41, 41);
     -fx-border-width: 2px;
     -fx-border-radius: 100px;
     -fx-background-radius: 100px;
@@ -107,7 +170,8 @@
 }
 
 .check-box:hover .box {
-    -fx-border-color: rgb(241, 240, 226, 0.6);
+    /*-fx-border-color: rgb(241, 240, 226, 0.6);*/
+    -fx-border-color: rgba(57, 54, 54, 0.44);
 }
 
 
@@ -117,10 +181,16 @@
 
 
 .check-box:selected .box {
-    -fx-background-color: rgb(241, 240, 226, 0.7);
+    /*-fx-background-color: rgb(241, 240, 226, 0.7);*/
+    -fx-background-color: rgba(57, 54, 54, 0.44);
+    -fx-border-color: rgba(57, 54, 54, 0.44);
+
 }
 
-
+#nextPageButton{
+    /*-fx-font-family: "Codename Coder Free 4F";*/
+    -fx-font-size: 20px;
+}
 
 
 
@@ -140,18 +210,33 @@
 
 #settingsPage{
     -fx-font-family: "Codename Coder Free 4F";
-    -fx-background-image: url("/image/background.png");
+    -fx-background-image: url("/image/backgroundInGame14.jpg");
     -fx-background-size: cover;
     -fx-background-repeat: no-repeat;
     -fx-background-position: center center; /* Centre l'image */
 }
 
+
+#redTeamSettings{
+    -fx-text-fill: #F97829;
+}
+
+#blueTeamSettings{
+    -fx-text-fill: #04B5CD;
+}
+
 #gameModePage{
     -fx-font-family: "Codename Coder Free 4F";
-    -fx-background-image: url("/image/background.png");
+    -fx-background-image: url("/image/menuBgOpacite.png");
     -fx-background-size: cover;
     -fx-background-repeat: no-repeat;
     -fx-background-position: center center; /* Centre l'image */
+}
+
+#gameModeController{
+    -fx-background-color: rgba(255, 255, 255, 0.4);
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
 }
 
 #wordListEditor {
