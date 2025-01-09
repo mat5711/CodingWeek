@@ -27,7 +27,7 @@ public class DataManager {
      * Constructeur privé du DataManager. Initialise la connexion à la base de données SQLite
      * et crée le répertoire de stockage des données si nécessaire.
      */
-    private DataManager() {
+    public DataManager() {
         this.cache = new HashMap<>();
         initializeDatabase();
     }
@@ -290,7 +290,7 @@ public class DataManager {
      * @return L'identifiant de l'objet après l'insertion.
      * @throws SQLException Si une erreur survient lors de l'insertion.
      */
-    private <T> Long saveMainObject(T object) throws Exception {
+    protected <T> Long saveMainObject(T object) throws Exception {
         Class<?> cls = object.getClass();
         Field idField = null;
         List<Field> regularFields = new ArrayList<>();
@@ -431,7 +431,7 @@ public class DataManager {
      * @throws SQLException Si une erreur survient lors du chargement des données.
      * @throws IllegalAccessException Si une erreur survient lors de l'accès aux champs de l'objet.
      */
-    private <T> void loadMainObject(T object, ResultSet rs) throws Exception {
+    protected <T> void loadMainObject(T object, ResultSet rs) throws Exception {
         for (Field field : object.getClass().getDeclaredFields()) {
             if (field.isAnnotationPresent(common.sql.annotations.Column.class) &&
                     !Collection.class.isAssignableFrom(field.getType())) {
@@ -526,5 +526,45 @@ public class DataManager {
         Class<?> cls = object.getClass();
         List<Object> objects = cache.computeIfAbsent(cls, k -> new ArrayList<>());
         objects.add(object);
+    }
+
+
+
+    // Dans DataManager.java
+
+    protected ResultSet executeQuery(String sql, Object... params) throws SQLException {
+        PreparedStatement pstmt = connection.prepareStatement(sql);
+        for (int i = 0; i < params.length; i++) {
+            pstmt.setObject(i + 1, params[i]);
+        }
+        return pstmt.executeQuery();
+    }
+
+    protected int executeUpdate(String sql, Object... params) throws SQLException {
+        PreparedStatement pstmt = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+        for (int i = 0; i < params.length; i++) {
+            pstmt.setObject(i + 1, params[i]);
+        }
+        return pstmt.executeUpdate();
+    }
+
+    protected void executeInTransaction(SQLFunction function) throws SQLException {
+        boolean previousAutoCommit = connection.getAutoCommit();
+        connection.setAutoCommit(false);
+        try {
+            function.apply();
+            connection.commit();
+        } catch (Exception e) {
+            connection.rollback();
+            throw e;
+        } finally {
+            connection.setAutoCommit(previousAutoCommit);
+        }
+    }
+
+    // Interface fonctionnelle pour les transactions
+    @FunctionalInterface
+    protected interface SQLFunction {
+        void apply() throws SQLException;
     }
 }
