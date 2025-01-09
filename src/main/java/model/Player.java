@@ -18,6 +18,9 @@ public class Player implements Serializable {
     @Column(name = "wonGamesAsPlayer")
     private int wonGamesAsPlayer;
 
+    @Column(name = "amountOfGamesPlayed")
+    private int amountOfGamesPlayed;
+
     @Column(name = "name")
     private String name;
 
@@ -59,6 +62,25 @@ public class Player implements Serializable {
 
     public Long getId() {
         return id;
+    }
+
+    /**
+     * Lorsqu'une partie est gagnée, incrémenter le nombre de parties gagnées
+     */
+    public void win()  {
+        amountOfGamesPlayed++;
+        if (isSpymaster) {
+            wonGamesAsSpy++;
+        } else {
+            wonGamesAsPlayer++;
+        }
+    }
+
+    /**
+     * Lorsqu'une partie est perdue, incrémenter le nombre de parties jouées
+     */
+    public void lose() {
+        amountOfGamesPlayed++;
     }
 
 }

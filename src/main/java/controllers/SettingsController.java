@@ -234,6 +234,12 @@ public class SettingsController {
         List<Player> bluePlayersPlayers = getPlayerInList(bluePlayerListView);
         List<Player> redPlayersPlayers = getPlayerInList(redPlayerListView);
 
+        // set all spies to have their boolean to true
+        bluePlayersPlayers.forEach(player -> player.setSpymaster(false));
+        redPlayersPlayers.forEach(player -> player.setSpymaster(false));
+        bluePlayersSpies.forEach(player -> player.setSpymaster(true));
+        redPlayersSpies.forEach(player -> player.setSpymaster(true));
+
        List<Player> bluePlayers = new ArrayList<>();
         List<Player> redPlayers = new ArrayList<>();
 
