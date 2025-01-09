@@ -120,24 +120,16 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 #mainMenu{
     -fx-font-family: "Codename Coder Free 4F";
-    -fx-background-image: url("/image/background.png"); /* Assurez-vous que le chemin est correct */
+    -fx-background-image: url("/image/menuBg.jpg"); /* Assurez-vous que le chemin est correct */
     -fx-background-size: cover;
     -fx-background-repeat: no-repeat; /* Empêche la répétition de l'image */
     -fx-background-position: center center; /* Centre l'image */
+}
+
+#MainMenuController{
+    -fx-background-color: rgba(188, 34, 34, 0.37);
 }
 
 
