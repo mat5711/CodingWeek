@@ -3,6 +3,7 @@ package common.sql.services;
 import common.sql.ImageDataManager;
 import common.sql.ImageList;
 
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -62,6 +63,18 @@ public class ImageListService {
         return titles;
     }
 
+    public void save(List<ImageList> imageLists) {
+        imageManager.save(imageLists);
+    }
+
+   public void delete(ImageList imageList) {
+        Long id = imageList.getId();
+       try {
+           imageManager.deleteImage(id);
+       } catch (SQLException e) {
+           throw new RuntimeException(e + "Failed to delete image");
+       }
+   }
 
 
 
