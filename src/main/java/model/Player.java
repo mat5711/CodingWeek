@@ -75,7 +75,7 @@ public class Player implements Serializable {
         } else {
             wonGamesAsPlayer++;
         }
-        DataManager.shared().save(this);
+        DataManager.getInstance().save(this);
     }
 
     /**
@@ -83,7 +83,7 @@ public class Player implements Serializable {
      */
     public void lose() {
         amountOfGamesPlayed++;
-        DataManager.shared().save(this);
+        DataManager.getInstance().save(this);
     }
 
     public int getWonGamesAsSpy() {

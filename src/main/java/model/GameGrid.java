@@ -1,12 +1,14 @@
 package model;
 
-import javafx.scene.image.Image;
-import utils.CollectionListManager;
+import common.sql.DataManager;
+import common.sql.ImageDataManager;
+import common.sql.services.ImageListService;
 
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class GameGrid implements Serializable {
     private static final long serialVersionUID = 4L;
@@ -34,6 +36,13 @@ public class GameGrid implements Serializable {
     private Game game;
 
     /**
+     * Spécifie si le mode de jeu mot est activé ou pas
+     * Vaut vrai si le mode de jeu est le mode de jeu mot, faux si c'est le mode
+     * de jeu image
+     */
+    private boolean isWordModeOn;
+
+    /**
      * Constructeur pour initialiser une grille de jeu avec un nombre de rangées, de colonnes et une thématique spécifique.
      *
      * @param rows     Le nombre de rangées de la grille.
@@ -51,28 +60,43 @@ public class GameGrid implements Serializable {
         // 50/50 chance de commencer avec l'équipe bleue ou rouge
         this.startingColor = Math.random() < 0.5 ? CardType.BLUE_AGENT : CardType.RED_AGENT;
         this.game = game;
-
+        isWordModeOn = game.isWordModeOn();
         initializeCards();
 
         distributeCards();
-
-
     }
 
+
+    private void initializeCards(){
+        if(isWordModeOn){
+            initializeWordCards();
+        }
+        else{
+            initializeImageCards();
+        }
+    }
+
+    private WordList getWordListByTitle(){
+        List<WordList> wordlists = DataManager.getInstance().getWordLists();
+        for(WordList wordList : wordlists){
+            if(wordList.getTitle().equals(thematic)){
+                return wordList;
+            }
+        }
+        return null;
+    }
 
     /**
      * Initialise les cartes en fonction de la thématique et du nombre total de cartes nécessaires.
      * Cette méthode calcule la distribution des agents rouges, agents bleus et neutres.
      */
-    private void initializeCards() {
+    private void initializeWordCards() {
         int totalCards = rows * cols;
         redAgents = calculateTeamAgents(totalCards, startingColor.equals(CardType.RED_AGENT)); // Agent rouge (~30% par défaut).
         blueAgents = calculateTeamAgents(totalCards, startingColor.equals(CardType.BLUE_AGENT)); // Agent bleu (~30% par défaut).
 
         int neutrals = calculateNeutrals(totalCards);
-
-
-        List<String> words = CollectionListManager.getInstance().getCollection(thematic).getItems();
+        List<String> words = getWordListByTitle().getWords();
 
         if (words.size() < totalCards) {
             throw new IllegalStateException("Pas assez de mots disponibles pour remplir la grille !");
@@ -91,6 +115,42 @@ public class GameGrid implements Serializable {
         gameCards.add(new GameCard(-1, -1, words.remove(0), CardType.ASSASSIN));
         for (int i = 0; i < neutrals; i++) {
             gameCards.add(new GameCard(-1, -1, words.remove(0), CardType.NEUTRAL));
+        }
+
+        Collections.shuffle(gameCards);
+
+
+    }
+
+
+    private void initializeImageCards() {
+        int totalCards = rows * cols;
+        redAgents = calculateTeamAgents(totalCards, startingColor.equals(CardType.RED_AGENT)); // Agent rouge (~30% par défaut).
+        blueAgents = calculateTeamAgents(totalCards, startingColor.equals(CardType.BLUE_AGENT)); // Agent bleu (~30% par défaut).
+
+        int neutrals = calculateNeutrals(totalCards);
+
+        //List<Long> imageLists = getImageListByTitle().getImageIds();
+        List<Long> imageLists = ImageListService.getImageListByTitle(thematic).getImageIds();
+        List<String> ids = imageLists.stream().map(imageId -> imageId.toString()).collect(Collectors.toList());
+
+        if (ids.size() < totalCards) {
+            throw new IllegalStateException("Pas assez de mots disponibles pour remplir la grille !");
+        }
+
+        Collections.shuffle(ids);
+
+
+        // Création des cartes
+        for (int i = 0; i < redAgents; i++) {
+            gameCards.add(new GameCard(-1, -1, ids.remove(0), CardType.RED_AGENT));
+        }
+        for (int i = 0; i < blueAgents; i++) {
+            gameCards.add(new GameCard(-1, -1, ids.remove(0), CardType.BLUE_AGENT));
+        }
+        gameCards.add(new GameCard(-1, -1, ids.remove(0), CardType.ASSASSIN));
+        for (int i = 0; i < neutrals; i++) {
+            gameCards.add(new GameCard(-1, -1, ids.remove(0), CardType.NEUTRAL));
         }
 
         Collections.shuffle(gameCards);

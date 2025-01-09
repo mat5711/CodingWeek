@@ -33,6 +33,7 @@ public class InterfaceConfiguration {
         mapper.put(CardType.RED_AGENT, "red");
         mapper.put(CardType.ASSASSIN, "black");
         mapper.put(CardType.NEUTRAL, "white");
+        mapper.put(CardType.DUO_GREEN, "green");
 
         if (mapper.containsKey(type)) {
             return mapper.get(type);

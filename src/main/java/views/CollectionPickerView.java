@@ -2,16 +2,22 @@ package views;
 
 import common.SceneLoader;
 import common.SubjectObserver;
+import common.sql.DataManager;
+import common.sql.ImageDataManager;
 import controllers.CollectionPickerController;
 import gameInterface.MainApp;
 import javafx.scene.Parent;
 import javafx.scene.control.ListView;
+import model.ImageList;
 import model.WordList;
-import utils.CollectionListManager;
+
+import java.sql.SQLException;
 
 public class CollectionPickerView implements SubjectObserver {
 
-    private CollectionListManager collectionListManager = CollectionListManager.getInstance();
+    private DataManager dataManager = DataManager.getInstance();
+
+    private ImageDataManager imageDataManager = ImageDataManager.shared();
 
     /**
      * Le parent
@@ -19,20 +25,22 @@ public class CollectionPickerView implements SubjectObserver {
     private Parent root;
 
     public CollectionPickerView(MainApp mainApp) {
-        CollectionListManager.getInstance().addObserver(this);
+        DataManager.getInstance().addObserver(this);
+        ImageDataManager.getInstance().addObserver(this);
         root = SceneLoader.loadFXML("collectionPicker.fxml", new CollectionPickerController(mainApp));
     }
 
     public void update() {
         System.out.println("CollectionPickerView.update");
-        ListView<String> collectionlistNamesListView = (ListView<String>) root.lookup("#collectionNamesListView");
-        collectionlistNamesListView.getItems().clear();
-        for (String title : CollectionListManager.getInstance().getTitles()){
-            if (CollectionListManager.getInstance().getCollection(title) instanceof WordList) {
-                collectionlistNamesListView.getItems().add("<Mots> " + title);
-            } else {
-                collectionlistNamesListView.getItems().add("<Images> " + title);
-            }
+        ListView<String> wordNamesListView = (ListView<String>) root.lookup("#wordNamesListView");
+        ListView<String> imageNamesListView = (ListView<String>) root.lookup("#imageNamesListView");
+        wordNamesListView.getItems().clear();
+        imageNamesListView.getItems().clear();
+        for(WordList wordList : dataManager.getWordLists()) {
+            wordNamesListView.getItems().add("<Mots> "+wordList.getTitle());
+        }
+        for(ImageList imageList : imageDataManager.getAllImageLists()){
+            imageNamesListView.getItems().add("<Images> "+imageList.getTitle());
         }
     }
 

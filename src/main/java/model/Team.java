@@ -67,6 +67,15 @@ public class Team implements Serializable {
         return id;
     }
 
+    public String getColor(){
+        if (this.id == 1){
+            return "bleu";
+        }
+        else{
+            return "rouge";
+        }
+    }
+
     public CardType getTeamColor() {
         return teamColor;
     }

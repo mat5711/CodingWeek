@@ -60,17 +60,20 @@
                   <Label text="Temps restant :" />
                   <Label fx:id="timeRemaining">
                      <font>
-                        <Font size="50.0" />
+                        <Font size="40.0" />
                      </font></Label>
                </children>
             </VBox>
             <Separator prefHeight="68.0" prefWidth="145.0" />
             <VBox alignment="CENTER" prefHeight="168.0" prefWidth="115.0">
                <children>
-                  <Label text="Tour de" />
+                  <Label text="Tour de : ">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font></Label>
                   <Label fx:id="currentTurn">
                      <font>
-                        <Font size="50.0" />
+                        <Font name="System Bold" size="20.0" />
                      </font>
                   </Label>
                </children>
