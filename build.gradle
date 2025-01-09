@@ -25,6 +25,33 @@ dependencies {
     implementation 'org.json:json:20230227'
     implementation 'com.jfoenix:jfoenix:9.0.10'
     implementation 'org.xerial:sqlite-jdbc:3.36.0.3'
+    /*
+    <dependencies>
+    <dependency>
+        <groupId>ai.djl</groupId>
+        <artifactId>api</artifactId>
+        <version>0.22.0</version>
+    </dependency>
+    <dependency>
+        <groupId>ai.djl.pytorch</groupId>
+        <artifactId>pytorch-engine</artifactId>
+        <version>0.22.0</version>
+    </dependency>
+    <dependency>
+        <groupId>ai.djl.pytorch</groupId>
+        <artifactId>pytorch-model-zoo</artifactId>
+        <version>0.22.0</version>
+    </dependency>
+    <dependency>
+        <groupId>ai.djl.huggingface</groupId>
+        <artifactId>huggingface-tokenizers</artifactId>
+        <version>0.22.0</version>
+    </dependency>
+</dependencies>
+
+     */
+    implementation("com.fasterxml.jackson.core:jackson-databind:2.15.2")
+
 
 }
 

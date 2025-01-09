@@ -7,11 +7,9 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.util.Pair;
 import javafx.geometry.Insets;
-import model.Team;
+import model.DuoGame;
 
 import java.util.Optional;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ExecutionException;
 import java.util.function.Consumer;
 
 public class PopupUtil {
@@ -73,9 +71,9 @@ public class PopupUtil {
         });
     }
 
-    public static Optional<Pair<String, Integer>> hintAndCountPopup(Team playingTeam) {
+    public static Optional<Pair<String, Integer>> hintAndCountPopup(DuoGame duoGame) {
         Dialog<Pair<String, Integer>> dialog = new Dialog<>();
-        dialog.setTitle("Tour des joueurs de l'équipe " + playingTeam.getId());
+        dialog.setTitle("Carte neutre ! Tour terminé, c'est au joueur " + duoGame.getNumberNonPlayingPlayer());
         dialog.setHeaderText("Entrez un indice et le nombre de mots à deviner");
 
         ButtonType confirmButtonType = new ButtonType("Confirmer", ButtonBar.ButtonData.OK_DONE);

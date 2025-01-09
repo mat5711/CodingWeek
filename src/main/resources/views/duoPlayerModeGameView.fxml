@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToolBar?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane fx:id="playerPage" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+   <left>
+      <VBox BorderPane.alignment="CENTER">
+         <children>
+            <VBox alignment="CENTER" prefWidth="145.0">
+               <children>
+                  <Label text="Tours restant :" />
+                  <Label fx:id="remainingTurns">
+                     <font>
+                        <Font size="50.0" />
+                     </font></Label>
+               </children>
+            </VBox>
+            <VBox alignment="CENTER" prefWidth="145.0">
+               <children>
+                  <Label text="Tour de" />
+                  <Label fx:id="currentTurn">
+                     <font>
+                        <Font size="50.0" />
+                     </font>
+                  </Label>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </left>
+   <center>
+      <AnchorPane fx:id="mainPane" BorderPane.alignment="CENTER" />
+   </center>
+   <bottom>
+      <ToolBar BorderPane.alignment="CENTER">
+         <items>
+            <Button mnemonicParsing="false" onAction="#onDisplayKeyClicked" text="Afficher la clé" />
+            <TextField fx:id="hintToSend" promptText="Entrer l'indice ici" />
+            <ComboBox fx:id="amountOfWords" prefWidth="150.0" />
+            <Button mnemonicParsing="false" onAction="#onHintSend" text="&gt;" />
+         </items>
+      </ToolBar>
+   </bottom>
+   <top>
+      <MenuBar BorderPane.alignment="CENTER">
+        <menus>
+          <Menu mnemonicParsing="false" text="File">
+            <items>
+              <MenuItem mnemonicParsing="false" onAction="#saveGameClicked" text="Sauvegarder la partie" />
+            </items>
+          </Menu>
+          <Menu mnemonicParsing="false" text="Help">
+            <items>
+              <MenuItem mnemonicParsing="false" onAction="#onRulesMenuClicked" text="Règles" />
+            </items>
+          </Menu>
+        </menus>
+      </MenuBar>
+   </top>
+   <right>
+      <ListView fx:id="hintHistory" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
+   </right>
+</BorderPane>
