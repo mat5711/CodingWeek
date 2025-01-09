@@ -155,12 +155,7 @@ public class PlayerModeGameView implements SubjectObserver {
                         break;
                 }
                 Platform.runLater(() -> {
-                    currentTurnLabel.setText("Equipe " + game.getPlayingTeam().getId());
-                    currentTurnLabel.setMaxWidth(Double.MAX_VALUE);
-                    currentTurnLabel.setMaxHeight(Double.MAX_VALUE);
-
-                    // fit the text size so that it is not wrapped
-                    currentTurnLabel.setStyle("-fx-font-size: " + (currentTurnLabel.getWidth() / currentTurnLabel.getText().length()) + "px;");
+                    currentTurnLabel.setText("Equipe " + game.getPlayingTeam().getColor());
                 });
             }
         }
