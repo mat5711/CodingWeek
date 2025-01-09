@@ -56,41 +56,29 @@ public class StatsController {
     @FXML
     private GridPane cardsContainer;
 
+
     @FXML
     public void initialize() {
-        // Charger la liste des joueurs
         List<Player> players = DataManager.getInstance().fetch(Player.class);
-        System.out.println(players);
-        playerSelector.getItems().addAll(players);
+        int columns = 5; // Nombre de colonnes dans la grille
+        int row = 0;
+        int col = 0;
 
-        // Configurer l'affichage des noms dans la ComboBox
-        playerSelector.setCellFactory(param -> new ListCell<Player>() {
-            @Override
-            protected void updateItem(Player player, boolean empty) {
-                super.updateItem(player, empty);
-                if (empty || player == null) {
-                    setText(null);
-                } else {
-                    setText(player.getName());
-                }
-            }
-        });
+        for (Player player : players) {
+            // Créez une carte pour chaque joueur
+            Node card = createPlayerCard(player);
+            GridPane.setMargin(card, new Insets(10));
 
-        // Même chose pour le bouton de la ComboBox
-        playerSelector.setButtonCell(new ListCell<Player>() {
-            @Override
-            protected void updateItem(Player player, boolean empty) {
-                super.updateItem(player, empty);
-                if (empty || player == null) {
-                    setText(null);
-                } else {
-                    setText(player.getName());
-                }
+            // Ajoute la carte à la grille
+            cardsContainer.add(card, col, row);
+
+            // Ajuste les colonnes et lignes
+            col++;
+            if (col == columns) {
+                col = 0;
+                row++;
             }
         }
-
-
-
     }
 
     private void updateStats() {
