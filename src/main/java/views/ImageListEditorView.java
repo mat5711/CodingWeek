@@ -32,9 +32,6 @@ public class ImageListEditorView implements SubjectObserver {
      */
     private Parent root;
 
-    @FXML
-    private ListView<ImageView> listContainer;
-
     /**
      * Le constructeur sans wordlist sélectionnée, on en créée une par défaut alors
      * @param mainApp L'application principale
@@ -56,26 +53,6 @@ public class ImageListEditorView implements SubjectObserver {
     }
 
     public void update() {
-        try{
-            listContainer.getItems().clear();
-            List<Long> ids = imageList.getIds();
-            System.out.println("Ids: "+ids);
-            for(Long id : ids){
-                StoredImage storedImage = ImageDataManager.getInstance().getImage(id);
-                if(storedImage != null){
-                    ByteArrayInputStream bis = new ByteArrayInputStream(storedImage.getData());
-                    Image image = new Image(bis);
-                    ImageView imageView = new ImageView(image);
-                    imageView.setFitWidth(20);
-                    imageView.setFitHeight(20);
-                    imageView.setPreserveRatio(true);
-                    listContainer.getItems().add(imageView);
-                }
-            }
-        }
-        catch(Exception e){
-            e.printStackTrace();
-        }
         System.out.println("ImagelistEditorView.update");
     }
 

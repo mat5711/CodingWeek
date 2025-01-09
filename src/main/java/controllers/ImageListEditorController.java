@@ -63,7 +63,7 @@ public class ImageListEditorController extends CollectionListEditorController {
     @FXML
     public void initialize() {
         try{
-            List<Long> ids = imageList.getImageIds();
+            List<Long> ids = imageList.getIds();
             for (Long id : ids) {
                 StoredImage storedImage = ImageDataManager.getInstance().getImage(id);
                 if (storedImage != null) {
@@ -130,6 +130,8 @@ public class ImageListEditorController extends CollectionListEditorController {
         try{
             Long id = ImageDataManager.getInstance().saveImage(path);
             imageList.getImageIds().add(id);
+            listContainer.getItems().clear();
+            initialize();
             System.out.println("Imagelist id: " + imageList.getImageIds());
         }
         catch(Exception e){
