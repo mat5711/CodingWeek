@@ -1,5 +1,6 @@
 package controllers;
 
+import utils.CollectionListManager;
 import common.GameModes;
 import common.GameParameters;
 import gameInterface.MainApp;
@@ -12,7 +13,6 @@ import model.Game;
 
 import model.Hourglass;
 import model.InterfaceConfiguration;
-import utils.CollectionListManager;
 import views.MasterModeGameView;
 
 import java.util.List;
@@ -40,10 +40,10 @@ public class SettingsController {
     private Button exitButton;
 
     @FXML
-    private TextField gridSize;
+    private ComboBox<String> gridSize;
 
     @FXML
-    private TextField numberPlayers;
+    private ComboBox<String> numberPlayers;
 
     @FXML
     private Button nextPageButton;
@@ -77,19 +77,22 @@ public class SettingsController {
 
     @FXML
     public void initialize() {
-        // ajouter de la validation sur les champs
-        // gridSize, numberPlayers, reflexionTimeSpy, reflexionTimePlayer doivent être des entiers
-        gridSize.textProperty().addListener((observable, oldValue, newValue) -> {
-            if (!newValue.matches("\\d*")) {
-                gridSize.setText(newValue.replaceAll("[^\\d]", ""));
-            }
-        });
 
-        numberPlayers.textProperty().addListener((observable, oldValue, newValue) -> {
-            if (!newValue.matches("\\d*")) {
-                numberPlayers.setText(newValue.replaceAll("[^\\d]", ""));
-            }
-        });
+        //Initialisations des ComboBox pour choisir le nbr de joueur et la taille de la grille
+        numberPlayers.getItems().add("4");
+        numberPlayers.getItems().add("5");
+        numberPlayers.getItems().add("6");
+        numberPlayers.getItems().add("7");
+        numberPlayers.getItems().add("8");
+        gridSize.getItems().add("4");
+        gridSize.getItems().add("5");
+        gridSize.getItems().add("6");
+        gridSize.getItems().add("7");
+        gridSize.getItems().add("8");
+
+
+        // ajouter de la validation sur les champs
+        // reflexionTimeSpy, reflexionTimePlayer doivent être des entiers
 
         reflexionTimeSpy.textProperty().addListener((observable, oldValue, newValue) -> {
             if (!newValue.matches("\\d*")) {
@@ -186,8 +189,8 @@ public class SettingsController {
     void onNextPage(ActionEvent event) {
 
         //Récupération des champs pour les envoyer dans GameParameters lorsqu'on appuie sur le bouton Next
-        String numberPlayersText = this.numberPlayers.getText();
-        String gridSizeText = this.gridSize.getText();
+        String numberPlayersText = this.numberPlayers.getValue();
+        String gridSizeText = this.gridSize.getValue();
         String themeListText = this.themeList.getValue();
 
         boolean checkBoxClickedSpy = this.timeLimitSpy.isSelected();
