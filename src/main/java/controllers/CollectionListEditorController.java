@@ -26,13 +26,13 @@ public abstract class CollectionListEditorController {
     protected MainApp mainApp;
 
     @FXML
-    protected ListView<TextField> collectionListListView;
-
-    @FXML
     protected TextField titleField;
 
     @FXML
     protected Label amountOfItemsLabel;
+
+    @FXML
+    protected ListView<TextField> collectionListListView;
 
     protected CollectionListEditorController(MainApp mainApp, boolean justCreated) {
         this.mainApp = mainApp;

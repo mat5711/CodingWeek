@@ -1,18 +1,16 @@
 package controllers;
 
-import common.JsonValidator;
+import common.sql.DataManager;
 import gameInterface.MainApp;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
+import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 import javafx.event.ActionEvent;
-import javafx.stage.FileChooser;
-import javafx.stage.Stage;
-import utils.CollectionListManager;
+import model.Observable;
+import model.WordList;
 
-import java.io.File;
-import java.io.IOException;
-import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -26,6 +24,9 @@ import java.util.List;
 public class WordlistEditorController extends CollectionListEditorController{
 
     private WordList wordList;
+
+    @FXML
+    protected ListView<TextField> collectionListListView;
 
     public WordlistEditorController(MainApp mainApp, WordList wordList, boolean justCreated) {
         super(mainApp,justCreated);
@@ -46,7 +47,7 @@ public class WordlistEditorController extends CollectionListEditorController{
     @FXML
     public void initialize() {
         // Initialisation de la liste des mots
-        for (String word : wordList.getItems()) {
+        for (String word : wordList.getWords()) {
             TextField textField = new TextField(word);
             collectionListListView.getItems().add(textField);
         }
@@ -55,85 +56,14 @@ public class WordlistEditorController extends CollectionListEditorController{
     }
 
     @FXML
-    void onExportButtonClicked(ActionEvent event) {
-        updateTitle();
-        Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
-        FileChooser fileChooser = new FileChooser();
-        fileChooser.setTitle("Sauvegarder un fichier");
-        fileChooser.getExtensionFilters().addAll(
-                new FileChooser.ExtensionFilter("Fichiers json", "*.json")
-        );
-        fileChooser.setInitialFileName(wordList.getTitle()+".json");
-        File fileToSave = fileChooser.showSaveDialog(stage);
-        if (fileToSave != null) {
-            String forcedFileName = fileToSave.getParent() + File.separator + wordList.getTitle() + ".json";
-            wordList.saveCollection(forcedFileName);
-        }
-    }
-
-    @FXML
-    void onImportButtonClicked(ActionEvent event) {
-        Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
-        FileChooser fileChooser = new FileChooser();
-        fileChooser.setTitle("Importer une wordlist");
-        fileChooser.getExtensionFilters().addAll(
-                new FileChooser.ExtensionFilter("Fichiers JSON", "*.json")
-        );
-        File selectedFile = fileChooser.showOpenDialog(stage);
-        if(selectedFile != null) {
-            try{
-                String jsonContent = new String(Files.readAllBytes(selectedFile.toPath()));
-                if(JsonValidator.isValidJson(jsonContent)) {
-                    WordList wl = WordList.loadWordList(selectedFile.getPath());
-                    wordList = wl;
-                    initialize();
-                }
-                else{
-                    showAlertInvalidJSON();
-                }
-            }
-            catch (IOException e){
-                showAlertCantReadJSON();
-            }
-        }
-    }
-
-    @FXML
     void onSaveButtonClicked(ActionEvent event) {
-        ArrayList<String> invalidWords = new ArrayList<>();
+        wordList.setTitle(titleField.getText());
         ArrayList<String> words = new ArrayList<>();
-        for(TextField textField :collectionListListView.getItems()){
-            String word = textField.getText();
-            words.add(word);
-            if(!CollectionListManager.getInstance().isValidWord(word)){
-                invalidWords.add(word);
-            }
+        for(TextField textField : collectionListListView.getItems()) {
+            words.add(textField.getText());
         }
-        // Vérifie la validée des mots
-        if(!invalidWords.isEmpty()){
-            showInvalidWordAlert(invalidWords);
-        }
-        else{
-            // Vérifie l'unicité des mots
-            ArrayList<String> duplicates = wordList.getDuplicates();
-            if(duplicates != null){
-                showAlertDuplicateElement(duplicates);
-            }
-            else{
-                // Vérifie l'unicité du titre
-                updateTitle();
-                if(justCreated && CollectionListManager.getInstance().containCollectionListWithThisTitle(wordList.getTitle())){
-                    showAlertInvalidTitle();
-                }
-                // Si toutes les vérifications ont été passées
-                else{
-                    justCreated = false;
-                    wordList.setItems(words);
-                    wordList.saveCollection();
-                    CollectionListManager.getInstance().loadAllCollectionLists();
-                }
-            }
-        }
+        wordList.setWords(words);
+        DataManager.getInstance().save(wordList);
     }
 
     /**

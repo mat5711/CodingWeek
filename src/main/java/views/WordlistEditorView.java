@@ -5,17 +5,12 @@ import common.SubjectObserver;
 import controllers.WordlistEditorController;
 import javafx.scene.Parent;
 import gameInterface.MainApp;
-import utils.CollectionListManager;
+import model.WordList;
 
 /**
  * Vue représentant l'éditeur des wordlistes
  */
 public class WordlistEditorView implements SubjectObserver {
-
-    /**
-     * Le jeu
-     */
-    private CollectionListManager collectionListManager = CollectionListManager.getInstance();
 
     /**
      * Si une wordlist est sélectionnée, elle sera dedans
@@ -32,8 +27,7 @@ public class WordlistEditorView implements SubjectObserver {
      * @param mainApp L'application principale
      */
     public WordlistEditorView(MainApp mainApp){
-        collectionListManager.addObserver(this);
-        WordList wl = new WordList("Changer nom");
+        WordList wl = new WordList();
         root = SceneLoader.loadFXML("collectionListEditor.fxml", new WordlistEditorController(mainApp, wl, true));
     }
 
@@ -41,10 +35,9 @@ public class WordlistEditorView implements SubjectObserver {
      * Le constructeur avec wordlist si elle est sélectionnée
      * @param mainApp L'application principale
      */
-    public WordlistEditorView(MainApp mainApp, CollectionList collection){
-        collectionListManager.addObserver(this);
-        wordList = (WordList) collection;
-        root = SceneLoader.loadFXML("collectionListEditor.fxml", new WordlistEditorController(mainApp, wordList, false));
+    public WordlistEditorView(MainApp mainApp, WordList wordlist){
+        this.wordList = wordlist;
+        this.root = SceneLoader.loadFXML("collectionListEditor.fxml", new WordlistEditorController(mainApp, wordList, false));
     }
 
     public void update() {

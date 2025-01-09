@@ -9,7 +9,7 @@ import java.util.List;
 
 
 @PersistentModel
-public class WordList {
+public class WordList implements CollectionList {
     @Column(name = "id", primaryKey = true)
     private Long id;
 
@@ -33,4 +33,5 @@ public class WordList {
     public void setTitle(String title) { this.title = title; }
     public List<String> getWords() { return words; }
     public void setWords(List<String> words) { this.words = new ArrayList<>(words); }
+    public List<String> getIds() { return words; }
 }

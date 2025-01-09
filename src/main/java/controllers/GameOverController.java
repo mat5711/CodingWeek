@@ -6,15 +6,6 @@ import gameInterface.MainApp;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
-import model.Game;
-import model.Hourglass;
-import model.InterfaceConfiguration;
-import utils.CollectionListManager;
-import views.MasterModeGameView;
-
-import java.util.List;
 
 public class GameOverController {
 

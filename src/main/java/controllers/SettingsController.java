@@ -1,20 +1,20 @@
 package controllers;
 
-import utils.CollectionListManager;
 import common.GameModes;
 import common.GameParameters;
+import common.sql.DataManager;
+import common.sql.ImageDataManager;
 import gameInterface.MainApp;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import model.Game;
+import model.*;
 
-import model.Hourglass;
-import model.InterfaceConfiguration;
 import views.MasterModeGameView;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class SettingsController {
@@ -134,14 +134,30 @@ public class SettingsController {
         updateThemesList();
     }
 
+    private List<String> getAllWordListsTitles(){
+        List<String> titles = new ArrayList<>();
+        for(WordList wordList: DataManager.getInstance().getWordLists()){
+            titles.add(wordList.getTitle());
+        }
+        return titles;
+    }
+
+    private List<String> getAllImageListsTitles(){
+        List<String> titles = new ArrayList<>();
+        for(ImageList imageList: ImageDataManager.getInstance().getAllImageLists()){
+            titles.add(imageList.getTitle());
+        }
+        return titles;
+    }
+
     private void updateThemesList(){
         themeList.getItems().clear();
         if(wordMode){
-            List<String> themes = CollectionListManager.getInstance().getWordsTitles();
+            List<String> themes = getAllWordListsTitles();
             themeList.getItems().addAll(themes);
         }
         else{
-            List<String> themes = CollectionListManager.getInstance().getImagesTitles();
+            List<String> themes = getAllImageListsTitles();
             themeList.getItems().addAll(themes);
         }
     }

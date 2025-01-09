@@ -11,17 +11,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 @PersistentModel
-public class ImageList {
+public class ImageList implements CollectionList{
     @Column(name = "id", primaryKey = true)
     private Long id;
 
     @Column(name = "title")
     private String title;
 
-
-
     // La liste contiendra les identifiants des images dans la table images
     private List<Long> imageIds;
+
+
 
     public ImageList() {
         this.imageIds = new ArrayList<>();
@@ -34,10 +34,8 @@ public class ImageList {
     public String getTitle() { return title; }
     public void setTitle(String title) { this.title = title; }
 
-
-
-    List<Long> getImageIds() { return imageIds; }
-    void setImageIds(List<Long> imageIds) { this.imageIds = new ArrayList<>(imageIds); }
+    public List<Long> getImageIds() { return imageIds; }
+    public void setImageIds(List<Long> imageIds) { this.imageIds = new ArrayList<>(imageIds); }
 
     // Méthode utilitaire pour ajouter une image
     public void addImage(Path imagePath) throws IOException {
@@ -57,5 +55,15 @@ public class ImageList {
         // La récupération effective se fera via le DataManager
         return null;
     }
+
+    public List<String> getIds() {
+        List<String> ids = new ArrayList<>();
+        for (Long imageId : imageIds) {
+            ids.add(imageId.toString());
+        }
+        return ids;
+    }
 }
+
+
 
