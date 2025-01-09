@@ -18,7 +18,7 @@
          <children>
             <VBox fx:id="masterGameVbox1" alignment="CENTER">
                <children>
-                  <Label fx:id="blueTeam" text="Equipe bleue">
+                  <Label fx:id="firstPlayer" text="Joueur 1">
                      <font>
                         <Font name="System Bold" size="20.0" />
                      </font></Label>
@@ -37,7 +37,7 @@
             <Separator />
             <VBox fx:id="masterGameVbox2" alignment="CENTER">
                <children>
-                  <Label fx:id="redTeam" text="Equipe rouge">
+                  <Label fx:id="secondPlayer" text="Joueur 2">
                      <font>
                         <Font name="System Bold" size="20.0" />
                      </font></Label>
@@ -55,8 +55,8 @@
             <Separator prefHeight="68.0" prefWidth="145.0" />
             <VBox alignment="CENTER" prefWidth="145.0">
                <children>
-                  <Label text="Temps restant :" />
-                  <Label fx:id="timeRemaining">
+                  <Label text="Tours restant :" />
+                  <Label fx:id="remainingTurns">
                      <font>
                         <Font size="50.0" />
                      </font></Label>
