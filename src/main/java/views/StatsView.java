@@ -5,7 +5,9 @@ import common.SceneLoader;
 import controllers.SettingsController;
 import controllers.StatsController;
 import gameInterface.MainApp;
+import javafx.fxml.FXML;
 import javafx.scene.Parent;
+import javafx.scene.control.Button;
 
 
 public class StatsView {
@@ -13,6 +15,9 @@ public class StatsView {
     private MainApp mainApp;
 
     private Parent root;
+
+
+
 
     public StatsView(MainApp mainApp) {
         this.mainApp = mainApp;
