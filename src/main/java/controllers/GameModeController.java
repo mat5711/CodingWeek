@@ -84,9 +84,11 @@ public class GameModeController {
                 if (loadedGame.isSpyTurn()) {
                     MasterModeGameView masterModeGameView = new MasterModeGameView(mainApp, loadedGame);
                     mainApp.setSceneContent(masterModeGameView.create());
+                    loadedGame.notifyObservers();
                 } else {
                     PlayerModeGameView playerModeGameView = new PlayerModeGameView(mainApp, loadedGame);
                     mainApp.setSceneContent(playerModeGameView.create());
+                    loadedGame.notifyObservers();
                 }
             } catch (IOException | ClassNotFoundException e) {
                 e.printStackTrace();
