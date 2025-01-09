@@ -1,14 +1,17 @@
 package common.sql;
 
 
+import common.SubjectObserver;
+import model.CollectionList;
+import model.ImageList;
+import model.Observable;
+import model.WordList;
 
-
-
+import java.io.File;
 import java.lang.reflect.Field;
 import java.sql.*;
-import java.util.*;
-import java.io.File;
 import java.util.Date;
+import java.util.*;
 
 
 
@@ -17,7 +20,7 @@ import java.util.Date;
  * Il permet de créer les tables nécessaires, d'effectuer des opérations CRUD (Create, Read, Update, Delete),
  * et de gérer les collections associées aux objets persistants.
  */
-public class DataManager {
+public class DataManager extends Observable {
     private static DataManager instance;
     private final Map<Class<?>, List<Object>> cache;
     private Connection connection;
@@ -28,6 +31,7 @@ public class DataManager {
      * et crée le répertoire de stockage des données si nécessaire.
      */
     public DataManager() {
+        super();
         this.cache = new HashMap<>();
         initializeDatabase();
     }
@@ -56,7 +60,7 @@ public class DataManager {
      * Retourne l'instance unique du DataManager (Singleton).
      * @return l'instance de DataManager.
      */
-    public static DataManager shared() {
+    public static DataManager getInstance() {
         if (instance == null) {
             instance = new DataManager();
         }
@@ -251,6 +255,7 @@ public class DataManager {
                 int affectedRows = pstmt.executeUpdate();
 
                 connection.commit();
+                notifyObservers();
                 return affectedRows > 0;
             }
 
@@ -566,5 +571,17 @@ public class DataManager {
     @FunctionalInterface
     protected interface SQLFunction {
         void apply() throws SQLException;
+    }
+
+    /**
+     * Récupềre toutes les wordlists
+     * @return la liste des wordlists
+     */
+    public List<WordList> getWordLists() {
+        try{
+            return fetch(WordList.class);
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to fetch all ImageLists", e);
+        }
     }
 }

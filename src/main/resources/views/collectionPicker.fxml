@@ -17,7 +17,12 @@
                     <items>
                         <AnchorPane prefHeight="600.0" prefWidth="1000.0" styleClass="left-pane-collection-picker">
                             <children>
-                                <ListView fx:id="collectionNamesListView" prefHeight="398.0" prefWidth="169.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" styleClass="list-view-collection-picker"/>
+                                <ListView fx:id="wordNamesListView" prefHeight="398.0" prefWidth="169.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" styleClass="list-view-collection-picker"/>
+                            </children>
+                        </AnchorPane>
+                        <AnchorPane prefHeight="600.0" prefWidth="1000.0" styleClass="left-pane-collection-picker">
+                            <children>
+                                <ListView fx:id="imageNamesListView" prefHeight="398.0" prefWidth="169.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" styleClass="list-view-collection-picker"/>
                             </children>
                         </AnchorPane>
                         <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0" styleClass="right-pane-collection-picker">
