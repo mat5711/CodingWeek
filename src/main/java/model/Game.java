@@ -71,8 +71,8 @@ public class Game extends Observable implements Serializable {
 
     public Game(GameParameters parameters) {
         super();
-        Team blueTeam = new Team(CardType.BLUE_AGENT);
-        Team redTeam = new Team(CardType.RED_AGENT);
+        Team blueTeam = new Team("Blue team", parameters.getBluePlayers(), CardType.BLUE_AGENT);
+        Team redTeam = new Team("Red team", parameters.getRedPlayers(), CardType.RED_AGENT);
         this.blueTeam = blueTeam;
         this.redTeam = redTeam;
 
@@ -229,6 +229,30 @@ public class Game extends Observable implements Serializable {
 
     public boolean isTimeElapsed() {
         return isTimeElapsed;
+    }
+
+    /**
+     * When the game is over, this function is called
+     */
+    public void endGame() {
+        if (hourglass != null) {
+            hourglass.stop();
+        }
+        // modiifer les stats des joueurs
+        GameOverResult gameOver = isGameOver();
+        if (gameOver != null) {
+            if (gameOver.winningTeam == blueTeam) {
+                blueTeam.win();
+                redTeam.lose();
+            } else if (gameOver.winningTeam == redTeam) {
+                redTeam.win();
+                blueTeam.lose();
+            }
+        } else {
+            System.out.println("Game.endGame: no winner ni draw-> mais game over quand même");
+
+        }
+
     }
 
     // je laisse le draw au cas où en mode blitz
