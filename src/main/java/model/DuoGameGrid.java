@@ -213,6 +213,9 @@ public class DuoGameGrid implements Serializable {
         return grid.get(row).get(col);
     }
 
+
+
+
     public List<List<CardType>> getFirstKey() {
         return firstKey;
     }

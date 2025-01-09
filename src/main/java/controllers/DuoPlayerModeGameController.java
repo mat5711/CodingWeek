@@ -7,23 +7,25 @@ import javafx.beans.value.ChangeListener;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.HPos;
+import javafx.geometry.Insets;
 import javafx.geometry.VPos;
 import javafx.scene.Node;
-import javafx.scene.image.ImageView;
+import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.RowConstraints;
 import javafx.stage.FileChooser;
-import model.GameGrid;
-import model.Hourglass;
-import model.DuoGame;
-import views.MasterModeGameView;
+import javafx.util.Pair;
+import model.*;
+import views.PlayerModeGameView;
 
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectOutputStream;
+import java.util.List;
+import java.util.Optional;
 
 public class DuoPlayerModeGameController {
 
@@ -31,35 +33,43 @@ public class DuoPlayerModeGameController {
     private MainApp mainApp;
     private DuoGame game;
 
-    /**
-     * Vrai si une fenêtre de dialogue est ouverte
-     */
-    private boolean isPrompting;
 
     public DuoPlayerModeGameController(MainApp mainApp, DuoGame game) {
         this.mainApp = mainApp;
         this.game = game;
-        isPrompting = false;
     }
 
     @FXML
-    ImageView hourglassImageView;
+    TextField hintToSend;
+
+    @FXML
+    ComboBox<Integer> amountOfWords;
 
     @FXML
     AnchorPane mainPane;
 
     @FXML
+    Label amountRemainingCards1;
+
+    @FXML
+    Label amountRemainingCards2;
+
+    @FXML
+    Label remainingTurns;
+
+    @FXML
+    Label currentTurn;
+
+    @FXML
     public void initialize() {
         //hourglassImageView.setImage(new Image(getClass().getResource("/assets/sablier.jpg").toString()));
 
-        GameGrid grid = game.getGrid();
+        DuoGameGrid grid = game.getGrid();
         GridPane gameGridPane = new GridPane();
         gameGridPane.setId("gameGridPane");
 
-// Ratio hauteur/largeur souhaité pour les cartes
         final double CARD_RATIO = 0.75; // height = width * 1.5
 
-// Listener pour le redimensionnement
         ChangeListener<Number> sizeListener = (obs, oldVal, newVal) -> {
             Platform.runLater(() -> {
                 double availableWidth = mainPane.getWidth() - (gameGridPane.getPadding().getLeft() + gameGridPane.getPadding().getRight());
@@ -106,12 +116,8 @@ public class DuoPlayerModeGameController {
             gameGridPane.getRowConstraints().add(rc);
         }
 
-        if(game.isWordModeOn()){
-            createWordCards(grid,gameGridPane);
-        }
-        else{
-            createImageCards(grid,gameGridPane);
-        }
+        createWordCards(grid,gameGridPane);
+
 
 // Ajouter les listeners de redimensionnement
         mainPane.widthProperty().addListener(sizeListener);
@@ -126,13 +132,18 @@ public class DuoPlayerModeGameController {
 
 // Déclencher le calcul initial des tailles
         Platform.runLater(() -> sizeListener.changed(null, null, mainPane.getWidth()));
+
+        for (int i = 1; i <= grid.getRows() * grid.getCols(); i++) {
+            amountOfWords.getItems().add(i);
+        }
+
         game.notifyObservers();
     }
 
     /**
      * Crée les cartes pour le mode mot
      */
-    private void createWordCards(GameGrid grid,GridPane gameGridPane) {
+    private void createWordCards(DuoGameGrid grid,GridPane gameGridPane) {
         for (int i = 0; i < grid.getRows(); i++) {
             for (int j = 0; j < grid.getCols(); j++) {
                 try {
@@ -161,104 +172,50 @@ public class DuoPlayerModeGameController {
         }
     }
 
-    /**
-     * Crée les cartes pour le mode image
-     */
-    private void createImageCards(GameGrid grid,GridPane gameGridPane) {
-        for (int i = 0; i < grid.getRows(); i++) {
-            for (int j = 0; j < grid.getCols(); j++) {
-                try {
-                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/imageCardStyle.fxml"));
-                    AnchorPane cardRoot = loader.load();
-                    ImageCardController imageCardController = loader.getController();
-                    imageCardController.setCardImage(grid.getCell(i, j));
-
-                    GridPane.setHalignment(cardRoot, HPos.CENTER);
-                    GridPane.setValignment(cardRoot, VPos.CENTER);
-
-                    final int row = i;
-                    final int col = j;
-
-                    // on click on card
-                    cardRoot.setOnMouseClicked(event -> {
-                        askVerification(row, col);
-
-                    });
-
-                    gameGridPane.add(cardRoot, j, i);
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
-            }
-        }
-    }
-
 
     @FXML
-    public void onEndTurnClicked() {
-        System.out.println("PlayerModeGameController.onEndTurnClicked");
-        Hourglass currentHourglass = game.getHourglass();
-        if (currentHourglass != null) {
-            currentHourglass.pause();
+    public void onHintSend() {
+        String hintText = hintToSend.getText();
+        System.out.println("countToSend.getValue() = " + amountOfWords.getValue());
+        Integer count = amountOfWords.getValue();
+
+        if (hintText.isEmpty() || count == null) {
+            PopupUtil.basicInformation("Veuillez entrer un indice et un nombre de mots à deviner.");
+            return;
         }
 
-        //PopupUtil.showAcceptDialog("Tour des espions", "Passer aux espions", "Confirmez lorsque les espions ont l'ordinateur en main.", confirmed -> {
+        game.sendCurrentHint(hintText, count);
+        game.notifyObservers();
 
-          //  if (confirmed) {
-                // entre deux la partie a pu terminer
-                if (game.isGameOver() != null) {
-                    return;
-                }
-                System.out.println("PlayerModeGameController.onEndTurnClicked and checked");
-                game.switchPlayingTeam();
-                game.spyTurn(true);
-                MasterModeGameView masterModeGameView = new MasterModeGameView(mainApp, game);
-                mainApp.setSceneContent(masterModeGameView.create());
-                game.notifyObservers();
-                return;
-            //} else {
-          //      System.out.println("PlayerModeGameController.onEndTurnClicked and not checked -> ON NE PEUT PAS ETRE LA");
-            //}
-        //});
     }
 
 
-    public boolean getIsPrompting() {
-        return isPrompting;
-    }
 
     /**
-     * A chaque clic sur une case, un joueur a deux choix : soit la valider, et sa vraie couleur est révélée.
-     * Soit ils ne sont pas sûrs et rien ne se passent
+     * A chaque clic sur une case, un joueur a deux choix : si la carte est un assassin,  le update fera l'affaire
+     * si la carte est neutre, fin de tour mais il faut forcément envoyer un indice, le demander
      */
     public void askVerification(int row, int col) {
-//        isPrompting = true;
-//        PopupUtil.showConfirmationDialog("Vérification", "Vérifier la carte", "Confirmez lorsque vous avez vérifié la carte.", confirmed -> {
-//            if (confirmed) {
-//                System.out.println("PlayerModeGameController.askVerification and checked");
-//                Integer verified = game.onPlayerClicked(row, col);
-//                if (verified == null) {
-//                    // La carte est mal choisie, on passe le tour
-//                    PopupUtil.showConfirmationDialog("Mauvais choix", "La carte était à l'autre équipe", "Confirmez pour passer au tour suivant.", confirmed1 -> {
-//                        if (confirmed1) {
-//                            onEndTurnClicked();
-//                            return;
-//                        }
-//                    });
-//                }
-//            }
-//        });
-//        isPrompting = false;
-        // on change pour enlever du popup
+
         Integer verified = game.onPlayerClicked(row, col);
-        if (verified == null) {
+        if (verified != null && verified == 0) {
             // La carte est mal choisie, on passe le tour
-            PopupUtil.showAcceptDialog("Mauvais choix", "La carte était à l'autre équipe", "Confirmez pour passer au tour suivant.", confirmed1 -> {
-                if (confirmed1) {
-                    onEndTurnClicked();
+//            PopupUtil.showAcceptDialog("Mauvais choix", "La carte était neutre, le tour est consommé !", "La personne qui joue change.", confirmed1 -> {
+//                   // prompt for hint
+//                    game.notifyObservers();
+//
+//            });
+            // prompt for an hint and a number of words
+            Optional<Pair<String, Integer>> hintAndCount;
+            while (true) {
+            hintAndCount = PopupUtil.hintAndCountPopup(game);
+            if (hintAndCount.isPresent()) {
+                    Pair<String, Integer> hintAndCountPair = hintAndCount.get();
+                    game.sendCurrentHint(hintAndCountPair.getKey(), hintAndCountPair.getValue());
+                    game.notifyObservers();
                     return;
                 }
-            });
+            }
         }
     }
 
@@ -267,9 +224,11 @@ public class DuoPlayerModeGameController {
      */
     @FXML
     public void onRulesMenuClicked() {
-        PopupUtil.basicInformation("Règles du jeu : \n\nLe but du jeu est de trouver tous les mots de votre équipe avant l'équipe adverse.\n" +
-                "Les espions doivent donner un indice et le nombre de mots à deviner, tandis que les joueurs doivent deviner les mots.\n" +
-                "Attention, il y a des cartes neutres et une carte assassin. Bonne chance !");
+        PopupUtil.basicInformation("Règles du jeu en mode DUO : \n\nL'objectif est de faire deviner vos cartes vertes à l'autre joueur. \n\n" +
+                "Pour cela, vous devez donner un indice qui peut être en rapport avec plusieurs mots, et le nombre de mots à deviner. \n\n" +
+                "Attention, si vous tombez sur une carte noire, vous avez perdu la partie. \n\n" +
+                "Si vous tombez sur une carte neutre, votre tour est terminé. \n\n" +
+                "Bonne chance !");
     }
 
     /**
@@ -290,6 +249,36 @@ public class DuoPlayerModeGameController {
                 PopupUtil.basicInformation("Failed to save the game.");
             }
         }
+    }
+
+    public void onDisplayKeyClicked() {
+        List<List<CardType>> key = game.getActiveKey();
+        Dialog<Void> dialog = new Dialog<>();
+        dialog.setTitle("Clé du jeu");
+        dialog.setHeaderText("Affichage de la clé du jeu");
+
+        ButtonType closeButtonType = new ButtonType("Fermer", ButtonBar.ButtonData.CANCEL_CLOSE);
+        dialog.getDialogPane().getButtonTypes().addAll(closeButtonType);
+
+        GridPane gridPane = new GridPane();
+        gridPane.setHgap(10);
+        gridPane.setVgap(10);
+        gridPane.setPadding(new Insets(20, 150, 10, 10));
+
+        DuoGameGrid grid = game.getGrid();
+        for (int i = 0; i < grid.getRows(); i++) {
+            for (int j = 0; j < grid.getCols(); j++) {
+                DuoGameCard card = grid.getCell(i, j);
+                Label label = new Label();
+                label.setPrefSize(50, 50);
+                label.setStyle("-fx-background-color: " + InterfaceConfiguration.getShared().getStringColorBasedOnCardType(key.get(i).get(j)) + "; -fx-border-color: black;");
+                gridPane.add(label, j, i);
+            }
+        }
+
+        dialog.getDialogPane().setContent(gridPane);
+        dialog.showAndWait();
+
     }
 
 }

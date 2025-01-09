@@ -1,12 +1,9 @@
 package model;
 
 import common.DuoGameParameters;
-import common.GameParameters;
 
 import java.io.Serializable;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.TimerTask;
 
 public class DuoGame extends Observable implements Serializable {
 
@@ -83,8 +80,12 @@ public class DuoGame extends Observable implements Serializable {
      * permet de mettre une valeur sur le joueur actuel
      * @return
      */
-    private int getNumberPlayingPlayer() {
+    public int getNumberPlayingPlayer() {
         return playingPlayer == firstPlayer ? 1 : 2;
+    }
+
+    public int getNumberNonPlayingPlayer() {
+        return playingPlayer == firstPlayer ? 2 : 1;
     }
 
     /**
@@ -106,11 +107,11 @@ public class DuoGame extends Observable implements Serializable {
             throw new RuntimeException("Cellule vide en position " + row + ", " + col);
         }
 
-        if (card.getIsChosen() != null) {
+        if (card.getIsChosen() != null && card.getIsChosen() >= 0) {
+            // carte déjà choisie et verte
             return null;
         }
 
-        card.setIsChosen(getNumberPlayingPlayer());
 
         Integer res = null;
         switch (getNumberPlayingPlayer()) {
@@ -136,6 +137,14 @@ public class DuoGame extends Observable implements Serializable {
                 }
         }
 
+        if (res == -1) {
+            wasAssassinChosen = true;
+        }
+        if (res == 0) {
+            card.setIsChosen(-getNumberPlayingPlayer());
+        } else {
+            card.setIsChosen(getNumberPlayingPlayer());
+        }
         notifyObservers();
         return res;
     }
@@ -151,15 +160,25 @@ public class DuoGame extends Observable implements Serializable {
         return grid;
     }
 
+    /**
+     * Récupère la clé active selon le joueur actuel
+     * @return
+     */
+    public List<List<CardType>> getActiveKey() {
+        return playingPlayer == firstPlayer ? grid.getFirstKey() : grid.getSecondKey();
+    }
 
 
-
-
-
-    public void setCurrentHint(String hint, int count) {
+    /**
+     * Quand le tour change, c'est la fonction appelée
+     *
+     * @param hint
+     * @param count
+     */
+    public void sendCurrentHint(String hint, int count) {
+        switchPlayer();
         currentHint = hint;
         currentHintCount = count;
-        notifyObservers();
     }
 
     public String getCurrentHint() {

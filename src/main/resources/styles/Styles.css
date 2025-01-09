@@ -217,6 +217,16 @@
     -fx-padding: 5;
 }
 
+.green-card {
+    -fx-border-color: #d2ff7e;
+    -fx-background-color: #9bf929;
+    -fx-border-width: 10;
+    -fx-border-radius: 5;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 0);
+    -fx-padding: 5;
+}
+
 
 
 .white-card {
@@ -683,4 +693,8 @@ Menu collection picker
 
 .red-turn-label {
     -fx-text-fill: #F97829;
+}
+
+.green-turn-label {
+    -fx-text-fill: #9bf929;
 }

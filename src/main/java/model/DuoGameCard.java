@@ -11,6 +11,11 @@ public class DuoGameCard implements Serializable {
     private int row;
     private int col;
     private String word;
+    /**
+     * null si non choisie,
+     * sinon si la carte a été choisie par un joueur pour qui la carte était neutre, alors - (numéro du joueur dont la clé a été utilisée)
+     * sinon si la carte a été choisie par un joueur pour qui la carte était verte, alors + (numéro du joueur)
+     */
     private Integer isChosen; // null si non choisie, sinon le numéro du joueur qui l'a choisie
 
 
