@@ -1,5 +1,6 @@
 package model;
 
+import common.sql.DataManager;
 import common.sql.annotations.Column;
 import common.sql.annotations.PersistentModel;
 
@@ -74,6 +75,7 @@ public class Player implements Serializable {
         } else {
             wonGamesAsPlayer++;
         }
+        DataManager.shared().save(this);
     }
 
     /**
@@ -81,6 +83,21 @@ public class Player implements Serializable {
      */
     public void lose() {
         amountOfGamesPlayed++;
+        DataManager.shared().save(this);
     }
+
+    public int getWonGamesAsSpy() {
+        return wonGamesAsSpy;
+    }
+
+    public int getWonGamesAsPlayer() {
+        return wonGamesAsPlayer;
+    }
+
+    public int getAmountOfGamesPlayed() {
+        return amountOfGamesPlayed;
+    }
+
+
 
 }

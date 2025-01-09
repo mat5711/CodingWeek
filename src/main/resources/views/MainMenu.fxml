@@ -18,6 +18,7 @@
             </Label>
             <Button fx:id="playButton" mnemonicParsing="false" onAction="#onPlay" prefHeight="40.0" prefWidth="150.0" text="Jouer" />
             <Button fx:id="editButton" mnemonicParsing="false" onAction="#onEdit" prefHeight="35.0" prefWidth="152.0" text="Éditer" />
+            <Button fx:id="statsButton" mnemonicParsing="false" onAction="#onStats" prefHeight="40.0" prefWidth="150.0" text="Statistiques" />
          </children>
       </VBox>
    </center>

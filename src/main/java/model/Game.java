@@ -231,6 +231,30 @@ public class Game extends Observable implements Serializable {
         return isTimeElapsed;
     }
 
+    /**
+     * When the game is over, this function is called
+     */
+    public void endGame() {
+        if (hourglass != null) {
+            hourglass.stop();
+        }
+        // modiifer les stats des joueurs
+        GameOverResult gameOver = isGameOver();
+        if (gameOver != null) {
+            if (gameOver.winningTeam == blueTeam) {
+                blueTeam.win();
+                redTeam.lose();
+            } else if (gameOver.winningTeam == redTeam) {
+                redTeam.win();
+                blueTeam.lose();
+            }
+        } else {
+            System.out.println("Game.endGame: no winner ni draw-> mais game over quand même");
+
+        }
+
+    }
+
     // je laisse le draw au cas où en mode blitz
     public record GameOverResult(Team winningTeam, boolean isDraw, String message) {}
 
