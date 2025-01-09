@@ -7,10 +7,10 @@ import javafx.beans.value.ChangeListener;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.HPos;
+import javafx.geometry.Pos;
 import javafx.geometry.VPos;
 import javafx.scene.Node;
 import javafx.scene.control.*;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.stage.FileChooser;
@@ -227,15 +227,28 @@ public class MasterModeGameController {
     void onDisplayKeyClicked() {
         Dialog<Void> dialog = new Dialog<>();
         dialog.setTitle("Clé du jeu");
-        dialog.setHeaderText("Affichage de la clé du jeu");
 
-        ButtonType closeButtonType = new ButtonType("Fermer", ButtonBar.ButtonData.CANCEL_CLOSE);
-        dialog.getDialogPane().getButtonTypes().addAll(closeButtonType);
+        dialog.setHeaderText(null);
 
+        // Créer un Label personnalisé pour le header
+        Label headerLabel = new Label("Affichage de la clé du jeu");
+        headerLabel.setStyle("""
+        -fx-font-family: "Codename Coder Free 4F";
+        -fx-font-size: 16px;
+        -fx-text-fill: #2C3E50;
+        -fx-font-weight: bold;
+        -fx-padding: 10;
+        -fx-background-color: #ECF0F1;
+        -fx-border-color: #BDC3C7;
+        -fx-border-width: 0 0 1 0; /* Ligne inférieure */
+    """);
+
+        // Créer la grille
         GridPane gridPane = new GridPane();
         gridPane.setHgap(10);
         gridPane.setVgap(10);
-        gridPane.setPadding(new Insets(20, 150, 10, 10));
+        gridPane.setPadding(new Insets(20, 20, 20, 20)); // Ajouter des marges autour de la grille
+        gridPane.setAlignment(Pos.CENTER); // Centrer la grille
 
         GameGrid grid = game.getGrid();
         for (int i = 0; i < grid.getRows(); i++) {
@@ -243,14 +256,107 @@ public class MasterModeGameController {
                 GameCard card = grid.getCell(i, j);
                 Label label = new Label();
                 label.setPrefSize(50, 50);
-                label.setStyle("-fx-background-color: " + InterfaceConfiguration.getShared().getStringColorBasedOnCardType(card.getCardType()) + "; -fx-border-color: black;");
+
+                String cardStyle = "";
+
+                String redCardStyle = """
+                -fx-border-color: #FFB87E;
+                -fx-background-color: #F97829;
+                -fx-border-width: 10;
+                -fx-border-radius: 5;
+                -fx-background-radius: 10;
+                -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 0);
+                -fx-padding: 5;
+            """;
+
+                String blueCardStyle = """
+                -fx-border-color: #AAE3EA;
+                -fx-background-color: #04B5CD;
+                -fx-border-width: 10;
+                -fx-border-radius: 5;
+                -fx-background-radius: 10;
+                -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 0);
+                -fx-padding: 5;
+            """;
+
+                String whiteCardStyle = """
+                -fx-border-color: #F7E0C4;
+                -fx-background-color: #F4D8B5;
+                -fx-border-width: 10;
+                -fx-border-radius: 5;
+                -fx-background-radius: 10;
+                -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 0);
+                -fx-padding: 5;
+            """;
+
+                String blackCardStyle = """
+                -fx-border-color: #949494;
+                -fx-background-color: #5D5D5D;
+                -fx-border-width: 10;
+                -fx-border-radius: 5;
+                -fx-background-radius: 10;
+                -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 0);
+                -fx-padding: 5;
+            """;
+
+                switch (InterfaceConfiguration.getShared().getStringColorBasedOnCardType(card.getCardType())) {
+                    case "blue":
+                        cardStyle = blueCardStyle;
+                        break;
+                    case "red":
+                        cardStyle = redCardStyle;
+                        break;
+                    case "white":
+                        cardStyle = whiteCardStyle;
+                        break;
+                    case "black":
+                        cardStyle = blackCardStyle;
+                }
+
+                label.setStyle(cardStyle);
                 gridPane.add(label, j, i);
             }
         }
 
-        dialog.getDialogPane().setContent(gridPane);
+        // Ajouter un conteneur principal
+        VBox contentBox = new VBox(10);
+        contentBox.setPadding(new Insets(20)); // Marges autour du contenu
+        contentBox.setAlignment(Pos.CENTER); // Centrer tout le contenu
+        contentBox.getChildren().addAll(headerLabel, gridPane);
+
+        dialog.getDialogPane().setContent(contentBox);
+
+        ButtonType closeButtonType = new ButtonType("Fermer", ButtonBar.ButtonData.CANCEL_CLOSE);
+        dialog.getDialogPane().getButtonTypes().addAll(closeButtonType);
+
+        String defaultStyle = """
+        -fx-font-family: "Codename Coder Free 4F";
+        -fx-text-fill: black;
+        -fx-border: 2px;
+        -fx-cursor: pointer;
+        -fx-border-radius: 8px;
+        -fx-background-color: rgba(0, 0, 0, 0.1);
+    """;
+        String hoverStyle = """
+        -fx-font-family: "Codename Coder Free 4F";
+        -fx-text-fill: black;
+        -fx-border: 2px;
+        -fx-cursor: hand;
+        -fx-border-radius: 8px;
+        -fx-background-color: rgba(0, 0, 0, 0.2);
+    """;
+
+        dialog.getDialogPane().lookupButton(closeButtonType).setStyle(defaultStyle);
+        dialog.getDialogPane().lookupButton(closeButtonType).setOnMouseEntered(event ->
+                dialog.getDialogPane().lookupButton(closeButtonType).setStyle(hoverStyle)
+        );
+        dialog.getDialogPane().lookupButton(closeButtonType).setOnMouseExited(event ->
+                dialog.getDialogPane().lookupButton(closeButtonType).setStyle(defaultStyle)
+        );
+
         dialog.showAndWait();
     }
+
 
     public boolean getIsPrompting() {
         return isPrompting;
