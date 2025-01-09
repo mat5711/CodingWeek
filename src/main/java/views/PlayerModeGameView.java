@@ -97,7 +97,7 @@ public class PlayerModeGameView implements SubjectObserver {
         if (gameOver != null) {
             // finito
             game.removeObserver(this);
-
+            game.endGame();
             //PopupUtil.basicInformation("Fin de partie\n\n" + gameOver.message());
             GameOverView gameOverView = new GameOverView(mainApp, gameOver.message());
             mainApp.setSceneContent(gameOverView.create());

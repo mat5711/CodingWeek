@@ -74,4 +74,22 @@ public class Team implements Serializable {
     public int getAmountOfCards() {
         return amountOfCards;
     }
+
+    /**
+     * faire gagner chaque joueur
+     */
+    public void win() {
+        if (players != null) {
+            players.forEach(Player::win);
+        }
+    }
+
+    /**
+     * faire perdre chaque joueur
+     */
+    public void lose() {
+        if (players != null) {
+            players.forEach(Player::lose);
+        }
+    }
 }
