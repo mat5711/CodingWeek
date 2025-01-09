@@ -21,7 +21,7 @@
             <Button fx:id="editButton" mnemonicParsing="false" onAction="#onEdit" prefHeight="35.0" prefWidth="152.0" text="Éditer" />
          </children>
          <BorderPane.margin>
-            <Insets bottom="100.0" left="200.0" right="200.0" top="100.0" />
+            <Insets bottom="180.0" left="310.0" right="310.0" top="180.0" />
          </BorderPane.margin>
       </VBox>
    </center>
