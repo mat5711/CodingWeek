@@ -1,17 +1,40 @@
 package model;
 
+import common.sql.annotations.Column;
+import common.sql.annotations.PersistentModel;
+
 import java.io.Serializable;
 
+@PersistentModel
 public class Player implements Serializable {
     private static final long serialVersionUID = 6L;
 
+    @Column(name = "id", primaryKey = true)
+    private Long id;
+
+    @Column(name = "wonGamesAsSpy")
+    private int wonGamesAsSpy;
+
+    @Column(name = "wonGamesAsPlayer")
+    private int wonGamesAsPlayer;
+
+    @Column(name = "name")
     private String name;
-    private boolean isSpymaster;
+
+    /**
+     * Null si le joueur n'est pas en partie
+     * true/false si en partie, selon son rôle
+     */
+    private Boolean isSpymaster;
     private Team team;
 
-    public Player(String name, boolean isSpymaster) {
+    public Player() {
+        name = null;
+    }
+
+    public Player(String name) {
         this.name = name;
-        this.isSpymaster = isSpymaster;
+        this.isSpymaster = null;
     }
 
     public void setTeam(Team team) {
@@ -22,12 +45,20 @@ public class Player implements Serializable {
         return name;
     }
 
-    public boolean isSpymaster() {
+    public Boolean isSpymaster() {
         return isSpymaster;
+    }
+
+    public void setSpymaster(Boolean spymaster) {
+        isSpymaster = spymaster;
     }
 
     public Team getTeam() {
         return team;
+    }
+
+    public Long getId() {
+        return id;
     }
 
 }
