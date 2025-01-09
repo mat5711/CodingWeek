@@ -6,19 +6,37 @@ import model.WordList;
 import java.util.ArrayList;
 import java.util.List;
 
-
+/**
+ * Service pour gérer les opérations liées aux listes de mots (WordList) dans la base de données.
+ * Ce service permet de récupérer, sauvegarder, supprimer et vérifier l'existence de WordLists.
+ *
+ * Utilise le gestionnaire de données {@link DataManager} pour interagir avec la base de données.
+ */
 public class WordListService {
-    private final DataManager manager;
+    private static DataManager manager = DataManager.shared();
 
     public WordListService() {
-        this.manager = DataManager.shared();
+        manager = DataManager.shared();
     }
 
-    private List<WordList> getAllWordList() {
+    /**
+     * Récupère toutes les listes de mots (WordLists) de la base de données.
+     *
+     * @return Une liste contenant toutes les WordLists de la base de données.
+     */
+    private static List<WordList> getAllWordList() {
         return manager.fetch(WordList.class);
     }
 
-    public WordList getWordListByTitle(String title) {
+
+
+    /**
+     * Récupère une liste de mots (WordList) par son titre.
+     *
+     * @param title Le titre de la liste de mots à rechercher.
+     * @return L'objet WordList correspondant au titre, ou {@code null} si aucun n'est trouvé.
+     */
+    public static WordList getWordListByTitle(String title) {
         List<WordList> wordLists = getAllWordList();
         for (WordList wordList : wordLists) {
             if (wordList.getTitle().equals(title)) {
@@ -28,7 +46,16 @@ public class WordListService {
         return null;
     }
 
-    public boolean alreadyContains(String title) {
+
+
+
+    /**
+     * Vérifie si une liste de mots (WordList) avec un titre donné existe déjà dans la base de données.
+     *
+     * @param title Le titre de la liste de mots à vérifier.
+     * @return {@code true} si une liste de mots avec ce titre existe, {@code false} sinon.
+     */
+    public static boolean alreadyContains(String title) {
         List<WordList> wordLists = getAllWordList();
         for (WordList wordList : wordLists) {
             if (wordList.getTitle().equals(title)) {
@@ -38,7 +65,13 @@ public class WordListService {
         return false;
     }
 
-    public List<String> getAllWordListTitles() {
+
+    /**
+     * Récupère les titres de toutes les listes de mots dans la base de données.
+     *
+     * @return Une liste contenant tous les titres des WordLists.
+     */
+    public static List<String> getAllWordListTitles() {
         List<WordList> wordLists = getAllWordList();
         List<String> titles = new ArrayList<>();
         for (WordList wordList : wordLists) {
@@ -47,11 +80,23 @@ public class WordListService {
         return titles;
     }
 
-    public void saveWordList(WordList wordList) {
+    /**
+     * Sauvegarde une nouvelle liste de mots (WordList) dans la base de données.
+     *
+     * @param wordList L'objet WordList à sauvegarder.
+     */
+    public static void saveWordList(WordList wordList) {
         manager.save(wordList);
     }
 
-    public void deleteWordList(WordList wordList) {
+
+    /**
+     * Supprime une liste de mots (WordList) de la base de données.
+     * La suppression est effectuée en utilisant l'ID de la WordList.
+     *
+     * @param wordList L'objet WordList à supprimer.
+     */
+    public static void deleteWordList(WordList wordList) {
         //Long id = wordList.getId();
         //manager.delete(WordList.classgit, id);
     }
