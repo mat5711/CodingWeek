@@ -52,8 +52,8 @@ public class WordListService {
     }
 
     public void deleteWordList(WordList wordList) {
-        Long id = wordList.getId();
-        manager.delete(WordList.classgit, id);
+        //Long id = wordList.getId();
+        //manager.delete(WordList.classgit, id);
     }
 
 
