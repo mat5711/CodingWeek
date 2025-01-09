@@ -4,5 +4,6 @@ public enum CardType {
     RED_AGENT,
     BLUE_AGENT,
     NEUTRAL,
-    ASSASSIN
+    ASSASSIN,
+    DUO_GREEN
 }

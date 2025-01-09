@@ -1,0 +1,295 @@
+package controllers;
+
+import common.PopupUtil;
+import gameInterface.MainApp;
+import javafx.application.Platform;
+import javafx.beans.value.ChangeListener;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.geometry.HPos;
+import javafx.geometry.VPos;
+import javafx.scene.Node;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.RowConstraints;
+import javafx.stage.FileChooser;
+import model.GameGrid;
+import model.Hourglass;
+import model.DuoGame;
+import views.MasterModeGameView;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectOutputStream;
+
+public class DuoPlayerModeGameController {
+
+
+    private MainApp mainApp;
+    private DuoGame game;
+
+    /**
+     * Vrai si une fenêtre de dialogue est ouverte
+     */
+    private boolean isPrompting;
+
+    public DuoPlayerModeGameController(MainApp mainApp, DuoGame game) {
+        this.mainApp = mainApp;
+        this.game = game;
+        isPrompting = false;
+    }
+
+    @FXML
+    ImageView hourglassImageView;
+
+    @FXML
+    AnchorPane mainPane;
+
+    @FXML
+    public void initialize() {
+        //hourglassImageView.setImage(new Image(getClass().getResource("/assets/sablier.jpg").toString()));
+
+        GameGrid grid = game.getGrid();
+        GridPane gameGridPane = new GridPane();
+        gameGridPane.setId("gameGridPane");
+
+// Ratio hauteur/largeur souhaité pour les cartes
+        final double CARD_RATIO = 0.75; // height = width * 1.5
+
+// Listener pour le redimensionnement
+        ChangeListener<Number> sizeListener = (obs, oldVal, newVal) -> {
+            Platform.runLater(() -> {
+                double availableWidth = mainPane.getWidth() - (gameGridPane.getPadding().getLeft() + gameGridPane.getPadding().getRight());
+                double availableHeight = mainPane.getHeight() - (gameGridPane.getPadding().getTop() + gameGridPane.getPadding().getBottom());
+
+                // Soustraire l'espace pour les gaps
+                availableWidth -= gameGridPane.getHgap() * (grid.getCols() - 1);
+                availableHeight -= gameGridPane.getVgap() * (grid.getRows() - 1);
+
+                // Calculer la taille optimale des cartes
+                double cardWidth = Math.min(
+                        availableWidth / grid.getCols(),
+                        availableHeight / (grid.getRows() * CARD_RATIO)
+                );
+                double cardHeight = cardWidth * CARD_RATIO;
+
+                // Mettre à jour la taille de toutes les cartes
+                for (Node node : gameGridPane.getChildren()) {
+                    if (node instanceof AnchorPane) {
+                        AnchorPane card = (AnchorPane) node;
+                        card.setPrefWidth(cardWidth);
+                        card.setPrefHeight(cardHeight);
+                        card.setMaxWidth(cardWidth);
+                        card.setMaxHeight(cardHeight);
+                        card.setMinWidth(0);  // Permettre la réduction
+                        card.setMinHeight(0); // Permettre la réduction
+                    }
+                }
+            });
+        };
+
+// Configurer le GridPane
+        for (int i = 0; i < grid.getCols(); i++) {
+            ColumnConstraints cc = new ColumnConstraints();
+            cc.setHalignment(HPos.CENTER);
+            cc.setFillWidth(true);
+            gameGridPane.getColumnConstraints().add(cc);
+        }
+
+        for (int i = 0; i < grid.getRows(); i++) {
+            RowConstraints rc = new RowConstraints();
+            rc.setValignment(VPos.CENTER);
+            rc.setFillHeight(true);
+            gameGridPane.getRowConstraints().add(rc);
+        }
+
+        if(game.isWordModeOn()){
+            createWordCards(grid,gameGridPane);
+        }
+        else{
+            createImageCards(grid,gameGridPane);
+        }
+
+// Ajouter les listeners de redimensionnement
+        mainPane.widthProperty().addListener(sizeListener);
+        mainPane.heightProperty().addListener(sizeListener);
+
+// Ajouter le GridPane au mainPane
+        AnchorPane.setTopAnchor(gameGridPane, 0.0);
+        AnchorPane.setBottomAnchor(gameGridPane, 0.0);
+        AnchorPane.setLeftAnchor(gameGridPane, 0.0);
+        AnchorPane.setRightAnchor(gameGridPane, 0.0);
+        mainPane.getChildren().add(gameGridPane);
+
+// Déclencher le calcul initial des tailles
+        Platform.runLater(() -> sizeListener.changed(null, null, mainPane.getWidth()));
+        game.notifyObservers();
+    }
+
+    /**
+     * Crée les cartes pour le mode mot
+     */
+    private void createWordCards(GameGrid grid,GridPane gameGridPane) {
+        for (int i = 0; i < grid.getRows(); i++) {
+            for (int j = 0; j < grid.getCols(); j++) {
+                try {
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/wordCardStyle.fxml"));
+                    AnchorPane cardRoot = loader.load();
+                    WordCardController wordCardController = loader.getController();
+                    wordCardController.setCardText(grid.getCell(i, j).getWord());
+
+                    GridPane.setHalignment(cardRoot, HPos.CENTER);
+                    GridPane.setValignment(cardRoot, VPos.CENTER);
+
+                    final int row = i;
+                    final int col = j;
+
+                    // on click on card
+                    cardRoot.setOnMouseClicked(event -> {
+                        askVerification(row, col);
+
+                    });
+
+                    gameGridPane.add(cardRoot, j, i);
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+    }
+
+    /**
+     * Crée les cartes pour le mode image
+     */
+    private void createImageCards(GameGrid grid,GridPane gameGridPane) {
+        for (int i = 0; i < grid.getRows(); i++) {
+            for (int j = 0; j < grid.getCols(); j++) {
+                try {
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/imageCardStyle.fxml"));
+                    AnchorPane cardRoot = loader.load();
+                    ImageCardController imageCardController = loader.getController();
+                    imageCardController.setCardImage(grid.getCell(i, j));
+
+                    GridPane.setHalignment(cardRoot, HPos.CENTER);
+                    GridPane.setValignment(cardRoot, VPos.CENTER);
+
+                    final int row = i;
+                    final int col = j;
+
+                    // on click on card
+                    cardRoot.setOnMouseClicked(event -> {
+                        askVerification(row, col);
+
+                    });
+
+                    gameGridPane.add(cardRoot, j, i);
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
+    }
+
+
+    @FXML
+    public void onEndTurnClicked() {
+        System.out.println("PlayerModeGameController.onEndTurnClicked");
+        Hourglass currentHourglass = game.getHourglass();
+        if (currentHourglass != null) {
+            currentHourglass.pause();
+        }
+
+        //PopupUtil.showAcceptDialog("Tour des espions", "Passer aux espions", "Confirmez lorsque les espions ont l'ordinateur en main.", confirmed -> {
+
+          //  if (confirmed) {
+                // entre deux la partie a pu terminer
+                if (game.isGameOver() != null) {
+                    return;
+                }
+                System.out.println("PlayerModeGameController.onEndTurnClicked and checked");
+                game.switchPlayingTeam();
+                game.spyTurn(true);
+                MasterModeGameView masterModeGameView = new MasterModeGameView(mainApp, game);
+                mainApp.setSceneContent(masterModeGameView.create());
+                game.notifyObservers();
+                return;
+            //} else {
+          //      System.out.println("PlayerModeGameController.onEndTurnClicked and not checked -> ON NE PEUT PAS ETRE LA");
+            //}
+        //});
+    }
+
+
+    public boolean getIsPrompting() {
+        return isPrompting;
+    }
+
+    /**
+     * A chaque clic sur une case, un joueur a deux choix : soit la valider, et sa vraie couleur est révélée.
+     * Soit ils ne sont pas sûrs et rien ne se passent
+     */
+    public void askVerification(int row, int col) {
+//        isPrompting = true;
+//        PopupUtil.showConfirmationDialog("Vérification", "Vérifier la carte", "Confirmez lorsque vous avez vérifié la carte.", confirmed -> {
+//            if (confirmed) {
+//                System.out.println("PlayerModeGameController.askVerification and checked");
+//                Integer verified = game.onPlayerClicked(row, col);
+//                if (verified == null) {
+//                    // La carte est mal choisie, on passe le tour
+//                    PopupUtil.showConfirmationDialog("Mauvais choix", "La carte était à l'autre équipe", "Confirmez pour passer au tour suivant.", confirmed1 -> {
+//                        if (confirmed1) {
+//                            onEndTurnClicked();
+//                            return;
+//                        }
+//                    });
+//                }
+//            }
+//        });
+//        isPrompting = false;
+        // on change pour enlever du popup
+        Integer verified = game.onPlayerClicked(row, col);
+        if (verified == null) {
+            // La carte est mal choisie, on passe le tour
+            PopupUtil.showAcceptDialog("Mauvais choix", "La carte était à l'autre équipe", "Confirmez pour passer au tour suivant.", confirmed1 -> {
+                if (confirmed1) {
+                    onEndTurnClicked();
+                    return;
+                }
+            });
+        }
+    }
+
+    /**
+     * Affiche les règles du jeu
+     */
+    @FXML
+    public void onRulesMenuClicked() {
+        PopupUtil.basicInformation("Règles du jeu : \n\nLe but du jeu est de trouver tous les mots de votre équipe avant l'équipe adverse.\n" +
+                "Les espions doivent donner un indice et le nombre de mots à deviner, tandis que les joueurs doivent deviner les mots.\n" +
+                "Attention, il y a des cartes neutres et une carte assassin. Bonne chance !");
+    }
+
+    /**
+     * Permet de sauvegarder la partie dans un fichier
+     */
+    @FXML
+    public void saveGameClicked() {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Save Game");
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Game Files", "*.game"));
+        File file = fileChooser.showSaveDialog(mainApp.getPrimaryStage());
+        if (file != null) {
+            try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(file))) {
+                out.writeObject(game);
+                PopupUtil.basicInformation("Game saved successfully.");
+            } catch (IOException e) {
+                e.printStackTrace();
+                PopupUtil.basicInformation("Failed to save the game.");
+            }
+        }
+    }
+
+}

@@ -1,0 +1,209 @@
+package model;
+
+import common.DuoGameParameters;
+import common.GameParameters;
+
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.TimerTask;
+
+public class DuoGame extends Observable implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+
+
+    /**
+     * L'équipe qui joue actuellement : celui qui choisi une carte (PAS CELUI QUI DONNE L'INDICE)
+     */
+    private Player playingPlayer;
+
+    private DuoGameParameters parameters;
+
+
+    /**
+     * La grille associée au joueur 1
+     */
+    private DuoGameGrid grid;
+
+
+    /**
+     * L'indice courant
+     */
+    private String currentHint;
+
+    /**
+     * Le nombre de mot à deviner grâce à l'indice courant
+     */
+    private int currentHintCount;
+
+
+    /**
+     * Le nombre de tour restant, -1 à chaque tuile blanche trouvée
+     */
+    private int remainingTurns;
+
+
+    /**
+     * L'équipe bleue (1)
+     */
+    private Player firstPlayer;
+
+
+    /**
+     * L'équipe rouge (2)
+     */
+    private Player secondPlayer;
+
+
+    /**
+     * Si un assassin a été retourné : vrai
+     */
+    private boolean wasAssassinChosen;
+
+    public DuoGame(DuoGameParameters parameters) {
+        super();
+        this.parameters = parameters;
+        // player 1 commence toujours
+        playingPlayer = parameters.getFirstPlayer();
+        firstPlayer = parameters.getFirstPlayer();
+        secondPlayer = parameters.getSecondPlayer();
+
+        DuoGameGrid grid = new DuoGameGrid(parameters.getGridSizeInt(), parameters.getGridSizeInt(), parameters.getThemeListText(), this);
+        this.grid = grid;
+        remainingTurns = 9; // pour l'instant on l'hardcode todo
+
+        currentHint = null;
+        currentHintCount = -1;
+
+
+    }
+
+    /**
+     * permet de mettre une valeur sur le joueur actuel
+     * @return
+     */
+    private int getNumberPlayingPlayer() {
+        return playingPlayer == firstPlayer ? 1 : 2;
+    }
+
+    /**
+     * Appelée lorsqu'un joueur clique sur une carte désignée par sa ligne/col.
+     * Règles :
+     * - récupérer le joueur qui a donné l'indice, et celui qui a choisi la carte (playingPlayer)
+     * - si carte déjà choisie, null
+     * - sinon, regarder dans la grille du donneur d'indice : si assassin : -1, si neutre : 0 les tours restant diminuent, si vert : le joueur peut continuer à jouer
+     * @param row
+     * @param col
+    * @return null si carte mal choisie  (ex: déjà sélectionnée précédemment), -1 si c'est l'assassin, 0 si neutral, 1 si le playingplayer peut continuer
+     */
+    public Integer onPlayerClicked(int row, int col) {
+        DuoGameCard card = grid.getCell(row, col);
+        CardType firstCardType = grid.getFirstTypeKey(row,col); // dans la clé 1
+        CardType secondCardType = grid.getSecondTypeKey(row,col); // dans la clé 2
+
+        if (card == null) {
+            throw new RuntimeException("Cellule vide en position " + row + ", " + col);
+        }
+
+        if (card.getIsChosen() != null) {
+            return null;
+        }
+
+        card.setIsChosen(getNumberPlayingPlayer());
+
+        Integer res = null;
+        switch (getNumberPlayingPlayer()) {
+            case 1:
+                if (secondCardType == CardType.ASSASSIN) {
+                    res = -1;
+                } else if (secondCardType == CardType.NEUTRAL) {
+                    remainingTurns--;
+                    switchPlayer();
+                    res = 0;
+                } else {
+                    res = 1;
+                }
+            case 2:
+                if (firstCardType == CardType.ASSASSIN) {
+                    res = -1;
+                } else if (firstCardType == CardType.NEUTRAL) {
+                    remainingTurns--;
+                    switchPlayer();
+                    res = 0;
+                } else {
+                    res = 1;
+                }
+        }
+
+        notifyObservers();
+        return res;
+    }
+
+    public int getRemainingTurns() {
+        return remainingTurns;
+    }
+    public void switchPlayer() {
+        playingPlayer = playingPlayer == firstPlayer ? secondPlayer : firstPlayer;
+    }
+
+    public DuoGameGrid getGrid() {
+        return grid;
+    }
+
+
+
+
+
+
+    public void setCurrentHint(String hint, int count) {
+        currentHint = hint;
+        currentHintCount = count;
+        notifyObservers();
+    }
+
+    public String getCurrentHint() {
+        return currentHint;
+    }
+
+    public int getCurrentHintCount() {
+        return currentHintCount;
+    }
+
+
+
+
+
+    /**
+     * isOver -> vrai si la partie est terminée, faux sinon
+     * message -> message de fin si partie terminée
+     */
+    public record GameOverResult(boolean isOver, String message) {}
+
+    /**
+     * Permet de savoir l'état de fin de la partie selon les règles suivantes :
+     * - Si la carte assassin est retournée, l'équipe qui NE L'A PAS retournée gagne
+     * - Si l'équipe 1 a trouvé tous ses mots, elle gagne
+     * - Sinon si l'équipe 2 a trouvé tous ses mots, elle gagne
+     * - Sinon si l'équipe 1 a utilisé toutes ses cartes et l'équipe 2 aussi, et que autant de carte révélées égalité, sinon équipe avec le plus de cartes bien placées gagne
+     * @return null si la partie n'est pas terminée, -1 si la partie est terminée mais qu'il n'y a pas de gagnant, 1 si l'équipe 1 a gagné, 2 si l'équipe 2 a gagné
+     */
+    public GameOverResult isGameOver() {
+        if (wasAssassinChosen) {
+            return new GameOverResult(true, "Un assassin a été trouvé !  Les joueurs perdent");
+        } else if (grid.allGreenCardsChecked(1)) {
+            return new GameOverResult(true, "L'équipe 1 a trouvé tous ses mots !");
+        } else if (grid.allGreenCardsChecked(2)) {
+            return new GameOverResult(true, "L'équipe 2 a trouvé tous ses mots !");
+        } else if (remainingTurns == 0) {
+            return new GameOverResult(true, "Vous n'avez plus de tour restant !");
+        } else {
+            return new GameOverResult(false, null);
+        }
+    }
+
+    public DuoGameParameters getParameters() {
+        return parameters;
+    }
+
+}
