@@ -62,6 +62,10 @@ public class ImageListService {
         return titles;
     }
 
+    public void save(List<ImageList> imageLists) {
+        imageManager.save(imageLists);
+    }
+
 
 
 

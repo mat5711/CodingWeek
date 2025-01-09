@@ -1,14 +1,13 @@
 package common.sql.services;
 
 import common.sql.DataManager;
-import common.sql.ImageDataManager;
 import model.WordList;
 
 import java.util.ArrayList;
 import java.util.List;
 
 
-public class WorldListService {
+public class WordListService {
     private final DataManager manager;
 
     public WordListService() {
@@ -46,6 +45,10 @@ public class WorldListService {
             titles.add(wordList.getTitle());
         }
         return titles;
+    }
+
+    public void saveWordList(WordList wordList) {
+        manager.save(wordList);
     }
 
 
