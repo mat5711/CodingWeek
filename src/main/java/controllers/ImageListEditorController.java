@@ -63,7 +63,9 @@ public class ImageListEditorController extends CollectionListEditorController {
     @FXML
     public void initialize() {
         try{
+            listContainer.getItems().clear();
             List<Long> ids = imageList.getIds();
+            System.out.println("IDEADQDSODFJKQA : " + ids);
             for (Long id : ids) {
                 StoredImage storedImage = ImageDataManager.getInstance().getImage(id);
                 if (storedImage != null) {
@@ -86,8 +88,16 @@ public class ImageListEditorController extends CollectionListEditorController {
 
     @FXML
     void onSaveButtonClicked(ActionEvent event) {
-        imageList.setTitle(titleField.getText());
-        DataManager.getInstance().save(imageList);
+
+        if(titleField != null) {
+            imageList.setTitle(titleField.getText().toString());
+            System.out.println("Ids de ImageList: " + imageList.getIds());
+            ImageDataManager.getInstance().save(imageList);
+        } else {
+            System.out.println("textfield text is null");
+        }
+
+
     }
 
     @FXML
@@ -129,7 +139,8 @@ public class ImageListEditorController extends CollectionListEditorController {
         System.out.println("Path: " + path);
         try{
             Long id = ImageDataManager.getInstance().saveImage(path);
-            imageList.getImageIds().add(id);
+
+            imageList.addId(id);
             listContainer.getItems().clear();
             initialize();
             System.out.println("Imagelist id: " + imageList.getImageIds());

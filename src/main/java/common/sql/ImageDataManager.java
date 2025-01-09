@@ -108,6 +108,8 @@ public class ImageDataManager extends DataManager {
 
                 // Sauvegarder les relations avec les images
                 saveImageRelations(listId, imageList.getImageIds());
+                System.out.println("Saved " + imageList.getImageIds().size() + " images");
+                notifyObservers();
             });
         } catch (Exception e) {
             throw new RuntimeException("Failed to save ImageList", e);

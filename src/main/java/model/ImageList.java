@@ -61,6 +61,10 @@ public class ImageList {
     public List<Long> getIds() {
         return imageIds;
     }
+
+    public void addId(Long imageId) {
+        imageIds.add(imageId);
+    }
 }
 
 
