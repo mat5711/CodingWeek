@@ -51,6 +51,11 @@ public class WordListService {
         manager.save(wordList);
     }
 
+    public void deleteWordList(WordList wordList) {
+        Long id = wordList.getId();
+        manager.delete(WordList.classgit, id);
+    }
+
 
 
 }
