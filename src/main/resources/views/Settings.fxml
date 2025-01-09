@@ -23,7 +23,7 @@
       </ToolBar>
    </top>
    <left>
-      <VBox alignment="CENTER" prefHeight="559.0" prefWidth="344.0" BorderPane.alignment="CENTER">
+      <VBox fx:id="optionSettingsController" alignment="CENTER" prefHeight="559.0" prefWidth="344.0" BorderPane.alignment="CENTER">
          <children>
             <HBox alignment="CENTER" prefHeight="63.0" prefWidth="600.0" BorderPane.alignment="CENTER">
                <children>
@@ -69,6 +69,9 @@
                </children>
             </HBox>
          </children>
+         <BorderPane.margin>
+            <Insets bottom="20.0" top="20.0" />
+         </BorderPane.margin>
       </VBox>
    </left>
    <bottom>
@@ -79,18 +82,21 @@
       </Button>
    </bottom>
    <center>
-      <VBox BorderPane.alignment="CENTER">
+      <VBox fx:id="teamSettingsController" BorderPane.alignment="CENTER">
          <children>
             <HBox spacing="10">
                <children>
                   <VBox spacing="5">
                      <children>
-                        <Label text="Equipe Bleue" style="-fx-font-weight: bold"/>
-                        <Label text="Spy Masters"/>
+                        <Label fx:id="blueTeamSettings" style="-fx-font-weight: bold" text="Equipe Bleue" />
+                        <Label text="Spy Masters" />
                         <ListView fx:id="blueSpyListView" prefHeight="200.0" prefWidth="247.0" />
-                        <Label text="Joueurs"/>
+                        <Label text="Joueurs" />
                         <ListView fx:id="bluePlayerListView" prefHeight="350.0" prefWidth="247.0" />
                      </children>
+                     <HBox.margin>
+                        <Insets left="20.0" />
+                     </HBox.margin>
                   </VBox>
                   <Separator orientation="VERTICAL" />
                   <VBox>
@@ -101,16 +107,16 @@
                               <Button mnemonicParsing="false" onAction="#onDeletePlayer" text="-" />
                            </items>
                         </ToolBar>
-                        <ListView fx:id="playerListView" prefHeight="584.0" prefWidth="130.0" />
+                        <ListView fx:id="playerListView" prefHeight="493.0" prefWidth="124.0" />
                      </children>
                   </VBox>
                   <Separator orientation="VERTICAL" />
                   <VBox spacing="5">
                      <children>
-                        <Label text="Equipe Rouge" style="-fx-font-weight: bold"/>
-                        <Label text="Spy Masters"/>
+                        <Label fx:id="redTeamSettings" style="-fx-font-weight: bold" text="Equipe Rouge" />
+                        <Label text="Spy Masters" />
                         <ListView fx:id="redSpyListView" prefHeight="200.0" prefWidth="247.0" />
-                        <Label text="Joueurs"/>
+                        <Label text="Joueurs" />
                         <ListView fx:id="redPlayerListView" prefHeight="350.0" prefWidth="247.0" />
                      </children>
                   </VBox>
@@ -118,7 +124,7 @@
             </HBox>
          </children>
          <BorderPane.margin>
-            <Insets bottom="20.0" right="20.0" top="20.0" />
+            <Insets />
          </BorderPane.margin>
       </VBox>
    </center>

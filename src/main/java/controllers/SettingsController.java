@@ -118,13 +118,16 @@ public class SettingsController {
 
         // Configuration des cellules personnalisées pour l'animation
         setupCustomCells(playerListView);
-        setupCustomCells(blueSpyListView);
-        setupCustomCells(bluePlayerListView);
-        setupCustomCells(redSpyListView);
-        setupCustomCells(redPlayerListView);
+        setupBlueCells(blueSpyListView);
+        setupBlueCells(bluePlayerListView);
+        setupOrangeCells(redSpyListView);
+        setupOrangeCells(redPlayerListView);
+
 
         //Initialisations des ComboBox pour choisir le nbr de joueur et la taille de la grille
 
+        gridSize.getItems().add("2");
+        gridSize.getItems().add("3");
         gridSize.getItems().add("4");
         gridSize.getItems().add("5");
         gridSize.getItems().add("6");
@@ -184,6 +187,9 @@ public class SettingsController {
             themeList.getItems().addAll(themes);
         }
     }
+
+
+
 
     @FXML
     void onExit(ActionEvent event) {
@@ -351,6 +357,7 @@ public class SettingsController {
         });
     }
 
+
     private void setupCustomCells(ListView<Player> listView) {
         listView.setCellFactory(new Callback<ListView<Player>, ListCell<Player>>() {
             @Override
@@ -389,6 +396,63 @@ public class SettingsController {
             }
         });
     }
+
+
+    private void setupBlueCells(ListView<Player> listView) {
+        listView.setCellFactory(param -> new ListCell<Player>() {
+            @Override
+            protected void updateItem(Player player, boolean empty) {
+                super.updateItem(player, empty);
+                if (empty || player == null) {
+                    setText(null);
+                    setStyle("");
+                } else {
+                    setText(player.getName());
+                    int index = getIndex();
+                    // Couleur spéciale si sélectionné
+                    if (isSelected()) {
+                        setStyle("-fx-background-color: #01576B; -fx-text-fill: white;");
+                    } else {
+                        // Alternance pair / impair
+                        if (index % 2 == 0) {
+                            setStyle("-fx-background-color: #028299; -fx-text-fill: white;");
+                        } else {
+                            setStyle("-fx-background-color: #04B5CD; -fx-text-fill: black;");
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    private void setupOrangeCells(ListView<Player> listView) {
+        listView.setCellFactory(param -> new ListCell<Player>() {
+            @Override
+            protected void updateItem(Player player, boolean empty) {
+                super.updateItem(player, empty);
+                if (empty || player == null) {
+                    setText(null);
+                    setStyle("");
+                } else {
+                    setText(player.getName());
+                    int index = getIndex();
+                    // Couleur spéciale si sélectionné
+                    if (isSelected()) {
+                        setStyle("-fx-background-color: #F09A24; -fx-text-fill: white;");
+                    } else {
+                        // Alternance pair / impair
+                        if (index % 2 == 0) {
+                            setStyle("-fx-background-color: #FABC65; -fx-text-fill: black;");
+                        } else {
+                            setStyle("-fx-background-color: #FAD490; -fx-text-fill: black;");
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+
 
     /**
      * Permet de récupérer dans une list view de joueurs les joueurs
