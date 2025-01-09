@@ -64,6 +64,17 @@
                      </font></Label>
                </children>
             </VBox>
+            <Separator prefHeight="68.0" prefWidth="145.0" />
+            <VBox alignment="CENTER" prefHeight="168.0" prefWidth="115.0">
+               <children>
+                  <Label text="Tour de" />
+                  <Label fx:id="currentTurn">
+                     <font>
+                        <Font size="50.0" />
+                     </font>
+                  </Label>
+               </children>
+            </VBox>
          </children>
       </VBox>
    </left>

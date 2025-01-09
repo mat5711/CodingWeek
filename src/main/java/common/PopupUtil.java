@@ -48,6 +48,31 @@ public class PopupUtil {
         });
     }
 
+    /**
+     * N'a seulement un bouton "OK"
+     * @param title
+     * @param header
+     * @param content
+     * @param callback
+     */
+    public static void showAcceptDialog(String title, String header, String content, Consumer<Boolean> callback) {
+
+        Platform.runLater(() -> {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle(title);
+            alert.setHeaderText(header);
+            alert.setContentText(content);
+            applyCSS(alert);
+            alert.setGraphic(null);
+            setCustomImage(alert); // Ajouter une image personnalisée
+
+
+            Optional<ButtonType> result = alert.showAndWait();
+            boolean confirmed = result.isPresent() && result.get() == ButtonType.OK;
+            callback.accept(confirmed);
+        });
+    }
+
     public static Optional<Pair<String, Integer>> hintAndCountPopup(Team playingTeam) {
         Dialog<Pair<String, Integer>> dialog = new Dialog<>();
         dialog.setTitle("Tour des joueurs de l'équipe " + playingTeam.getId());

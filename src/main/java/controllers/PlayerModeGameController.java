@@ -195,30 +195,18 @@ public class PlayerModeGameController {
     @FXML
     public void onEndTurnClicked() {
         System.out.println("PlayerModeGameController.onEndTurnClicked");
-        isPrompting = true;
         Hourglass currentHourglass = game.getHourglass();
         if (currentHourglass != null) {
             currentHourglass.pause();
         }
-        // Deux choix : si qqn a gagné, fin de partie, sinon on continue
-        Game.GameOverResult gameOver = game.isGameOver();
-        if (gameOver != null) {
-            // finito
 
+        //PopupUtil.showAcceptDialog("Tour des espions", "Passer aux espions", "Confirmez lorsque les espions ont l'ordinateur en main.", confirmed -> {
 
-            PopupUtil.showConfirmationDialog("Fin de partie", gameOver.message(), "Confirmez lorsque vous avez terminé.", confirmed -> {
-                if (confirmed) {
-                    System.out.println("PlayerModeGameController.onEndTurnClicked and checked");
-                    mainApp.setSceneContent(views.MainMenuView.create(mainApp));
-                    game.notifyObservers();
+          //  if (confirmed) {
+                // entre deux la partie a pu terminer
+                if (game.isGameOver() != null) {
+                    return;
                 }
-            });
-            return;
-        }
-
-        PopupUtil.showConfirmationDialog("Tour des espions", "Passer aux espions", "Confirmez lorsque les espions ont l'ordinateur en main.", confirmed -> {
-
-            if (confirmed) {
                 System.out.println("PlayerModeGameController.onEndTurnClicked and checked");
                 game.switchPlayingTeam();
                 game.spyTurn(true);
@@ -226,13 +214,10 @@ public class PlayerModeGameController {
                 mainApp.setSceneContent(masterModeGameView.create());
                 game.notifyObservers();
                 return;
-            } else {
-                if (currentHourglass != null) {
-                    currentHourglass.resume();
-                }
-                isPrompting = false;
-            }
-        });
+            //} else {
+          //      System.out.println("PlayerModeGameController.onEndTurnClicked and not checked -> ON NE PEUT PAS ETRE LA");
+            //}
+        //});
     }
 
 
@@ -245,23 +230,34 @@ public class PlayerModeGameController {
      * Soit ils ne sont pas sûrs et rien ne se passent
      */
     public void askVerification(int row, int col) {
-        isPrompting = true;
-        PopupUtil.showConfirmationDialog("Vérification", "Vérifier la carte", "Confirmez lorsque vous avez vérifié la carte.", confirmed -> {
-            if (confirmed) {
-                System.out.println("PlayerModeGameController.askVerification and checked");
-                Integer verified = game.onPlayerClicked(row, col);
-                if (verified == null) {
-                    // La carte est mal choisie, on passe le tour
-                    PopupUtil.showConfirmationDialog("Mauvais choix", "La carte était à l'autre équipe", "Confirmez pour passer au tour suivant.", confirmed1 -> {
-                        if (confirmed1) {
-                            onEndTurnClicked();
-                            return;
-                        }
-                    });
+//        isPrompting = true;
+//        PopupUtil.showConfirmationDialog("Vérification", "Vérifier la carte", "Confirmez lorsque vous avez vérifié la carte.", confirmed -> {
+//            if (confirmed) {
+//                System.out.println("PlayerModeGameController.askVerification and checked");
+//                Integer verified = game.onPlayerClicked(row, col);
+//                if (verified == null) {
+//                    // La carte est mal choisie, on passe le tour
+//                    PopupUtil.showConfirmationDialog("Mauvais choix", "La carte était à l'autre équipe", "Confirmez pour passer au tour suivant.", confirmed1 -> {
+//                        if (confirmed1) {
+//                            onEndTurnClicked();
+//                            return;
+//                        }
+//                    });
+//                }
+//            }
+//        });
+//        isPrompting = false;
+        // on change pour enlever du popup
+        Integer verified = game.onPlayerClicked(row, col);
+        if (verified == null) {
+            // La carte est mal choisie, on passe le tour
+            PopupUtil.showAcceptDialog("Mauvais choix", "La carte était à l'autre équipe", "Confirmez pour passer au tour suivant.", confirmed1 -> {
+                if (confirmed1) {
+                    onEndTurnClicked();
+                    return;
                 }
-            }
-        });
-        isPrompting = false;
+            });
+        }
     }
 
     /**

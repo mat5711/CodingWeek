@@ -215,8 +215,8 @@ public class MasterModeGameController {
         }
 
         game.setCurrentHint(hintText, count);
-        PlayerModeGameView playerModeGameView = new PlayerModeGameView(mainApp, game);
         game.playerTurn(true);
+        PlayerModeGameView playerModeGameView = new PlayerModeGameView(mainApp, game);
         mainApp.setSceneContent(playerModeGameView.create());
         game.notifyObservers();
 

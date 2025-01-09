@@ -37,14 +37,17 @@ public class MasterModeGameView implements SubjectObserver {
      */
     private Parent root = null;
 
+    private MainApp mainApp;
 
 
     /**
      * Le constructeur par défaut
+     *
      * @param mainApp L'application principale
-     * @param game Le jeu
+     * @param game    Le jeu
      */
     public MasterModeGameView(MainApp mainApp, Game game) {
+        this.mainApp = mainApp;
         this.game = game;
         // remove any observe that is of MasterModeGameViewClass
         game.removeObserverByClass(this.getClass());
@@ -75,18 +78,28 @@ public class MasterModeGameView implements SubjectObserver {
     }
 
     public void update() {
-//        if (!game.isSpyTurn()) {
-//            game.removeObserver(this);
-//
-//            if (scheduler != null) {
-//                scheduler.shutdown();
-//            }
-//            return;
-//        }
+        if (!game.isSpyTurn()) {
+            game.removeObserver(this);
+
+
+            return;
+        }
 
 
         if (root == null) {
             return;
+        }
+
+        Game.GameOverResult gameOver = game.isGameOver();
+        if (gameOver != null) {
+            // finito
+            game.removeObserver(this);
+
+            PopupUtil.basicInformation("Fin de partie\n\n" + gameOver.message());
+            mainApp.setSceneContent(views.MainMenuView.create(mainApp));
+
+            return;
+
         }
 
         GridPane gameGridPane = (GridPane) root.lookup("#gameGridPane");
@@ -129,7 +142,7 @@ public class MasterModeGameView implements SubjectObserver {
             PopupUtil.informTimeElapsed("Temps écoulé, c'est maintenant à l'équipe " + game.getPlayingTeam().getId() + " de jouer");
             // stop the scheduler
 
-            game.spyTurn(true);
+            game.spyTurn(false);
         }
 
         // stats on the left :
@@ -168,6 +181,30 @@ public class MasterModeGameView implements SubjectObserver {
                     }
             );
 
+        }
+
+        // affichage de qui joue
+        Label currentTurnLabel = (Label) root.lookup("#currentTurn");
+        if (currentTurnLabel != null) {
+            currentTurnLabel.getStyleClass().removeAll("blue-turn-label", "red-turn-label");
+            Team currentTeam = game.getPlayingTeam();
+            switch (currentTeam.getId()) {
+                case 1:
+                    currentTurnLabel.getStyleClass().add("blue-turn-label");
+                    break;
+                case 2:
+                    currentTurnLabel.getStyleClass().add("red-turn-label");
+                    break;
+            }
+            Platform.runLater(() -> {
+                currentTurnLabel.setText("Espion " + game.getPlayingTeam().getId());
+                // make the label go as large as it can in its vbox
+                currentTurnLabel.setMaxWidth(Double.MAX_VALUE);
+                currentTurnLabel.setMaxHeight(Double.MAX_VALUE);
+
+                // fit the text size so that it is not wrapped
+                currentTurnLabel.setStyle("-fx-font-size: " + (currentTurnLabel.getWidth() / currentTurnLabel.getText().length()) + "px;");
+            });
         }
 
     }
