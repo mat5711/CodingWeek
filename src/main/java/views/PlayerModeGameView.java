@@ -98,9 +98,9 @@ public class PlayerModeGameView implements SubjectObserver {
             // finito
             game.removeObserver(this);
 
-            PopupUtil.basicInformation("Fin de partie\n\n" + gameOver.message());
-            mainApp.setSceneContent(views.MainMenuView.create(mainApp));
-
+            //PopupUtil.basicInformation("Fin de partie\n\n" + gameOver.message());
+            GameOverView gameOverView = new GameOverView(mainApp, gameOver.message());
+            mainApp.setSceneContent(gameOverView.create());
             return;
 
         }
