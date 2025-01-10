@@ -259,7 +259,12 @@ public class MasterModeGameController {
         GameGrid grid = game.getGrid();
         for (int i = 0; i < grid.getRows(); i++) {
             for (int j = 0; j < grid.getCols(); j++) {
-                GameCard card = grid.getCell(i, j);
+                CardType type = null;
+                if (game.isWordModeOn()) {
+                    type = grid.getCell(i, j).getCardType();
+                } else {
+                    type = grid.getImageCell(i, j).getCardType();
+                }
                 Label label = new Label();
                 label.setPrefSize(50, 50);
 
@@ -305,7 +310,7 @@ public class MasterModeGameController {
                 -fx-padding: 5;
             """;
 
-                switch (InterfaceConfiguration.getShared().getStringColorBasedOnCardType(card.getCardType())) {
+                switch (InterfaceConfiguration.getShared().getStringColorBasedOnCardType(type)) {
                     case "blue":
                         cardStyle = blueCardStyle;
                         break;
