@@ -30,7 +30,7 @@
             </VBox>
             <VBox alignment="CENTER" prefWidth="145.0">
                <children>
-                  <Label text="Tour de :" />
+                  <Label text="Tour de" />
                   <Label fx:id="currentTurn">
                      <font>
                         <Font size="20.0" />
@@ -57,9 +57,10 @@
    <top>
       <MenuBar BorderPane.alignment="CENTER">
         <menus>
-          <Menu mnemonicParsing="false" text="File">
+          <Menu mnemonicParsing="false" text="Game">
             <items>
-              <MenuItem mnemonicParsing="false" onAction="#saveGameClicked" text="Sauvegarder la partie" />
+              <MenuItem fx:id="saveMenuEntry" mnemonicParsing="false" onAction="#saveGameClicked" text="Sauvegarder la partie" />
+                  <MenuItem mnemonicParsing="false" onAction="#onBackToMenuClicked" text="Revenir au menu principal" />
             </items>
           </Menu>
           <Menu mnemonicParsing="false" text="Help">

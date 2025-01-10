@@ -241,9 +241,22 @@ public class DuoSettingsController {
 
 
         String gridSizeText = this.sizeOfGrid.getValue();
-        int gridSizeInt = Integer.parseInt(gridSizeText);
+        int gridSizeInt = 3;
+        try {
+            gridSizeInt = Integer.parseInt(gridSizeText);
 
-        DuoGameParameters parameters = new DuoGameParameters(gridSizeInt, themeList.getValue(), switchAi.isSelected(), firstPlayer, secondPlayer);
+        } catch (Exception e) {
+            PopupUtil.basicInformation("Entrez une taille de grille valide.");
+            return;
+        }
+
+        String themeListText = this.themeList.getValue();
+        if (themeListText == null) {
+            PopupUtil.basicInformation("Choisissez un thème.");
+            return;
+        }
+
+        DuoGameParameters parameters = new DuoGameParameters(gridSizeInt, themeListText, switchAi.isSelected(), firstPlayer, secondPlayer);
 
 
         DuoGame game = new DuoGame(parameters);

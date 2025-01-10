@@ -88,17 +88,16 @@
          <items>
             <Button mnemonicParsing="false" onAction="#onEndTurnClicked" text="Fin de tour" />
             <Separator orientation="VERTICAL" />
-            <Label fx:id="hintLabel" text="[indice]" />
-            <Label fx:id="amountOfWords" text="[nb]" />
          </items>
       </ToolBar>
    </bottom>
    <top>
       <MenuBar BorderPane.alignment="CENTER">
         <menus>
-          <Menu mnemonicParsing="false" text="File">
+          <Menu mnemonicParsing="false" text="Game">
             <items>
-              <MenuItem mnemonicParsing="false" onAction="#saveGameClicked" text="Sauvegarder la partie" />
+              <MenuItem fx:id="saveMenuEntry" mnemonicParsing="false" onAction="#saveGameClicked" text="Sauvegarder la partie" />
+                  <MenuItem mnemonicParsing="false" onAction="#onBackToMenuClicked" text="Revenir au menu principal" />
             </items>
           </Menu>
           <Menu mnemonicParsing="false" text="Help">
@@ -110,6 +109,6 @@
       </MenuBar>
    </top>
    <right>
-      <ListView prefHeight="335.0" prefWidth="127.0" BorderPane.alignment="CENTER" />
+      <ListView fx:id="hintHistory" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
    </right>
 </BorderPane>

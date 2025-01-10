@@ -1,7 +1,7 @@
 package common.sql;
 
 // Classe pour représenter une image stockée
-class StoredImage {
+public class StoredImage {
     private Long id;
     private byte[] data;
     private String fileName;
