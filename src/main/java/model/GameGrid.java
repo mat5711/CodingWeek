@@ -321,24 +321,19 @@ public class GameGrid implements Serializable {
         return cards;
     }
 
-
-    /**
-     * Retourne toutes les cartes d'une équipe donnée
-     *
-     * @param team
-     * @return
-     */
-    public List<GameCard> getCardByTeam(Team team) {
-        List<GameCard> cards = new ArrayList<>();
-        for (List<GameCard> row : grid) {
-            for (GameCard card : row) {
-                if (card.getIsChosen() != null && card.getIsChosen() == team.getId()) {
+    public List<GameImageCard> getGameImageCardsByType(CardType type) {
+        List<GameImageCard> cards = new ArrayList<>();
+        for (List<GameImageCard> row : imagesGrid) {
+            for (GameImageCard card : row) {
+                if (card.getCardType() == type) {
                     cards.add(card);
                 }
             }
         }
         return cards;
     }
+
+
 
 
     public int getRedAgents() {

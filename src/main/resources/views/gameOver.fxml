@@ -22,7 +22,7 @@
             <Button mnemonicParsing="false" onAction="#onBackToMenuClicked" text="Retour au menu principal" />
          </children>
          <BorderPane.margin>
-            <Insets bottom="100.0" left="390.0" right="370.0" top="500.0" />
+            <Insets bottom="100.0" left="380.0" right="360.0" top="500.0" />
          </BorderPane.margin>
       </VBox>
    </center>
