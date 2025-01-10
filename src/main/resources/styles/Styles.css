@@ -739,7 +739,7 @@ Menu collection picker
     -fx-cursor: hand;
 }
 .alert {
-    -fx-background-color: #ffcc00;  /* Couleur de fond de l'alerte */
+    -fx-background-color: #949494;  /* Couleur de fond de l'alerte */
     -fx-text-fill: #333333;  /* Couleur du texte */
     -fx-font-size: 14px;  /* Taille de police */
     -fx-border-radius: 10px;  /* Coins arrondis */
