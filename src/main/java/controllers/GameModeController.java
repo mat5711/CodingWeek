@@ -12,10 +12,7 @@ import javafx.stage.FileChooser;
 import model.DuoGame;
 import model.Game;
 import model.Player;
-import views.DuoPlayerModeGameView;
-import views.MasterModeGameView;
-import views.PlayerModeGameView;
-import views.SettingsView;
+import views.*;
 
 import java.io.File;
 import java.io.IOException;
@@ -72,15 +69,9 @@ public class GameModeController {
 
     @FXML
     void onSoloMode(ActionEvent event) {
-        //SettingsView settingsView = new SettingsView(mainApp, GameModes.SOLO);
-        //mainApp.setSceneContent(settingsView.create());
-        Player player1 = new Player("Player 1");
-        Player player2 = new Player("Player 2");
-        DuoGameParameters parameters = new DuoGameParameters(4,"aaaa",false, player1, player2);
-        DuoGame game = new DuoGame(parameters);
-        DuoPlayerModeGameView duoPlayerModeGameView = new DuoPlayerModeGameView(mainApp, game);
-        mainApp.setSceneContent(duoPlayerModeGameView.create());
-        game.notifyObservers();
+       DuoSettingsView settingsView = new DuoSettingsView(mainApp, GameModes.SOLO);
+       mainApp.setSceneContent(settingsView.create());
+
     }
 
     @FXML

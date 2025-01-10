@@ -9,6 +9,7 @@ import javafx.application.Platform;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
 import javafx.scene.layout.GridPane;
 import model.*;
 
@@ -126,12 +127,19 @@ public class DuoPlayerModeGameView implements SubjectObserver {
                 Platform.runLater(() -> {
                     remainingTurnsLabel.setText(game.getRemainingTurns() + "");
                     // fit the text size so that it is not wrapped
-                    //remainingTurnsLabel.setStyle("-fx-font-size: " + (remainingTurnsLabel.getWidth() / remainingTurnsLabel.getText().length()) + "px;");
+                    remainingTurnsLabel.setStyle("-fx-font-size: " + (remainingTurnsLabel.getWidth() / remainingTurnsLabel.getText().length()) + "px;");
                 });
             }
         }
 
-
+        // afficher l'historique d'indice
+        ListView<String> hintHistory = (ListView<String>) root.lookup("#hintHistory");
+        if (hintHistory != null) {
+            Platform.runLater(() -> {
+                hintHistory.getItems().clear();
+                hintHistory.getItems().addAll(game.getHintHistory());
+            });
+        }
 
         // Mettre à jour l'indice et le nombre de mot à deviner
 //        Label hintLabel = (Label) root.lookup("#hintLabel");
@@ -152,9 +160,15 @@ public class DuoPlayerModeGameView implements SubjectObserver {
 
         // stats on the left :
 
-
-
+        // si c'est à l'IA de jouer, alors la faire jouer
+        if (game.getAIAsSecondPlayer() && game.getNumberPlayingPlayer() == 2) {
+            System.out.println("IA joue");
+            game.playAsAI();
+            update();
         }
+
+
+    }
     public Parent create() {
         return root;
     }

@@ -204,6 +204,8 @@ public class DuoPlayerModeGameController {
         }
 
         Integer verified = game.onPlayerClicked(row, col);
+        game.notifyObservers();
+
         if (verified != null && verified == 0) {
             // La carte est mal choisie, et elle est neutre pour la personne qui l'avait sélectionnée
 //            PopupUtil.showAcceptDialog("Mauvais choix", "La carte était neutre, le tour est consommé !", "La personne qui joue change.", confirmed1 -> {
@@ -223,7 +225,6 @@ public class DuoPlayerModeGameController {
                 }
             }
         }
-        game.notifyObservers();
     }
 
     /**
