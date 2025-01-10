@@ -2,13 +2,12 @@ package model;
 
 import common.sql.DataManager;
 import common.sql.ImageDataManager;
-import common.sql.services.ImageListService;
 
 import java.io.Serializable;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class GameGrid implements Serializable {
     private static final long serialVersionUID = 4L;
@@ -16,8 +15,11 @@ public class GameGrid implements Serializable {
     private int rows;
     private int cols;
     private List<List<GameCard>> grid;
+    private List<List<GameImageCard>> imagesGrid;
     private String thematic;
-    private List<GameCard> gameCards;
+    private List<GameCard> gameCards;  //word
+    private List<GameCard> gameWordCards;
+    private List<GameImageCard> gameImageCards;
     private CardType startingColor;
 
     /**
@@ -53,8 +55,11 @@ public class GameGrid implements Serializable {
         this.rows = rows;
         this.cols = cols;
         this.thematic = thematic;
-        this.gameCards = new ArrayList<>();
+        this.gameCards = new ArrayList<GameCard>();
+        this.gameWordCards = new ArrayList<>();
+        this.gameImageCards = new ArrayList<>();
         this.grid = new ArrayList<>();
+        this.imagesGrid = new ArrayList<>();
         this.blueAgents = 0;
         this.redAgents = 0;
         // 50/50 chance de commencer avec l'équipe bleue ou rouge
@@ -63,7 +68,7 @@ public class GameGrid implements Serializable {
         isWordModeOn = game.isWordModeOn();
         initializeCards();
 
-        distributeCards();
+        distributeCards(); //word
     }
 
 
@@ -72,7 +77,11 @@ public class GameGrid implements Serializable {
             initializeWordCards();
         }
         else{
-            initializeImageCards();
+            try {
+                initializeImageCards();
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
         }
     }
 
@@ -85,6 +94,18 @@ public class GameGrid implements Serializable {
         }
         return null;
     }
+
+
+
+    private void distributeCards() {
+        if(isWordModeOn){
+            initializeWordCards();
+        } else{
+            distributeImageCards();
+        }
+    }
+
+
 
     /**
      * Initialise les cartes en fonction de la thématique et du nombre total de cartes nécessaires.
@@ -107,32 +128,33 @@ public class GameGrid implements Serializable {
 
         // Création des cartes
         for (int i = 0; i < redAgents; i++) {
-            gameCards.add(new GameCard(-1, -1, words.remove(0), CardType.RED_AGENT));
+            gameWordCards.add(new GameCard(-1, -1, words.remove(0), CardType.RED_AGENT));
         }
         for (int i = 0; i < blueAgents; i++) {
-            gameCards.add(new GameCard(-1, -1, words.remove(0), CardType.BLUE_AGENT));
+            gameWordCards.add(new GameCard(-1, -1, words.remove(0), CardType.BLUE_AGENT));
         }
-        gameCards.add(new GameCard(-1, -1, words.remove(0), CardType.ASSASSIN));
+        gameWordCards.add(new GameCard(-1, -1, words.remove(0), CardType.ASSASSIN));
         for (int i = 0; i < neutrals; i++) {
-            gameCards.add(new GameCard(-1, -1, words.remove(0), CardType.NEUTRAL));
+            gameWordCards.add(new GameCard(-1, -1, words.remove(0), CardType.NEUTRAL));
         }
 
-        Collections.shuffle(gameCards);
+        Collections.shuffle(gameWordCards);
+
 
 
     }
 
 
-    private void initializeImageCards() {
+
+    private void initializeImageCards() throws SQLException {
         int totalCards = rows * cols;
         redAgents = calculateTeamAgents(totalCards, startingColor.equals(CardType.RED_AGENT)); // Agent rouge (~30% par défaut).
         blueAgents = calculateTeamAgents(totalCards, startingColor.equals(CardType.BLUE_AGENT)); // Agent bleu (~30% par défaut).
 
         int neutrals = calculateNeutrals(totalCards);
 
-        //List<Long> imageLists = getImageListByTitle().getImageIds();
-        List<Long> imageLists = ImageListService.getImageListByTitle(thematic).getImageIds();
-        List<String> ids = imageLists.stream().map(imageId -> imageId.toString()).collect(Collectors.toList());
+        List<Long> ids = ImageDataManager.getInstance().getImageIdsFromTitle(thematic);
+
 
         if (ids.size() < totalCards) {
             throw new IllegalStateException("Pas assez de mots disponibles pour remplir la grille !");
@@ -141,22 +163,31 @@ public class GameGrid implements Serializable {
         Collections.shuffle(ids);
 
 
+        //TODO: faire des GameImageCard
+
         // Création des cartes
         for (int i = 0; i < redAgents; i++) {
-            gameCards.add(new GameCard(-1, -1, ids.remove(0), CardType.RED_AGENT));
+            gameImageCards.add(new GameImageCard(-1, -1,ids.remove(0) , CardType.RED_AGENT));
+
         }
         for (int i = 0; i < blueAgents; i++) {
-            gameCards.add(new GameCard(-1, -1, ids.remove(0), CardType.BLUE_AGENT));
-        }
-        gameCards.add(new GameCard(-1, -1, ids.remove(0), CardType.ASSASSIN));
-        for (int i = 0; i < neutrals; i++) {
-            gameCards.add(new GameCard(-1, -1, ids.remove(0), CardType.NEUTRAL));
+            gameImageCards.add(new GameImageCard(-1, -1, ids.remove(0), CardType.BLUE_AGENT));
         }
 
-        Collections.shuffle(gameCards);
+        gameImageCards.add(new GameImageCard(-1, -1, ids.remove(0), CardType.ASSASSIN));
+
+        for (int i = 0; i < neutrals; i++) {
+            gameImageCards.add(new GameImageCard(-1, -1, ids.remove(0), CardType.NEUTRAL));
+        }
+
+        Collections.shuffle(gameImageCards);
+
+
 
 
     }
+
+
 
 
 
@@ -164,7 +195,7 @@ public class GameGrid implements Serializable {
      * Distribue les cartes sur la grille.
      * Remplit chaque cellule de la grille avec une carte à la position spécifiée.
      */
-    private void distributeCards() {
+    private void distributeWordCards() {
         int cardIndex = 0;
         for (int row = 0; row < rows; row++) {
             List<GameCard> rowCards = new ArrayList<>();
@@ -177,6 +208,24 @@ public class GameGrid implements Serializable {
             grid.add(rowCards);
         }
     }
+
+
+    private void distributeImageCards() {
+        int cardIndex = 0;
+        for (int row = 0; row < rows; row++) {
+            List<GameImageCard> rowCards = new ArrayList<>();
+            for (int col = 0; col < cols; col++) {
+                GameImageCard card = gameImageCards.get(cardIndex++);
+                card.setRow(row);
+                card.setCol(col);
+                rowCards.add(card);
+            }
+            imagesGrid.add(rowCards);
+        }
+    }
+
+
+
 
 
     /**
@@ -232,6 +281,10 @@ public class GameGrid implements Serializable {
         return grid;
     }
 
+    public List<List<GameImageCard>> getImagesGrid() {
+        return imagesGrid;
+    }
+
     public int getRows() {
         return rows;
     }
@@ -242,6 +295,10 @@ public class GameGrid implements Serializable {
 
     public GameCard getCell(int row, int col) {
         return grid.get(row).get(col);
+    }
+
+    public GameImageCard getImageCell(int row, int col) {
+        return imagesGrid.get(row).get(col);
     }
 
     /**

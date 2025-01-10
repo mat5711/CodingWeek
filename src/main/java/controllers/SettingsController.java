@@ -3,6 +3,7 @@ package controllers;
 import common.PopupUtil;
 import common.sql.DataManager;
 import common.sql.services.ImageListService;
+import common.sql.services.WordListService;
 import javafx.animation.ScaleTransition;
 import javafx.scene.input.ClipboardContent;
 import javafx.scene.input.DataFormat;
@@ -182,7 +183,7 @@ public class SettingsController {
     private void updateThemesList(){
         themeList.getItems().clear();
         if(wordMode){
-            List<String> themes = getAllWordListsTitles();
+            List<String> themes = WordListService.getAllWordListTitles();
             themeList.getItems().addAll(themes);
         }
         else{

@@ -17,7 +17,7 @@ public class CollectionPickerView implements SubjectObserver {
 
     private DataManager dataManager = DataManager.getInstance();
 
-    private ImageDataManager imageDataManager = ImageDataManager.shared();
+    private ImageDataManager imageDataManager = ImageDataManager.getInstance();
 
     /**
      * Le parent
