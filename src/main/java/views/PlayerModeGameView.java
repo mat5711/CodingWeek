@@ -210,10 +210,10 @@ public class PlayerModeGameView implements SubjectObserver {
                 }
             }
             // mettre à jour joueur actuel
-                System.out.println("tentative update");
+                //System.out.println("tentative update");
             Label currentTurnLabel = (Label) root.lookup("#currentTurn");
             if (currentTurnLabel != null) {
-                System.out.println("updated label : label = " + currentTurnLabel + " currentTurn = " + currentTurnLabel);
+                //System.out.println("updated label : label = " + currentTurnLabel + " currentTurn = " + currentTurnLabel);
                 currentTurnLabel.getStyleClass().removeAll("blue-turn-label", "red-turn-label");
                 Team currentTeam = game.getPlayingTeam();
                 switch (currentTeam.getId()) {
