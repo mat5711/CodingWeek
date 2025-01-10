@@ -135,8 +135,6 @@ public class ImageListEditorController extends CollectionListEditorController {
 
     @FXML
     void onSaveButtonClicked(ActionEvent event) throws SQLException {
-        System.out.println("Title: "+ imageList.getTitle());
-        System.out.println("imageList ids: "+ imageList.getImageIds());
 
         if(titleField.getText() != null) {
             imageList.setTitle(titleField.getText());

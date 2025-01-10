@@ -200,7 +200,6 @@ public class ImageDataManager extends DataManager {
                         id
                 );
             });
-            System.out.println("DKBJQZOEJFOQJZSVNOK");
             notifyObservers();
             return true;
         } catch (Exception e) {
