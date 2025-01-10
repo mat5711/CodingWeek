@@ -256,7 +256,7 @@ public class Game extends Observable implements Serializable {
     }
 
     // je laisse le draw au cas où en mode blitz
-    public record GameOverResult(Team winningTeam, boolean isDraw, String message) {}
+    public record GameOverResult(Team winningTeam, boolean isDraw, String message, boolean isVictory) {}
 
     /**
      * Permet de savoir l'état de fin de la partie selon les règles suivantes :
@@ -279,11 +279,11 @@ public class Game extends Observable implements Serializable {
 
         if (isAssassinPresent && grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen() != null) {
             System.out.println("Game.isGameOver: assassin = " + grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen());
-            return grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen() == 1 ? new GameOverResult(redTeam, false, "L'assassin a eu raison de l'équipe " + blueTeam.getId()) : new GameOverResult(blueTeam, false, "L'assassin a eu raison de l'équipe " + redTeam.getId());
+            return grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen() == 1 ? new GameOverResult(redTeam, false, "L'assassin a eu raison de l'équipe " + blueTeam.getId(), false) : new GameOverResult(blueTeam, false, "L'assassin a eu raison de l'équipe " + redTeam.getId(), false);
         } else if (remainingCardsBlue == 0) {
-            return new GameOverResult(blueTeam, false, "L'équipe " + blueTeam.getId() + " a trouvé tous ses mots !");
+            return new GameOverResult(blueTeam, false, "L'équipe " + blueTeam.getId() + " a trouvé toutes ses cartes !", false);
         } else if (remainingCardsRed == 0) {
-            return new GameOverResult(redTeam, false, "L'équipe " + redTeam.getId() + " a trouvé tous ses mots !");
+            return new GameOverResult(redTeam, false, "L'équipe " + redTeam.getId() + " a trouvé toutes ses cartes !", false);
         }
         //    return 2;
         //} else if (grid.getCardByTeam(2).size() == 0) {
