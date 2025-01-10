@@ -9,6 +9,7 @@ import javafx.application.Platform;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
 import javafx.scene.layout.GridPane;
 import model.*;
 
@@ -199,6 +200,15 @@ public class MasterModeGameView implements SubjectObserver {
             }
             Platform.runLater(() -> {
                 currentTurnLabel.setText("Espion " + game.getPlayingTeam().getColor());
+            });
+        }
+
+        // l'historique des indices
+        ListView<String> hintHistory = (ListView<String>) root.lookup("#hintHistory");
+        if (hintHistory != null) {
+            Platform.runLater(() -> {
+                hintHistory.getItems().clear();
+                hintHistory.getItems().addAll(game.getHintHistory());
             });
         }
 

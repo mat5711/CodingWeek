@@ -3,6 +3,7 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.Menu?>
 <?import javafx.scene.control.MenuBar?>
 <?import javafx.scene.control.MenuItem?>
@@ -98,9 +99,10 @@
    <top>
       <MenuBar BorderPane.alignment="CENTER">
         <menus>
-          <Menu mnemonicParsing="false" text="File">
+          <Menu mnemonicParsing="false" text="Game">
             <items>
-              <MenuItem mnemonicParsing="false" onAction="#saveGameClicked" text="Sauvegarder la partie" />
+              <MenuItem fx:id="saveMenuEntry" mnemonicParsing="false" onAction="#saveGameClicked" text="Sauvegarder la partie" />
+                  <MenuItem mnemonicParsing="false" onAction="#onBackToMenuClicked" text="Revenir au menu principal" />
             </items>
           </Menu>
           <Menu mnemonicParsing="false" text="Help">
@@ -111,4 +113,7 @@
         </menus>
       </MenuBar>
    </top>
+   <right>
+      <ListView fx:id="hintHistory" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
+   </right>
 </BorderPane>

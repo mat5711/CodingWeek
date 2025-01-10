@@ -39,6 +39,10 @@ public class DuoPlayerModeGameController {
     }
 
     @FXML
+    MenuItem saveMenuEntry;
+
+
+    @FXML
     TextField hintToSend;
 
     @FXML
@@ -61,7 +65,8 @@ public class DuoPlayerModeGameController {
 
     @FXML
     public void initialize() {
-        //hourglassImageView.setImage(new Image(getClass().getResource("/assets/sablier.jpg").toString()));
+        // en duo pas de sauvegarde
+        saveMenuEntry.setDisable(true);
 
         DuoGameGrid grid = game.getGrid();
         GridPane gameGridPane = new GridPane();
@@ -405,9 +410,12 @@ public class DuoPlayerModeGameController {
 
         dialog.showAndWait();
 
+    }
 
-
-
+    @FXML
+    public void onBackToMenuClicked() {
+        game.getObservators().clear();
+        mainApp.setSceneContent(views.MainMenuView.create(mainApp));
     }
 
 }
