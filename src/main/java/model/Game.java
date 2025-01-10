@@ -69,6 +69,11 @@ public class Game extends Observable implements Serializable {
      */
     private final boolean wordMode;
 
+    /**
+     *  Historique des indices donnés
+     */
+    private List<String> hintHistory;
+
     public Game(GameParameters parameters) {
         super();
         Team blueTeam = new Team("Blue team", parameters.getBluePlayers(), CardType.BLUE_AGENT);
@@ -77,6 +82,7 @@ public class Game extends Observable implements Serializable {
         this.redTeam = redTeam;
 
         teams = new ArrayList<>(List.of(blueTeam, redTeam));
+        hintHistory = new ArrayList<>();
 
 
 
@@ -211,7 +217,7 @@ public class Game extends Observable implements Serializable {
     public void setCurrentHint(String hint, int count) {
         currentHint = hint;
         currentHintCount = count;
-        notifyObservers();
+        hintHistory.add(0,"Pour l'équipe " + getPlayingTeam().getId() + " : " + hint + " (" + count + ")");
     }
 
     public String getCurrentHint() {
@@ -317,5 +323,9 @@ public class Game extends Observable implements Serializable {
      */
     public final boolean isWordModeOn(){
         return wordMode;
+    }
+
+    public List<String> getHintHistory() {
+        return hintHistory;
     }
 }
