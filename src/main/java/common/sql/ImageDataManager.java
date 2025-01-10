@@ -28,6 +28,21 @@ public class ImageDataManager extends DataManager {
 
     private void initializeImageTables() {
         try {
+            // also create
+            /*
+            CREATE TABLE imagelist (id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT);
+CREATE TABLE imagelist_imageids (id INTEGER PRIMARY KEY AUTOINCREMENT, parent_id INTEGER, value TEXT, FOREIGN KEY(parent_id) REFERENCES imagelist(id));
+             */
+            executeUpdate("CREATE TABLE IF NOT EXISTS imagelist (" +
+                    "id INTEGER PRIMARY KEY AUTOINCREMENT," +
+                    "title TEXT NOT NULL)");
+
+            executeUpdate("CREATE TABLE IF NOT EXISTS imagelist_imageids (" +
+                    "id INTEGER PRIMARY KEY AUTOINCREMENT," +
+                    "parent_id INTEGER," +
+                    "value TEXT," +
+                    "FOREIGN KEY(parent_id) REFERENCES imagelist(id))");
+
             executeUpdate(
                     "CREATE TABLE IF NOT EXISTS images (" +
                             "id INTEGER PRIMARY KEY AUTOINCREMENT," +
