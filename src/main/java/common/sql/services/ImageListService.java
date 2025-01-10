@@ -1,5 +1,6 @@
 package common.sql.services;
 
+import common.sql.DataManager;
 import common.sql.ImageDataManager;
 import model.ImageList;
 import java.sql.SQLException;
@@ -13,11 +14,11 @@ import java.util.List;
  * Utilise le gestionnaire de données {@link ImageDataManager} pour interagir avec la base de données.
  */
 public class ImageListService {
-    private static ImageDataManager imageManager = ImageDataManager.getInstance();
+    private static DataManager imageManager = DataManager.getInstance();
 
 
     public ImageListService() {
-        imageManager = ImageDataManager.getInstance();
+        imageManager = DataManager.getInstance();
     }
 
     /**

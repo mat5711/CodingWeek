@@ -2,6 +2,7 @@ package model;
 
 
 
+import common.sql.DataManager;
 import common.sql.ImageDataManager;
 import common.sql.StoredImage;
 import javafx.scene.image.Image;
@@ -103,7 +104,7 @@ public class GameImageCard implements Serializable {
         //Image image = new Image(getClass().getResource(word.substring(18)).toExternalForm());
 
         try {
-            StoredImage storedImage = ImageDataManager.getInstance().getImage(imageId);
+            StoredImage storedImage = DataManager.getInstance().getImage(imageId);
 
             if(storedImage != null) {
                 ByteArrayInputStream bis = new ByteArrayInputStream(storedImage.getData());

@@ -77,7 +77,7 @@ public abstract class CollectionListEditorController {
                     return true;
                 }
             }
-            List<ImageList> imageLists = ImageDataManager.getInstance().getAllImageLists();
+            List<ImageList> imageLists = DataManager.getInstance().getAllImageLists();
             for(ImageList imageList : imageLists){
                 if(imageList.getTitle().equals(titleField.getText())){
                     return true;

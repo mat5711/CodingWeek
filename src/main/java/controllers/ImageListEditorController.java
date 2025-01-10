@@ -82,7 +82,7 @@ public class ImageListEditorController extends CollectionListEditorController {
             //List<Long> ids = ImageDataManager.getInstance().getAllImageIds();
 
             //TODO <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3
-            List<Long> ids = ImageDataManager.getInstance().getImageIdsFromTitle(imageList.getTitle()); //TODO  <3
+            List<Long> ids = DataManager.getInstance().getImageIdsFromTitle(imageList.getTitle()); //TODO  <3
             //TODO <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3
 
             System.out.println("initialize ids" + ids);
@@ -103,7 +103,7 @@ public class ImageListEditorController extends CollectionListEditorController {
 
 
                 if (true) {
-                    StoredImage storedImage = ImageDataManager.getInstance().getImage(id);
+                    StoredImage storedImage = DataManager.getInstance().getImage(id);
                     if (storedImage != null) {
                         ByteArrayInputStream bis = new ByteArrayInputStream(storedImage.getData());
                         Image image = new Image(bis);
@@ -155,7 +155,7 @@ public class ImageListEditorController extends CollectionListEditorController {
                 System.out.println("Ids before merge: " + currentIds);
 
                 System.out.println("<3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3");
-                List<Long> oldsIds = ImageDataManager.getInstance().getImageIdsFromTitle(imageList.getTitle());
+                List<Long> oldsIds = DataManager.getInstance().getImageIdsFromTitle(imageList.getTitle());
                 System.out.println("<3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3");
 
 
@@ -175,7 +175,7 @@ public class ImageListEditorController extends CollectionListEditorController {
 
 
                 try {
-                    ImageDataManager.getInstance().save(imageList);
+                    DataManager.getInstance().save(imageList);
                     showSuccessAlert("Sauvegarde réussie", "La liste d'images a été sauvegardée avec succès.");
                 } catch (Exception e) {
                     e.printStackTrace();
@@ -198,7 +198,7 @@ public class ImageListEditorController extends CollectionListEditorController {
         System.out.println("URL: " + selectedTextField.getImage());
         System.out.println("ID: " + imageViewToId.get(selectedTextField));
         try{
-            ImageDataManager.getInstance().deleteImage(imageViewToId.get(selectedTextField));
+            DataManager.getInstance().deleteImage(imageViewToId.get(selectedTextField));
         } catch (SQLException e) {
             System.out.println("SQLException: " + e.getMessage());
         }
@@ -239,10 +239,10 @@ public class ImageListEditorController extends CollectionListEditorController {
         if (selectedFile != null) {
             try {
                 Path path = selectedFile.toPath();
-                Long id = ImageDataManager.getInstance().saveImage(path);
+                Long id = DataManager.getInstance().saveImage(path);
 
                 // Ajouter la nouvelle image à la vue
-                StoredImage storedImage = ImageDataManager.getInstance().getImage(id);
+                StoredImage storedImage = DataManager.getInstance().getImage(id);
                 ByteArrayInputStream bis = new ByteArrayInputStream(storedImage.getData());
                 Image image = new Image(bis);
                 ImageView imageView = new ImageView(image);
