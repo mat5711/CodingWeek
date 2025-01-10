@@ -295,6 +295,7 @@ public class GameGrid implements Serializable {
 
     public GameCard getCell(int row, int col) {
         return grid.get(row).get(col);
+
     }
 
     public GameImageCard getImageCell(int row, int col) {

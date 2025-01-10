@@ -1,0 +1,76 @@
+package model;
+
+public abstract class AbstrGameCard {
+    private int row;
+    private int col;
+    private CardType cardType;
+    private Integer isChosen; // null si non choisie, sinon le numéro de l'équipe qui l'a choisie
+
+
+    public AbstrGameCard(int row, int col, CardType cardType) {
+        this.row = row;
+        this.col = col;
+        this.cardType = cardType;
+        this.isChosen = null;
+
+    }
+
+    public CardType getCardType() {
+        return cardType;
+    }
+
+    public void setCardType(CardType cardType) {
+        this.cardType = cardType;
+    }
+
+    public Integer getIsChosen() {
+        return isChosen;
+    }
+
+    public void setIsChosen(Integer isChosen) {
+        this.isChosen = isChosen;
+    }
+
+    /**
+     * Lorsqu'une équipe clique sur une carte et est validée, la carte est alors "chosen"
+     * Il faut aussi renvoyer l'information : est-elle de la bonne équipe, ou bien est-ce l'assassin ?
+     * - Assassin : -1
+     * - Bonne équipe : 1 ou 2
+     * - Mauvaise équipe : null
+     *
+     * @param playingTeam l'équipe courante. Permet de savoir si la carte est de la bonne couleur
+     */
+    public Integer verify(Team playingTeam) {
+
+
+
+        if (isChosen == null) {
+            isChosen = playingTeam.getId();
+        }
+        if (cardType == CardType.ASSASSIN) {
+            return -1;
+        } else if (cardType == CardType.BLUE_AGENT && playingTeam.getTeamColor() == CardType.BLUE_AGENT) {
+            return 1;
+        } else if (cardType == CardType.RED_AGENT && playingTeam.getTeamColor() == CardType.RED_AGENT) {
+            return 2;
+        } else {
+            return null;
+        }
+    }
+
+    public int getRow() {
+        return row;
+    }
+
+    public void setRow(int row) {
+        this.row = row;
+    }
+
+    public int getCol() {
+        return col;
+    }
+
+    public void setCol(int col) {
+        this.col = col;
+    }
+}
