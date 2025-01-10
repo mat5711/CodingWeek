@@ -117,7 +117,7 @@ public class DuoPlayerModeGameView implements SubjectObserver {
 
 
                     // fit the text size so that it is not wrapped
-                    currentTurnLabel.setStyle("-fx-font-size: " + (currentTurnLabel.getWidth() / currentTurnLabel.getText().length()) + "px;");
+                    //currentTurnLabel.setStyle("-fx-font-size: " + (currentTurnLabel.getWidth() / currentTurnLabel.getText().length()) + "px;");
                 });
             }
 
@@ -127,7 +127,7 @@ public class DuoPlayerModeGameView implements SubjectObserver {
                 Platform.runLater(() -> {
                     remainingTurnsLabel.setText(game.getRemainingTurns() + "");
                     // fit the text size so that it is not wrapped
-                    remainingTurnsLabel.setStyle("-fx-font-size: " + (remainingTurnsLabel.getWidth() / remainingTurnsLabel.getText().length()) + "px;");
+                    //remainingTurnsLabel.setStyle("-fx-font-size: " + (remainingTurnsLabel.getWidth() / remainingTurnsLabel.getText().length()) + "px;");
                 });
             }
         }

@@ -131,7 +131,6 @@ public class DuoGame extends Observable implements Serializable {
                 if (secondCardType == CardType.ASSASSIN) {
                     res = -1;
                 } else if (secondCardType == CardType.NEUTRAL) {
-                    remainingTurns--;
                     // switchPlayer(); sera géré ailleurs
                     res = 0;
                 } else {
@@ -142,7 +141,6 @@ public class DuoGame extends Observable implements Serializable {
                 if (firstCardType == CardType.ASSASSIN) {
                     res = -1;
                 } else if (firstCardType == CardType.NEUTRAL) {
-                    remainingTurns--;
                     //switchPlayer();
                     res = 0;
                 } else {
@@ -181,6 +179,7 @@ public class DuoGame extends Observable implements Serializable {
      * @return
      */
     public List<List<CardType>> getActiveKey() {
+        System.out.println("getActiveKey -> playingPlayer = " + playingPlayer + " number : " + getNumberPlayingPlayer());
         return playingPlayer == firstPlayer ? grid.getFirstKey() : grid.getSecondKey();
     }
 
@@ -195,6 +194,7 @@ public class DuoGame extends Observable implements Serializable {
         System.out.println("sendCurrentHint");
         System.out.println("hint = " + hint + ", count = " + count);
         isFirstTurn = false;
+        remainingTurns--;
         if (getNumberPlayingPlayer() == 1) {
             aiStrategy.setJustReceivedHint(true);
             aiStrategy.setReceivedHint(hint, count);
