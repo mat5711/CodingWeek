@@ -31,16 +31,6 @@ public class MainApp extends Application {
             e.printStackTrace();
         }
 
-        try {
-            String musicPath = getClass().getResource("/song/breitsong.mp3").toExternalForm();
-            Media media = new Media(musicPath);
-            mediaPlayer = new MediaPlayer(media);
-            mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
-            //mediaPlayer.play();
-        } catch (Exception e) {
-            e.printStackTrace();
-            System.err.println("Erreur lors du chargement ou de la lecture de la musique." + e.getMessage());
-        }
 
 
 
