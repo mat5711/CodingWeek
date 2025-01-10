@@ -825,3 +825,11 @@ Menu collection picker
 .green-turn-label {
     -fx-text-fill: #9bf929;
 }
+
+#currentTurn {
+    -fx-font-family: "Codename Coder Free 4F";
+    /**
+    fit in width
+     */
+    -fx-fit-to-width: true;
+}

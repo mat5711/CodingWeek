@@ -295,17 +295,24 @@ public class DuoGameGrid implements Serializable {
         return res;
     }
 
-    public List<String> getGreenStringsByNumber(int i) {
+    /**
+     * Fonction utile pour l'IA qui permet de sélectionner les mots qu'elle doit utiliser pour générer des indices
+     * @param i
+     * @return
+     */
+    public List<String> getGreenStringsByNumberNotRevealed(int i) {
         List<String> res = new ArrayList<>();
         for (int row = 0; row < rows; row++) {
             for (int col = 0; col < cols; col++) {
-                if (i == 1) {
-                    if (firstKey.get(row).get(col) == CardType.DUO_GREEN) {
-                        res.add(grid.get(row).get(col).getWord());
-                    }
-                } else {
-                    if (secondKey.get(row).get(col) == CardType.DUO_GREEN) {
-                        res.add(grid.get(row).get(col).getWord());
+                if (grid.get(row).get(col).getIsChosen() == null || grid.get(row).get(col).getIsChosen() < 0) {
+                    if (i == 1) {
+                        if (firstKey.get(row).get(col) == CardType.DUO_GREEN) {
+                            res.add(grid.get(row).get(col).getWord());
+                        }
+                    } else {
+                        if (secondKey.get(row).get(col) == CardType.DUO_GREEN) {
+                            res.add(grid.get(row).get(col).getWord());
+                        }
                     }
                 }
             }

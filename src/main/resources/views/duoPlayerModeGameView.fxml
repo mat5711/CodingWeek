@@ -30,9 +30,9 @@
             <VBox alignment="CENTER" prefWidth="145.0">
                <children>
                   <Label text="Tour de" />
-                  <Label fx:id="currentTurn">
+                  <Label fx:id="currentTurn" >
                      <font>
-                        <Font size="50.0" />
+                        <Font size="20.0" />
                      </font>
                   </Label>
                </children>
@@ -48,7 +48,7 @@
          <items>
             <Button mnemonicParsing="false" onAction="#onDisplayKeyClicked" text="Afficher la clé" />
             <TextField fx:id="hintToSend" promptText="Entrer l'indice ici" />
-            <ComboBox fx:id="amountOfWords" prefWidth="150.0" />
+            <ComboBox fx:id="countToSend" prefWidth="150.0" />
             <Button mnemonicParsing="false" onAction="#onHintSend" text="&gt;" />
          </items>
       </ToolBar>
