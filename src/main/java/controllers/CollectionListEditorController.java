@@ -1,5 +1,7 @@
 package controllers;
 
+import common.sql.DataManager;
+import common.sql.ImageDataManager;
 import gameInterface.MainApp;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -7,9 +9,12 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
+import model.ImageList;
+import model.WordList;
 import views.CollectionPickerView;
 
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Classe abstraite permettant de gérer les controllers pour la partie gestion d'une collection
@@ -62,6 +67,24 @@ public abstract class CollectionListEditorController {
     void onBackButtonClicked(ActionEvent event) {
         CollectionPickerView collectionPickerView = new CollectionPickerView(mainApp);
         mainApp.setSceneContent(collectionPickerView.create());
+    }
+
+    protected boolean alreadyContainThisTitle(){
+        if(justCreated){
+            List<WordList> wordlists = DataManager.getInstance().getWordLists();
+            for(WordList wordList : wordlists){
+                if(wordList.getTitle().equals(titleField.getText())){
+                    return true;
+                }
+            }
+            List<ImageList> imageLists = ImageDataManager.getInstance().getAllImageLists();
+            for(ImageList imageList : imageLists){
+                if(imageList.getTitle().equals(titleField.getText())){
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     /**

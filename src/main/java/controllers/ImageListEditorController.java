@@ -134,18 +134,6 @@ public class ImageListEditorController extends CollectionListEditorController {
         }
     }
 
-    private boolean alreadyContainThisTitle(){
-        if(justCreated){
-            List<WordList> wordlists = DataManager.getInstance().getWordLists();
-            for(WordList wordList : wordlists){
-                if(wordList.getTitle().equals(titleField.getText())){
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
     @FXML
     void onSaveButtonClicked(ActionEvent event) throws SQLException {
         if(alreadyContainThisTitle()){
