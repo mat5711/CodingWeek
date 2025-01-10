@@ -138,7 +138,7 @@ public class Game extends Observable implements Serializable {
         }
 
         // renvoie null (carte mal choisie) si la carte est mal choisie ET que ce n'est pas un neutral
-        Integer verify = card.verify(playingTeam) == null && card.getCardType() != CardType.NEUTRAL ? null : playingTeam.getId();
+        Integer verify = card.verify(playingTeam) == null  ? null : playingTeam.getId();
         notifyObservers();
         return verify;
     }
