@@ -81,7 +81,7 @@
       </VBox>
    </left>
    <center>
-      <AnchorPane fx:id="mainPane" BorderPane.alignment="CENTER" />
+      <AnchorPane fx:id="mainPane" prefHeight="335.0" prefWidth="359.0" BorderPane.alignment="CENTER" />
    </center>
    <bottom>
       <ToolBar BorderPane.alignment="CENTER">
