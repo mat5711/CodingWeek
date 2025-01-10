@@ -871,3 +871,11 @@ Menu collection picker
     -fx-background-color: rgba(0, 0, 0, 0.2);
 
 }
+
+.list-view{
+    -fx-font-family: "Codename Coder Free 4F";
+}
+
+.button{
+    -fx-font-family: "Codename Coder Free 4F";
+}
