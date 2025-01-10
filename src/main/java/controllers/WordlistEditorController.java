@@ -64,6 +64,7 @@ public class WordlistEditorController extends CollectionListEditorController{
             showAlertInvalidTitle();
         }
         else{
+            justCreated = false;
             wordList.setTitle(titleField.getText());
             ArrayList<String> words = new ArrayList<>();
             for(TextField textField : wordListListView.getItems()) {

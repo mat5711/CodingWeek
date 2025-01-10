@@ -85,7 +85,7 @@ public class ImageListEditorController extends CollectionListEditorController {
             List<Long> ids = ImageDataManager.getInstance().getImageIdsFromTitle(imageList.getTitle()); //TODO  <3
             //TODO <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3
 
-
+            System.out.println("initialize ids" + ids);
 
 
 
@@ -115,7 +115,7 @@ public class ImageListEditorController extends CollectionListEditorController {
 
 
                         listContainer.getItems().add(imageView);
-                        //imageViewToId.put(imageView, id);
+                        imageViewToId.put(imageView, id);
                     } else {
                         System.out.println("IMAGE NOT FOUND");
                     }
@@ -140,6 +140,7 @@ public class ImageListEditorController extends CollectionListEditorController {
             showAlertInvalidTitle();
         }
         else{
+            justCreated = false;
             if(titleField.getText() != null) {
                 imageList.setTitle(titleField.getText());
 
@@ -151,7 +152,6 @@ public class ImageListEditorController extends CollectionListEditorController {
                         currentIds.add(id);
                     }
                 }
-
                 System.out.println("Ids before merge: " + currentIds);
 
                 System.out.println("<3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3");
@@ -195,6 +195,13 @@ public class ImageListEditorController extends CollectionListEditorController {
     @FXML
     void onRemoveButtonClicked(ActionEvent event) {
         ImageView selectedTextField = listContainer.getSelectionModel().getSelectedItem();
+        System.out.println("URL: " + selectedTextField.getImage());
+        System.out.println("ID: " + imageViewToId.get(selectedTextField));
+        try{
+            ImageDataManager.getInstance().deleteImage(imageViewToId.get(selectedTextField));
+        } catch (SQLException e) {
+            System.out.println("SQLException: " + e.getMessage());
+        }
         listContainer.getItems().remove(selectedTextField);
         amountOfItemsLabel.setText(listContainer.getItems().size() + " words");
     }
