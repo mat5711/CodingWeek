@@ -40,6 +40,7 @@ public class CollectionPickerView implements SubjectObserver {
             wordNamesListView.getItems().add("<Mots> "+wordList.getTitle());
         }
         for(ImageList imageList : imageDataManager.getAllImageLists()){
+            System.out.println("ImageList: "+imageList.getTitle());
             imageNamesListView.getItems().add("<Images> "+imageList.getTitle());
         }
     }
