@@ -1,5 +1,7 @@
 package controllers;
 
+import common.PopupUtil;
+import common.WordChecker;
 import common.sql.DataManager;
 import common.sql.ImageDataManager;
 import gameInterface.MainApp;
@@ -57,6 +59,31 @@ public class WordlistEditorController extends CollectionListEditorController{
         amountOfItemsLabel.setText(wordListListView.getItems().size() + " words");
     }
 
+    /**
+     * Vérifie la validité des mots dans la wordlists
+     * @return Vrai si tous les mots de la wordlists sont corrects, faux sinon
+     */
+    private boolean checkWordsValidity() {
+        ArrayList<String> invalidWords = new ArrayList<>();
+        for (TextField textField : wordListListView.getItems()) {
+            if (!WordChecker.isValidWord(textField.getText())) {
+                invalidWords.add(textField.getText());
+            }
+        }
+        if (!invalidWords.isEmpty()) {
+            StringBuilder builder = new StringBuilder();
+            builder.append("Sauvegarde impossible car les mots suivants sont incorrects: \n");
+            for (String word : invalidWords) {
+                builder.append("-" + word + "\n");
+            }
+            PopupUtil.basicInformation(builder.toString());
+            return false;
+        }
+        else{
+            return true;
+        }
+    }
+
     @FXML
     void onSaveButtonClicked(ActionEvent event) {
         String title = titleField.getText();
@@ -64,14 +91,16 @@ public class WordlistEditorController extends CollectionListEditorController{
             showAlertInvalidTitle();
         }
         else{
-            justCreated = false;
-            wordList.setTitle(titleField.getText());
-            ArrayList<String> words = new ArrayList<>();
-            for(TextField textField : wordListListView.getItems()) {
-                words.add(textField.getText());
+            if(checkWordsValidity()){
+                justCreated = false;
+                wordList.setTitle(titleField.getText());
+                ArrayList<String> words = new ArrayList<>();
+                for(TextField textField : wordListListView.getItems()) {
+                    words.add(textField.getText());
+                }
+                wordList.setWords(words);
+                DataManager.getInstance().save(wordList);
             }
-            wordList.setWords(words);
-            DataManager.getInstance().save(wordList);
         }
     }
 

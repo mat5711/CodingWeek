@@ -22,7 +22,7 @@ public class WordChecker {
         }
 
         // Expression régulière pour vérifier les caractères autorisés
-        String regex = "^[a-zA-ZÀ-ÖØ-öø-ÿ]+$";
+        String regex = "^[a-zA-ZÀ-ÖØ-öø-ÿœŒ]+$";
         Pattern pattern = Pattern.compile(regex);
 
         return pattern.matcher(input).matches();

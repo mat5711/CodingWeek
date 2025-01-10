@@ -63,4 +63,9 @@ class WordCheckerTest {
         assertFalse(WordChecker.isValidWord("123"), "Should reject only numbers");
     }
 
+    @Test
+    void testEdgeCases2(){
+        assertTrue(WordChecker.isValidWord("œuvre"));
+    }
+
 }
