@@ -193,6 +193,8 @@ public class DataManager extends Observable {
         }
     }
 
+
+
     /**
      * Récupère un objet de la base de données par son identifiant.
      * @param cls La classe du modèle de données.
