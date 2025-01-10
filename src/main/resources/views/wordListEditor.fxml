@@ -19,19 +19,19 @@
                     <items>
                         <AnchorPane styleClass="left-pane-collection-picker">
                             <children>
-                        <VBox prefHeight="563.0" prefWidth="407.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-                           <children>
-                              <TextField fx:id="titleField" prefHeight="42.0" prefWidth="407.0" styleClass="titleTextField" />
-                                      <ListView fx:id="collectionListListView" prefHeight="447.0" prefWidth="407.0" styleClass="list-view-collection-picker" />
-                              <ButtonBar prefHeight="40.0" prefWidth="200.0">
-                                <buttons>
-                                  <Button mnemonicParsing="false" onAction="#onAddButtonClicked" text="+" />
-                                    <Button mnemonicParsing="false" onAction="#onRemoveButtonClicked" text="-" />
-                                </buttons>
-                              </ButtonBar>
-                              <Label fx:id="amountOfItemsLabel" styleClass="titleTextField" text="nb" />
-                           </children>
-                        </VBox>
+                                <VBox prefHeight="563.0" prefWidth="407.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                    <children>
+                                        <TextField fx:id="titleField" prefHeight="42.0" prefWidth="407.0" styleClass="titleTextField" />
+                                        <ListView fx:id="wordListListView" prefHeight="447.0" prefWidth="407.0" styleClass="list-view-collection-picker" />
+                                        <ButtonBar prefHeight="40.0" prefWidth="200.0">
+                                            <buttons>
+                                                <Button mnemonicParsing="false" onAction="#onAddButtonClicked" text="+" />
+                                                <Button mnemonicParsing="false" onAction="#onRemoveButtonClicked" text="-" />
+                                            </buttons>
+                                        </ButtonBar>
+                                        <Label fx:id="amountOfItemsLabel" styleClass="titleTextField" text="nb" />
+                                    </children>
+                                </VBox>
                             </children>
                         </AnchorPane>
                         <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0" styleClass="right-pane-collection-picker">

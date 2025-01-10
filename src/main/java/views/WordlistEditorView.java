@@ -28,7 +28,7 @@ public class WordlistEditorView implements SubjectObserver {
      */
     public WordlistEditorView(MainApp mainApp){
         WordList wl = new WordList();
-        root = SceneLoader.loadFXML("collectionListEditor.fxml", new WordlistEditorController(mainApp, wl, true));
+        root = SceneLoader.loadFXML("wordListEditor.fxml", new WordlistEditorController(mainApp, wl, true));
     }
 
     /**
@@ -37,7 +37,7 @@ public class WordlistEditorView implements SubjectObserver {
      */
     public WordlistEditorView(MainApp mainApp, WordList wordlist){
         this.wordList = wordlist;
-        this.root = SceneLoader.loadFXML("collectionListEditor.fxml", new WordlistEditorController(mainApp, wordList, false));
+        this.root = SceneLoader.loadFXML("wordListEditor.fxml", new WordlistEditorController(mainApp, wordList, false));
     }
 
     public void update() {
