@@ -9,6 +9,7 @@ import javafx.application.Platform;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.layout.GridPane;
 import model.*;
@@ -235,6 +236,32 @@ public class MasterModeGameView implements SubjectObserver {
         // l'historique des indices
         ListView<String> hintHistory = (ListView<String>) root.lookup("#hintHistory");
         if (hintHistory != null) {
+
+            // 1) Définir la cell factory pour l'alternance de couleur
+            hintHistory.setCellFactory(param -> new ListCell<String>() {
+                @Override
+                protected void updateItem(String item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        setText(null);
+                        setStyle("");
+                    } else {
+                        setText(item);
+
+                        // Exemple : deux nuances dans les tons beiges
+                        int index = getIndex();
+                        if (index % 2 == 0) {
+                            // Ligne paire
+                            setStyle("-fx-background-color: #F7E0C4; -fx-text-fill: #000000;");
+                        } else {
+                            // Ligne impaire
+                            setStyle("-fx-background-color: #F4D8B5; -fx-text-fill: #595958;");
+                        }
+                    }
+                }
+            });
+
+            // 2) Ajouter (ou rafraîchir) les items
             Platform.runLater(() -> {
                 hintHistory.getItems().clear();
                 hintHistory.getItems().addAll(game.getHintHistory());
