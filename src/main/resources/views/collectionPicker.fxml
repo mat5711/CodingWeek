@@ -13,27 +13,27 @@
     <center>
         <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="565.0" prefWidth="1001.0">
             <children>
-                <SplitPane dividerPositions="0.4105351170568562" prefHeight="500.0" prefWidth="800.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" styleClass="split-pane-collection-picker">
+                <SplitPane dividerPositions="0.33783783783783783, 0.6911911911911912" prefHeight="500.0" prefWidth="800.0" styleClass="split-pane-collection-picker" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                     <items>
-                        <AnchorPane prefHeight="600.0" prefWidth="1000.0" styleClass="left-pane-collection-picker">
+                        <AnchorPane prefHeight="563.0" prefWidth="304.0" styleClass="left-pane-collection-picker">
                             <children>
-                                <ListView fx:id="wordNamesListView" prefHeight="398.0" prefWidth="169.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" styleClass="list-view-collection-picker"/>
+                                <ListView fx:id="wordNamesListView" prefHeight="563.0" prefWidth="363.0" styleClass="list-view-collection-picker" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
                             </children>
                         </AnchorPane>
                         <AnchorPane prefHeight="600.0" prefWidth="1000.0" styleClass="left-pane-collection-picker">
                             <children>
-                                <ListView fx:id="imageNamesListView" prefHeight="398.0" prefWidth="169.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" styleClass="list-view-collection-picker"/>
+                                <ListView fx:id="imageNamesListView" layoutX="-67.0" prefHeight="563.0" prefWidth="149.0" styleClass="list-view-collection-picker" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
                             </children>
                         </AnchorPane>
                         <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="100.0" styleClass="right-pane-collection-picker">
                             <children>
-                                <VBox alignment="TOP_CENTER" prefHeight="398.0" prefWidth="349.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" styleClass="vbox-collection-picker">
+                                <VBox alignment="TOP_CENTER" layoutX="55.0" prefHeight="563.0" prefWidth="441.0" styleClass="vbox-collection-picker" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                                     <children>
-                                        <Label text="Options" styleClass="label-options"/>
-                                        <Button mnemonicParsing="false" onAction="#onNewWordListClicked" text="Nouvelle liste de mots" styleClass="button-new-word-list"/>
-                                        <Button mnemonicParsing="false" onAction="#onNewImageListClicked" text="Nouvelle liste d'images" styleClass="button-new-image-list"/>
-                                        <Button disable="false" mnemonicParsing="false" onAction="#onDeleteListClicked" text="Supprimer liste sélectionnée" styleClass="button-delete-list"/>
-                                        <Button disable="false" mnemonicParsing="false" onAction="#onEditListClicked" text="Editer liste sélectionnée" styleClass="button-edit-list"/>
+                                        <Label styleClass="label-options" text="Options" />
+                                        <Button mnemonicParsing="false" onAction="#onNewWordListClicked" styleClass="button-new-word-list" text="Nouvelle liste de mots" />
+                                        <Button mnemonicParsing="false" onAction="#onNewImageListClicked" styleClass="button-new-image-list" text="Nouvelle liste d'images" />
+                                        <Button disable="false" mnemonicParsing="false" onAction="#onDeleteListClicked" styleClass="button-delete-list" text="Supprimer liste sélectionnée" />
+                                        <Button disable="false" mnemonicParsing="false" onAction="#onEditListClicked" styleClass="button-edit-list" text="Editer liste sélectionnée" />
                                     </children>
                                 </VBox>
                             </children>
@@ -44,10 +44,10 @@
         </AnchorPane>
     </center>
     <top>
-        <ToolBar prefHeight="30.0" prefWidth="421.0" BorderPane.alignment="CENTER" styleClass="toolbar-collection-picker">
+        <ToolBar prefHeight="30.0" prefWidth="421.0" styleClass="toolbar-collection-picker" BorderPane.alignment="CENTER">
             <items>
-                <Button mnemonicParsing="false" onAction="#onPreviousPage" text="&lt;" styleClass="button-previous-page"/>
-                <Button mnemonicParsing="false" onAction="#onExit" text="Quitter" styleClass="button-exit"/>
+                <Button mnemonicParsing="false" onAction="#onPreviousPage" styleClass="button-previous-page" text="&lt;" />
+                <Button mnemonicParsing="false" onAction="#onExit" styleClass="button-exit" text="Quitter" />
             </items>
         </ToolBar>
     </top>
