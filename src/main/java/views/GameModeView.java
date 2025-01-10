@@ -10,7 +10,7 @@ public class GameModeView implements SubjectObserver {
 
 
     public void update() {
-        System.out.println("GameModeView.update");
+        //System.out.println("GameModeView.update");
     }
 
     public static Parent create(MainApp mainApp) {

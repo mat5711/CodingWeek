@@ -9,7 +9,7 @@ import javafx.scene.Parent;
 public class MainMenuView implements SubjectObserver {
 
     public void update() {
-        System.out.println("MainMenuView.update");
+        //System.out.println("MainMenuView.update");
     }
 
     public static Parent create(MainApp mainApp) {

@@ -18,6 +18,9 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 import model.GameCard;
+import model.GameImageCard;
+
+import java.sql.SQLException;
 
 public class ImageCardController {
 
@@ -34,28 +37,19 @@ public class ImageCardController {
     private final Duration animationDuration = Duration.millis(150);
 
     // Méthode pour mettre à jour le texte de la carte
-    public void setCardImage(GameCard gameCard) {
-        Image image = gameCard.createImage();
-        System.out.println(image.getUrl());
-        Platform.runLater(() -> guessCard.setImage(image));
+    public void setCardImage(GameImageCard gameImageCard) {
+        Platform.runLater(() -> {
+            Image image = null;
+            try {
+                image = gameImageCard.createImage();
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
 
-        Stage popupStage = new Stage();
-        popupStage.initModality(Modality.APPLICATION_MODAL);
-        popupStage.setTitle("Image Popup");
+            //System.out.println(image);
+            guessCard.setImage(image);
+        });
 
-        // Affichage de l'image
-        ImageView imageView = new ImageView(image);
-        imageView.setPreserveRatio(true);
-        imageView.setFitWidth(300); // Taille maximale en largeur
-
-        // Layout du popup
-        VBox popupLayout = new VBox(10, imageView);
-        popupLayout.setStyle("-fx-padding: 20px; -fx-alignment: center;");
-
-        Scene popupScene = new Scene(popupLayout, 350, 350); // Taille du popup
-        popupStage.setScene(popupScene);
-        popupStage.show();
-        //imageView.setImage(new Image("image/codeNames.png"));
     }
 
 

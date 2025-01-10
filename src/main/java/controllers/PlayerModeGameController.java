@@ -9,6 +9,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.geometry.HPos;
 import javafx.geometry.VPos;
 import javafx.scene.Node;
+import javafx.scene.control.MenuItem;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
@@ -44,10 +45,16 @@ public class PlayerModeGameController {
     ImageView hourglassImageView;
 
     @FXML
+    MenuItem saveMenuEntry;
+
+    @FXML
     AnchorPane mainPane;
+
 
     @FXML
     public void initialize() {
+        // si il y a un sablier, on ne peut pas sauvegarder
+        saveMenuEntry.setDisable(game.getParameters().getReflexionTimeIntPlayer() != null || game.getParameters().getReflexionTimeIntSpy() != null);
         //hourglassImageView.setImage(new Image(getClass().getResource("/assets/sablier.jpg").toString()));
 
         GameGrid grid = game.getGrid();
@@ -55,19 +62,19 @@ public class PlayerModeGameController {
         gameGridPane.setId("gameGridPane");
 
 // Ratio hauteur/largeur souhaité pour les cartes
-        final double CARD_RATIO = 0.75; // height = width * 1.5
+        final double CARD_RATIO = 0.75; // par ex. height = width * 0.75
 
 // Listener pour le redimensionnement
         ChangeListener<Number> sizeListener = (obs, oldVal, newVal) -> {
             Platform.runLater(() -> {
-                double availableWidth = mainPane.getWidth() - (gameGridPane.getPadding().getLeft() + gameGridPane.getPadding().getRight());
-                double availableHeight = mainPane.getHeight() - (gameGridPane.getPadding().getTop() + gameGridPane.getPadding().getBottom());
+                double availableWidth = mainPane.getWidth()
+                        - (gameGridPane.getPadding().getLeft() + gameGridPane.getPadding().getRight());
+                double availableHeight = mainPane.getHeight()
+                        - (gameGridPane.getPadding().getTop() + gameGridPane.getPadding().getBottom());
 
-                // Soustraire l'espace pour les gaps
                 availableWidth -= gameGridPane.getHgap() * (grid.getCols() - 1);
                 availableHeight -= gameGridPane.getVgap() * (grid.getRows() - 1);
 
-                // Calculer la taille optimale des cartes
                 double cardWidth = Math.min(
                         availableWidth / grid.getCols(),
                         availableHeight / (grid.getRows() * CARD_RATIO)
@@ -82,12 +89,34 @@ public class PlayerModeGameController {
                         card.setPrefHeight(cardHeight);
                         card.setMaxWidth(cardWidth);
                         card.setMaxHeight(cardHeight);
-                        card.setMinWidth(0);  // Permettre la réduction
-                        card.setMinHeight(0); // Permettre la réduction
+                        card.setMinWidth(0);
+                        card.setMinHeight(0);
+
+
+                        if (!card.getChildren().isEmpty() && card.getChildren().get(0) instanceof ImageView) {
+                            ImageView imgView = (ImageView) card.getChildren().get(0);
+
+                            // Préserver le ratio de l'image pour ne pas la déformer
+                            imgView.setPreserveRatio(true);
+
+
+                            imgView.fitWidthProperty().bind(card.widthProperty());
+
+                            // Pour être sûr que l'ImageView occupe toute la place disponible
+                            AnchorPane.setTopAnchor(imgView, 0.0);
+                            AnchorPane.setBottomAnchor(imgView, 0.0);
+                            AnchorPane.setLeftAnchor(imgView, 0.0);
+                            AnchorPane.setRightAnchor(imgView, 0.0);
+
+                        }
                     }
                 }
             });
         };
+
+        mainPane.widthProperty().addListener(sizeListener);
+        mainPane.heightProperty().addListener(sizeListener);
+
 
 // Configurer le GridPane
         for (int i = 0; i < grid.getCols(); i++) {
@@ -169,7 +198,7 @@ public class PlayerModeGameController {
                     FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/imageCardStyle.fxml"));
                     AnchorPane cardRoot = loader.load();
                     ImageCardController imageCardController = loader.getController();
-                    imageCardController.setCardImage(grid.getCell(i, j));
+                    imageCardController.setCardImage(grid.getImageCell(i, j));
 
                     GridPane.setHalignment(cardRoot, HPos.CENTER);
                     GridPane.setValignment(cardRoot, VPos.CENTER);
@@ -194,7 +223,7 @@ public class PlayerModeGameController {
 
     @FXML
     public void onEndTurnClicked() {
-        System.out.println("PlayerModeGameController.onEndTurnClicked");
+       // System.out.println("PlayerModeGameController.onEndTurnClicked");
         Hourglass currentHourglass = game.getHourglass();
         if (currentHourglass != null) {
             currentHourglass.pause();
@@ -207,7 +236,7 @@ public class PlayerModeGameController {
                 if (game.isGameOver() != null) {
                     return;
                 }
-                System.out.println("PlayerModeGameController.onEndTurnClicked and checked");
+               // System.out.println("PlayerModeGameController.onEndTurnClicked and checked");
                 game.switchPlayingTeam();
                 game.spyTurn(true);
                 MasterModeGameView masterModeGameView = new MasterModeGameView(mainApp, game);
@@ -251,11 +280,10 @@ public class PlayerModeGameController {
         Integer verified = game.onPlayerClicked(row, col);
         if (verified == null) {
             // La carte est mal choisie, on passe le tour
-            PopupUtil.showAcceptDialog("Mauvais choix", "La carte était à l'autre équipe", "Confirmez pour passer au tour suivant.", confirmed1 -> {
-                if (confirmed1) {
+            PopupUtil.showAcceptDialog("Mauvais choix", "La n'était pas de la couleur de votre équipe", "Confirmez pour passer au tour suivant.", confirmed1 -> {
                     onEndTurnClicked();
                     return;
-                }
+
             });
         }
     }
@@ -288,6 +316,17 @@ public class PlayerModeGameController {
                 PopupUtil.basicInformation("Failed to save the game.");
             }
         }
+    }
+
+    @FXML
+    public void onBackToMenuClicked() {
+        // stop hourglass if present, remove all observers
+        Hourglass currentHourglass = game.getHourglass();
+        if (currentHourglass != null) {
+            currentHourglass.stop();
+        }
+        game.getObservators().clear();
+        mainApp.setSceneContent(views.MainMenuView.create(mainApp));
     }
 
 }

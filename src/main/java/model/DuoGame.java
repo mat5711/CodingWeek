@@ -1,8 +1,10 @@
 package model;
 
+import common.AiStrategy;
 import common.DuoGameParameters;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
 
 public class DuoGame extends Observable implements Serializable {
@@ -18,6 +20,7 @@ public class DuoGame extends Observable implements Serializable {
 
     private DuoGameParameters parameters;
 
+    List<String> hintHistory = new ArrayList<>();
 
     /**
      * La grille associée au joueur 1
@@ -59,6 +62,11 @@ public class DuoGame extends Observable implements Serializable {
      */
     private boolean wasAssassinChosen;
 
+    /**
+     * Dans le cas d'une IA, sa stratégie
+     */
+    private AiStrategy aiStrategy;
+
     public DuoGame(DuoGameParameters parameters) {
         super();
         this.parameters = parameters;
@@ -75,6 +83,8 @@ public class DuoGame extends Observable implements Serializable {
 
         wasAssassinChosen = false;
         isFirstTurn = true;
+
+        aiStrategy = new AiStrategy(this);
 
     }
 
@@ -121,7 +131,6 @@ public class DuoGame extends Observable implements Serializable {
                 if (secondCardType == CardType.ASSASSIN) {
                     res = -1;
                 } else if (secondCardType == CardType.NEUTRAL) {
-                    remainingTurns--;
                     // switchPlayer(); sera géré ailleurs
                     res = 0;
                 } else {
@@ -132,7 +141,6 @@ public class DuoGame extends Observable implements Serializable {
                 if (firstCardType == CardType.ASSASSIN) {
                     res = -1;
                 } else if (firstCardType == CardType.NEUTRAL) {
-                    remainingTurns--;
                     //switchPlayer();
                     res = 0;
                 } else {
@@ -151,8 +159,7 @@ public class DuoGame extends Observable implements Serializable {
         } else {
             card.setIsChosen(getNumberPlayingPlayer());
         }
-        System.out.println("onPlayerClicked row = " + row + ", col = " + col + ", res = " + res);
-        notifyObservers();
+       // System.out.println("onPlayerClicked row = " + row + ", col = " + col + ", res = " + res);
         return res;
     }
 
@@ -172,6 +179,7 @@ public class DuoGame extends Observable implements Serializable {
      * @return
      */
     public List<List<CardType>> getActiveKey() {
+       // System.out.println("getActiveKey -> playingPlayer = " + playingPlayer + " number : " + getNumberPlayingPlayer());
         return playingPlayer == firstPlayer ? grid.getFirstKey() : grid.getSecondKey();
     }
 
@@ -183,10 +191,18 @@ public class DuoGame extends Observable implements Serializable {
      * @param count
      */
     public void sendCurrentHint(String hint, int count) {
+        //System.out.println("sendCurrentHint");
+        //System.out.println("hint = " + hint + ", count = " + count);
         isFirstTurn = false;
+        remainingTurns--;
+        if (getNumberPlayingPlayer() == 1) {
+            aiStrategy.setJustReceivedHint(true);
+            aiStrategy.setReceivedHint(hint, count);
+        }
         switchPlayer();
         currentHint = hint;
         currentHintCount = count;
+        hintHistory.add(0, hint + " (" + count + ")");
     }
 
     public String getCurrentHint() {
@@ -197,8 +213,16 @@ public class DuoGame extends Observable implements Serializable {
         return currentHintCount;
     }
 
+    public void playAsAI() {
+        AiStrategy.AiAction aiAction= aiStrategy.act();
+        if (!(aiAction.action().equals("nothing") || aiAction.action().equals("boardToHint"))) {
+            playAsAI(); // la récursion :)
+        }
+    }
 
-
+    public List<String> getHintHistory() {
+        return hintHistory;
+    }
 
 
     /**
@@ -217,22 +241,22 @@ public class DuoGame extends Observable implements Serializable {
      * @return null si la partie n'est pas terminée, -1 si la partie est terminée mais qu'il n'y a pas de gagnant, 1 si l'équipe 1 a gagné, 2 si l'équipe 2 a gagné
      */
     public GameOverResult isGameOver() {
-        System.out.println("isGameOver");
+        //System.out.println("isGameOver");
         if (wasAssassinChosen) {
 
-            System.out.println("isGameOver -> assassin");
-            return new GameOverResult(true, "Un assassin a été trouvé !  Les joueurs perdent");
+           // System.out.println("isGameOver -> assassin");
+            return new GameOverResult(true, "L'assassin a eu raison de vous");
         } else if (grid.allGreenCardsChecked(1)) {
-            System.out.println("isGameOver -> équipe 1");
+            //System.out.println("isGameOver -> équipe 1");
             return new GameOverResult(true, "L'équipe 1 a trouvé tous ses mots !");
         } else if (grid.allGreenCardsChecked(2)) {
-            System.out.println("isGameOver -> équipe 2");
+            //System.out.println("isGameOver -> équipe 2");
             return new GameOverResult(true, "L'équipe 2 a trouvé tous ses mots !");
         } else if (remainingTurns == 0) {
-            System.out.println("isGameOver -> tours finis");
+            //System.out.println("isGameOver -> tours finis");
             return new GameOverResult(true, "Vous n'avez plus de tour restant !");
         } else {
-            System.out.println("isGameOver -> rien");
+            //System.out.println("isGameOver -> rien");
             return new GameOverResult(false, null);
         }
     }
@@ -243,6 +267,14 @@ public class DuoGame extends Observable implements Serializable {
 
     public boolean isFirstTurn() {
         return isFirstTurn;
+    }
+
+    public boolean getAIAsSecondPlayer() {
+        return parameters.getAIAsSecondPlayer();
+    }
+
+    public boolean getWasAssassinChosen() {
+        return wasAssassinChosen;
     }
 
 }

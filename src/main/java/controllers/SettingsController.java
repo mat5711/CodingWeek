@@ -1,7 +1,9 @@
 package controllers;
 
+import common.PopupUtil;
 import common.sql.DataManager;
 import common.sql.services.ImageListService;
+import common.sql.services.WordListService;
 import javafx.animation.ScaleTransition;
 import javafx.scene.input.ClipboardContent;
 import javafx.scene.input.DataFormat;
@@ -24,6 +26,7 @@ import views.MasterModeGameView;
 
 import javafx.util.Duration;
 
+import javax.xml.crypto.Data;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -181,7 +184,7 @@ public class SettingsController {
     private void updateThemesList(){
         themeList.getItems().clear();
         if(wordMode){
-            List<String> themes = getAllWordListsTitles();
+            List<String> themes = WordListService.getAllWordListTitles();
             themeList.getItems().addAll(themes);
         }
         else{
@@ -239,6 +242,11 @@ public class SettingsController {
         List<Player> bluePlayersPlayers = getPlayerInList(bluePlayerListView);
         List<Player> redPlayersPlayers = getPlayerInList(redPlayerListView);
 
+        if (bluePlayersSpies.isEmpty() || redPlayersSpies.isEmpty() || bluePlayersPlayers.isEmpty() || redPlayersPlayers.isEmpty()) {
+            PopupUtil.basicInformation("Il doit y avoir au moins un joueur dans chaque équipe, et un espion dans chaque équipe !");
+            return;
+        }
+
         // set all spies to have their boolean to true
         bluePlayersPlayers.forEach(player -> player.setSpymaster(false));
         redPlayersPlayers.forEach(player -> player.setSpymaster(false));
@@ -256,15 +264,25 @@ public class SettingsController {
 
         //Récupération des champs pour les envoyer dans GameParameters lorsqu'on appuie sur le bouton Next
         String gridSizeText = this.sizeOfGrid.getValue();
+
         String themeListText = this.themeList.getValue();
+        if (themeListText == null) {
+            PopupUtil.basicInformation("Choisissez un thème.");
+            return;
+        }
 
         boolean checkBoxClickedSpy = this.timeLimitSpy.isSelected();
         boolean checkBoxClickedPlayer = this.timeLimitPlayer.isSelected();
 
 
+        int gridSizeInt = 3;
+        try {
+            gridSizeInt = Integer.parseInt(gridSizeText);
 
-        int numberPlayersInt = Integer.parseInt("3"); // à changer en récupérant le nombre dans chaque list view
-        int gridSizeInt = Integer.parseInt(gridSizeText);
+        } catch (Exception e) {
+            PopupUtil.basicInformation("Entrez une taille de grille valide.");
+            return;
+        }
 
 
         Integer reflexionTimeIntSpy = null;
@@ -281,8 +299,18 @@ public class SettingsController {
             hourglassPlayer = new Hourglass(reflexionTimeIntPlayer * 1000);
         }
 
+        int count = 0;
+        if (wordMode) {
+            count = WordListService.getWordListByTitle(themeListText).getWords().size();
+        } else {
+            count = ImageListService.getImageListByTitle(themeListText).getImageIds().size();
+        }
+        if (gridSizeInt * gridSizeInt > count) {
+            PopupUtil.basicInformation("La taille de la grille est trop grande pour le thème choisi.");
+            return;
+        }
 
-        GameParameters parameters = new GameParameters(numberPlayersInt, gridSizeInt, themeListText, checkBoxClickedSpy,
+        GameParameters parameters = new GameParameters(gridSizeInt, themeListText, checkBoxClickedSpy,
                 checkBoxClickedPlayer, reflexionTimeIntSpy, reflexionTimeIntPlayer, hourglassSpy, hourglassPlayer
         ,wordMode, bluePlayers, redPlayers);
         Game game = new Game(parameters);

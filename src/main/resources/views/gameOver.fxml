@@ -13,7 +13,7 @@
          <children>
             <Label fx:id="customMessageLabel">
                <font>
-                  <Font size="22.0" />
+                  <Font name="System Bold" size="25.0" />
                </font>
                <padding>
                   <Insets bottom="30.0" />
@@ -22,7 +22,7 @@
             <Button mnemonicParsing="false" onAction="#onBackToMenuClicked" text="Retour au menu principal" />
          </children>
          <BorderPane.margin>
-            <Insets bottom="100.0" left="400.0" right="400.0" top="500.0" />
+            <Insets bottom="100.0" left="380.0" right="360.0" top="500.0" />
          </BorderPane.margin>
       </VBox>
    </center>

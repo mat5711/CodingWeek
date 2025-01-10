@@ -73,9 +73,9 @@ public class Hourglass implements Serializable {
      * @param callback La tâche à exécuter une fois que la durée est écoulée.
      */
     public void start(TimerTask callback) {
-        System.out.println("Hourglass.start : " + this);
+        //System.out.println("Hourglass.start : " + this);
         if (active) {
-            System.out.println("Le sablier est déjà actif !");
+            //System.out.println("Le sablier est déjà actif !");
             return;
         }
         this.callback = callback;
@@ -93,7 +93,7 @@ public class Hourglass implements Serializable {
             }
         }, remainingTime);
 
-        System.out.println("Hourglass.start : tickingCallback = " + tickingCallback);
+        //System.out.println("Hourglass.start : tickingCallback = " + tickingCallback);
         // if present, run the ticking task if not already running
         if (tickingCallback != null) {
             tickingTimer.scheduleAtFixedRate(new TimerTask() {
@@ -114,19 +114,19 @@ public class Hourglass implements Serializable {
     }
 
     public void pause() {
-        System.out.println("Hourglass.pause : " + this);
+       // System.out.println("Hourglass.pause : " + this);
         if (active) {
             timer.cancel(); // Annule le timer
             stopTickingTask(); // Stop the ticking task
             active = false;
             long elapsedTime = System.currentTimeMillis() - startTime;
             remainingTime -= elapsedTime; // Met à jour le temps restant
-            System.out.println("Hourglass.paused");
+          //  System.out.println("Hourglass.paused");
         }
     }
 
     public void resume() {
-        System.out.println("Hourglass.resume : " + this);
+        // System.out.println("Hourglass.resume : " + this);
         // Continue la dernière tâche
         if (!active && remainingTime > 0) {
             timer = new Timer(); // Reinitialize the timer

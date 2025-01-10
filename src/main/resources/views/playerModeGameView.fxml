@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.Menu?>
 <?import javafx.scene.control.MenuBar?>
 <?import javafx.scene.control.MenuItem?>
@@ -71,7 +73,7 @@
                      </font></Label>
                   <Label fx:id="currentTurn">
                      <font>
-                        <Font size="20.0" />
+                        <Font name="System Bold" size="20.0" />
                      </font>
                   </Label>
                </children>
@@ -80,24 +82,23 @@
       </VBox>
    </left>
    <center>
-      <AnchorPane fx:id="mainPane" BorderPane.alignment="CENTER" />
+      <AnchorPane fx:id="mainPane" prefHeight="335.0" prefWidth="359.0" BorderPane.alignment="CENTER" />
    </center>
    <bottom>
       <ToolBar BorderPane.alignment="CENTER">
          <items>
             <Button mnemonicParsing="false" onAction="#onEndTurnClicked" text="Fin de tour" />
             <Separator orientation="VERTICAL" />
-            <Label fx:id="hintLabel" text="[indice]" />
-            <Label fx:id="amountOfWords" text="[nb]" />
          </items>
       </ToolBar>
    </bottom>
    <top>
       <MenuBar BorderPane.alignment="CENTER">
         <menus>
-          <Menu mnemonicParsing="false" text="File">
+          <Menu mnemonicParsing="false" text="Game">
             <items>
-              <MenuItem mnemonicParsing="false" onAction="#saveGameClicked" text="Sauvegarder la partie" />
+              <MenuItem fx:id="saveMenuEntry" mnemonicParsing="false" onAction="#saveGameClicked" text="Sauvegarder la partie" />
+                  <MenuItem mnemonicParsing="false" onAction="#onBackToMenuClicked" text="Revenir au menu principal" />
             </items>
           </Menu>
           <Menu mnemonicParsing="false" text="Help">
@@ -108,4 +109,10 @@
         </menus>
       </MenuBar>
    </top>
+   <right>
+      <ListView fx:id="hintHistory" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <BorderPane.margin>
+            <Insets bottom="7.0" right="10.0" top="16.0" />
+         </BorderPane.margin></ListView>
+   </right>
 </BorderPane>

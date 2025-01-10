@@ -27,12 +27,12 @@ public class CollectionPickerController {
 
     private DataManager dataManager;
 
-    private ImageDataManager imageDataManager;
+    private DataManager imageDataManager;
 
     public CollectionPickerController(MainApp mainApp) {
         this.mainApp = mainApp;
         dataManager = DataManager.getInstance();
-        imageDataManager = ImageDataManager.shared();
+        imageDataManager = DataManager.getInstance();
     }
 
 
@@ -143,10 +143,10 @@ public class CollectionPickerController {
         }
         else{
             String taggedImageListTitle = imageNamesListView.getSelectionModel().getSelectedItem();
-            System.out.println("imageTitle: " + taggedImageListTitle);
+            //System.out.println("imageTitle: " + taggedImageListTitle);
             String imageListTitle = removeTag(taggedImageListTitle);
             ImageList imagelist = getImageListFromTitle(imageListTitle);
-            ImageDataManager.getInstance().delete(ImageList.class, imagelist.getId());
+            DataManager.getInstance().delete(ImageList.class, imagelist.getId());
         }
     }
 
@@ -155,7 +155,7 @@ public class CollectionPickerController {
         if(wordNamesListView.getSelectionModel().getSelectedItem() != null) {
             String taggedWordListTitle = wordNamesListView.getSelectionModel().getSelectedItem();
             String wordListTitle = removeTag(taggedWordListTitle);
-            System.out.println("Titre: "+ wordListTitle);
+            //System.out.println("Titre: "+ wordListTitle);
             WordList wordList = getWordListFromTitle(wordListTitle);
             WordlistEditorView wordlistEditorView = new WordlistEditorView(mainApp, wordList);
             mainApp.setSceneContent(wordlistEditorView.create());

@@ -9,6 +9,8 @@ import javafx.application.Platform;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListCell;
+import javafx.scene.control.ListView;
 import javafx.scene.layout.GridPane;
 import model.*;
 
@@ -65,7 +67,7 @@ public class MasterModeGameView implements SubjectObserver {
                         if (timeRemainingLabel != null) {
                             Hourglass hourglass = game.getHourglass();
                             if (hourglass != null) {
-                                System.out.println("updated label time remaining : label = " + timeRemainingLabel + " hourglass = " + hourglass);
+                                //System.out.println("updated label time remaining : label = " + timeRemainingLabel + " hourglass = " + hourglass);
                                 int timeRemaining = hourglass.getRemainingTime();
                                 timeRemainingLabel.setText(timeRemaining + " sec");
                             }
@@ -129,6 +131,30 @@ public class MasterModeGameView implements SubjectObserver {
 
         }
 
+        for (List<GameImageCard> rowImage : game.getGrid().getImagesGrid()) {
+            for (GameImageCard gameCard : rowImage) {
+                if (gameCard.getIsChosen() != null) {
+                    int rowNumber = gameCard.getRow();
+                    int colNumber = gameCard.getCol();
+                    // change the color of the border of the button
+
+
+                    String color = InterfaceConfiguration.getShared().getStringColorBasedOnCardType(gameCard.getCardType());
+                    String cardClass = color + "-card";
+
+
+                    Node button = gameGridPane.getChildren().get(rowNumber * game.getGrid().getCols() + colNumber);
+
+                    // Effacez toutes les classes CSS existantes et ajoutez la nouvelle classe
+                    button.getStyleClass().removeAll("red-card", "blue-card"); // Retirer d'autres classes si nécessaire
+                    button.getStyleClass().add(cardClass);
+
+//                    String newColor = InterfaceConfiguration.getShared().getStringColorBasedOnCardType(gameCard.getCardType());
+//                    gameGridPane.getChildren().get(rowNumber * game.getGrid().getCols() + colNumber).setStyle("-fx-border-color: "+newColor+";");
+
+                }
+            }
+        }
 
         // Temps restant si nécessaire
 //        Hourglass hourglass = game.getHourglass();
@@ -156,31 +182,36 @@ public class MasterModeGameView implements SubjectObserver {
         Label amountRemainingCards2 = (Label) root.lookup("#amountRemainingCards2");
 
         if (amountRemainingCards1 != null && amountRemainingCards2 != null) {
-            Team blueTeam = game.getTeams().get(0);
-            Team redTeam = game.getTeams().get(1);
 
             int blueAgents = game.getGrid().getBlueAgents();
             int redAgents = game.getGrid().getRedAgents();
 
-            int blueStack = blueTeam.getAmountOfCards();
-            int redStack = redTeam.getAmountOfCards();
-
-            int blueUsed = game.getGrid().getCardByTeam(blueTeam).size();
-            int redUsed = game.getGrid().getCardByTeam(redTeam).size();
-
-            int remainingStackBlue = blueStack - blueUsed;
-            int remainingStackRed = redStack - redUsed;
-
-            int revealedBlue = game.getGrid().getRevealedCards(CardType.BLUE_AGENT).size();
-            int revealedRed = game.getGrid().getRevealedCards(CardType.RED_AGENT).size();
 
 
-            Platform.runLater(
-                    () -> {
-                        amountRemainingCards1.setText(blueAgents - revealedBlue + "");
-                        amountRemainingCards2.setText(redAgents - revealedRed + "");
-                    }
-            );
+            if (game.isWordModeOn()) {
+
+                int revealedBlue = game.getGrid().getRevealedCards(CardType.BLUE_AGENT).size();
+                int revealedRed = game.getGrid().getRevealedCards(CardType.RED_AGENT).size();
+                Platform.runLater(
+                        () -> {
+                            amountRemainingCards1.setText(blueAgents - revealedBlue + "");
+                            amountRemainingCards2.setText(redAgents - revealedRed + "");
+                        }
+                );
+            } else {
+                int revealedBlue = game.getGrid().getRevealedImageCards(CardType.BLUE_AGENT).size();
+                int revealedRed = game.getGrid().getRevealedImageCards(CardType.RED_AGENT).size();
+
+                Platform.runLater(
+                        () -> {
+                            amountRemainingCards1.setText(blueAgents - revealedBlue + "");
+                            amountRemainingCards2.setText(redAgents - revealedRed + "");
+                        }
+                );
+            }
+
+
+
 
         }
 
@@ -199,6 +230,41 @@ public class MasterModeGameView implements SubjectObserver {
             }
             Platform.runLater(() -> {
                 currentTurnLabel.setText("Espion " + game.getPlayingTeam().getColor());
+            });
+        }
+
+        // l'historique des indices
+        ListView<String> hintHistory = (ListView<String>) root.lookup("#hintHistory");
+        if (hintHistory != null) {
+
+            // 1) Définir la cell factory pour l'alternance de couleur
+            hintHistory.setCellFactory(param -> new ListCell<String>() {
+                @Override
+                protected void updateItem(String item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        setText(null);
+                        setStyle("");
+                    } else {
+                        setText(item);
+
+                        // Exemple : deux nuances dans les tons beiges
+                        int index = getIndex();
+                        if (index % 2 == 0) {
+                            // Ligne paire
+                            setStyle("-fx-background-color: #F7E0C4; -fx-text-fill: #000000;");
+                        } else {
+                            // Ligne impaire
+                            setStyle("-fx-background-color: #F4D8B5; -fx-text-fill: #595958;");
+                        }
+                    }
+                }
+            });
+
+            // 2) Ajouter (ou rafraîchir) les items
+            Platform.runLater(() -> {
+                hintHistory.getItems().clear();
+                hintHistory.getItems().addAll(game.getHintHistory());
             });
         }
 

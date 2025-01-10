@@ -88,14 +88,5 @@ public class GameCard implements Serializable {
         }
     }
 
-    /**
-     * Génère une image associée au path dans word
-     * @return
-     */
-    public Image createImage() {
-        // TODO : vérifier que path est une image valide
-        // example of word : src/main/resources/imagesPourTests/red_agent_1.png
-        Image image = new Image(getClass().getResource(word.substring(18)).toExternalForm());
-        return image;
-    }
+
 }

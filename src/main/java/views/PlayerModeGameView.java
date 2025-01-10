@@ -9,6 +9,8 @@ import gameInterface.MainApp;
 import javafx.application.Platform;
 import javafx.scene.Node;
 import javafx.scene.Parent;
+import javafx.scene.control.ListCell;
+import javafx.scene.control.ListView;
 import javafx.scene.layout.GridPane;
 import model.*;
 import javafx.scene.control.Label;
@@ -65,7 +67,7 @@ public class PlayerModeGameView implements SubjectObserver {
                         if (timeRemainingLabel != null) {
                             Hourglass hourglass = game.getHourglass();
                             if (hourglass != null) {
-                                System.out.println("updated label time remaining : label = " + timeRemainingLabel + " hourglass = " + hourglass);
+                                //System.out.println("updated label time remaining : label = " + timeRemainingLabel + " hourglass = " + hourglass);
                                 int timeRemaining = hourglass.getRemainingTime();
                                 timeRemainingLabel.setText(timeRemaining + " sec");
                             }
@@ -75,6 +77,42 @@ public class PlayerModeGameView implements SubjectObserver {
             };
             game.getParameters().getHourglassPlayer().setTickingTask(updateTimeRemainingLabel, 500);
         }
+
+        // l'historique des indices
+        ListView<String> hintHistory = (ListView<String>) root.lookup("#hintHistory");
+        if (hintHistory != null) {
+
+            // 1) Définir la cell factory pour l'alternance de couleur
+            hintHistory.setCellFactory(param -> new ListCell<String>() {
+                @Override
+                protected void updateItem(String item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        setText(null);
+                        setStyle("");
+                    } else {
+                        setText(item);
+
+                        // Exemple : deux nuances dans les tons beiges
+                        int index = getIndex();
+                        if (index % 2 == 0) {
+                            // Ligne paire
+                            setStyle("-fx-background-color: #F7E0C4; -fx-text-fill: #000000;");
+                        } else {
+                            // Ligne impaire
+                            setStyle("-fx-background-color: #F4D8B5; -fx-text-fill: #595958;");
+                        }
+                    }
+                }
+            });
+
+            // 2) Ajouter (ou rafraîchir) les items
+            Platform.runLater(() -> {
+                hintHistory.getItems().clear();
+                hintHistory.getItems().addAll(game.getHintHistory());
+            });
+        }
+
 
 
     }
@@ -99,15 +137,20 @@ public class PlayerModeGameView implements SubjectObserver {
             game.removeObserver(this);
             game.endGame();
             //PopupUtil.basicInformation("Fin de partie\n\n" + gameOver.message());
-            GameOverView gameOverView = new GameOverView(mainApp, gameOver.message());
-            mainApp.setSceneContent(gameOverView.create());
+            if (gameOver.isVictory()) {
+                GameWonView gameWonView = new GameWonView(mainApp, gameOver.message());
+                mainApp.setSceneContent(gameWonView.create());
+            } else {
+                GameOverView gameOverView = new GameOverView(mainApp, gameOver.message());
+                mainApp.setSceneContent(gameOverView.create());
+            }
             return;
 
         }
 
         GridPane gameGridPane = (GridPane) root.lookup("#gameGridPane");
 
-        System.out.println("PlayerModeGameView.update");
+        //System.out.println("PlayerModeGameView.update");
 
         // Cartes déjà jouées
 
@@ -140,10 +183,37 @@ public class PlayerModeGameView implements SubjectObserver {
 
                 }
             }
+        }
 
+            for (List<GameImageCard> rowImage : game.getGrid().getImagesGrid()) {
+                for (GameImageCard gameCard : rowImage) {
+                    if (gameCard.getIsChosen() != null) {
+                        int rowNumber = gameCard.getRow();
+                        int colNumber = gameCard.getCol();
+                        // change the color of the border of the button
+
+
+                        String color = InterfaceConfiguration.getShared().getStringColorBasedOnCardType(gameCard.getCardType());
+                        String cardClass = color + "-card";
+
+
+                        Node button = gameGridPane.getChildren().get(rowNumber * game.getGrid().getCols() + colNumber);
+
+                        // Effacez toutes les classes CSS existantes et ajoutez la nouvelle classe
+                        button.getStyleClass().removeAll("red-card", "blue-card"); // Retirer d'autres classes si nécessaire
+                        button.getStyleClass().add(cardClass);
+
+//                    String newColor = InterfaceConfiguration.getShared().getStringColorBasedOnCardType(gameCard.getCardType());
+//                    gameGridPane.getChildren().get(rowNumber * game.getGrid().getCols() + colNumber).setStyle("-fx-border-color: "+newColor+";");
+
+                    }
+                }
+            }
             // mettre à jour joueur actuel
+                //System.out.println("tentative update");
             Label currentTurnLabel = (Label) root.lookup("#currentTurn");
             if (currentTurnLabel != null) {
+                //System.out.println("updated label : label = " + currentTurnLabel + " currentTurn = " + currentTurnLabel);
                 currentTurnLabel.getStyleClass().removeAll("blue-turn-label", "red-turn-label");
                 Team currentTeam = game.getPlayingTeam();
                 switch (currentTeam.getId()) {
@@ -158,24 +228,24 @@ public class PlayerModeGameView implements SubjectObserver {
                     currentTurnLabel.setText("Equipe " + game.getPlayingTeam().getColor());
                 });
             }
-        }
+
 
 
 
         // Mettre à jour l'indice et le nombre de mot à deviner
-        Label hintLabel = (Label) root.lookup("#hintLabel");
-        if (hintLabel != null) {
-            Platform.runLater(() -> hintLabel.setText(game.getCurrentHint()));
-        } else {
-            System.out.println("Label hintLabel not found");
-        }
+//        Label hintLabel = (Label) root.lookup("#hintLabel");
+//        if (hintLabel != null) {
+//            Platform.runLater(() -> hintLabel.setText(game.getCurrentHint()));
+//        } else {
+//            System.out.println("Label hintLabel not found");
+//        }
 
-        Label amountOfWords = (Label) root.lookup("#amountOfWords");
-        if (amountOfWords != null) {
-            Platform.runLater(() -> amountOfWords.setText(game.getCurrentHintCount() + ""));
-        } else {
-            System.out.println("Label amountOfWords not found");
-        }
+//        Label amountOfWords = (Label) root.lookup("#amountOfWords");
+//        if (amountOfWords != null) {
+//            Platform.runLater(() -> amountOfWords.setText(game.getCurrentHintCount() + ""));
+//        } else {
+//            System.out.println("Label amountOfWords not found");
+//        }
 
         // mettre à jour l'affichage du temps restant
         Hourglass hourglass = game.getHourglass();
@@ -206,19 +276,33 @@ public class PlayerModeGameView implements SubjectObserver {
             int blueAgents = game.getGrid().getBlueAgents();
             int redAgents = game.getGrid().getRedAgents();
 
-            int revealedBlue = game.getGrid().getRevealedCards(CardType.BLUE_AGENT).size();
-            int revealedRed = game.getGrid().getRevealedCards(CardType.RED_AGENT).size();
+            if (game.isWordModeOn()) {
 
-            Platform.runLater(
-                    () -> {
-                        amountRemainingCards1.setText(blueAgents - revealedBlue + "");
-                        amountRemainingCards2.setText(redAgents - revealedRed + "");
-                    }
-            );
+                int revealedBlue = game.getGrid().getRevealedCards(CardType.BLUE_AGENT).size();
+                int revealedRed = game.getGrid().getRevealedCards(CardType.RED_AGENT).size();
+                Platform.runLater(
+                        () -> {
+                            amountRemainingCards1.setText(blueAgents - revealedBlue + "");
+                            amountRemainingCards2.setText(redAgents - revealedRed + "");
+                        }
+                );
+            } else {
+                int revealedBlue = game.getGrid().getRevealedImageCards(CardType.BLUE_AGENT).size();
+                int revealedRed = game.getGrid().getRevealedImageCards(CardType.RED_AGENT).size();
+
+                Platform.runLater(
+                        () -> {
+                            amountRemainingCards1.setText(blueAgents - revealedBlue + "");
+                            amountRemainingCards2.setText(redAgents - revealedRed + "");
+                        }
+                );
+            }
 
 
         }
     }
+
+
 
     public Parent create() {
         return root;

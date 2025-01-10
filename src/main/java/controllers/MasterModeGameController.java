@@ -1,6 +1,7 @@
 package controllers;
 
 import common.PopupUtil;
+import common.WordChecker;
 import gameInterface.MainApp;
 import javafx.application.Platform;
 import javafx.beans.value.ChangeListener;
@@ -11,6 +12,11 @@ import javafx.geometry.Pos;
 import javafx.geometry.VPos;
 import javafx.scene.Node;
 import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.Dialog;
+import javafx.scene.control.Label;
+import javafx.scene.control.MenuItem;
+import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.stage.FileChooser;
@@ -18,6 +24,7 @@ import model.*;
 import views.PlayerModeGameView;
 import javafx.geometry.Insets;
 
+import java.awt.*;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -41,6 +48,9 @@ public class MasterModeGameController {
     }
 
     @FXML
+    MenuItem saveMenuEntry;
+
+    @FXML
     ImageView hourglassImageView;
 
     @FXML
@@ -55,8 +65,12 @@ public class MasterModeGameController {
     @FXML
     Button sendToPlayersButton;
 
+    /*
     @FXML
     public void initialize() {
+        // si il y a un sablier, on ne peut pas sauvegarder
+        saveMenuEntry.setDisable(game.getParameters().getReflexionTimeIntPlayer() != null || game.getParameters().getReflexionTimeIntSpy() != null);
+
         //hourglassImageView.setImage(new Image(getClass().getResource("/assets/sablier.jpg").toString()));
 
         // Récupération de la grille (logique du jeu)
@@ -110,6 +124,75 @@ public class MasterModeGameController {
                 }
             });
         };
+
+     */
+
+    @FXML
+    public void initialize() {
+        // si il y a un sablier, on ne peut pas sauvegarder
+        saveMenuEntry.setDisable(game.getParameters().getReflexionTimeIntPlayer() != null || game.getParameters().getReflexionTimeIntSpy() != null);
+        //hourglassImageView.setImage(new Image(getClass().getResource("/assets/sablier.jpg").toString()));
+
+        GameGrid grid = game.getGrid();
+        GridPane gameGridPane = new GridPane();
+        gameGridPane.setId("gameGridPane");
+
+// Ratio hauteur/largeur souhaité pour les cartes
+        final double CARD_RATIO = 0.75; // par ex. height = width * 0.75
+
+// Listener pour le redimensionnement
+        ChangeListener<Number> sizeListener = (obs, oldVal, newVal) -> {
+            Platform.runLater(() -> {
+                double availableWidth = mainPane.getWidth()
+                        - (gameGridPane.getPadding().getLeft() + gameGridPane.getPadding().getRight());
+                double availableHeight = mainPane.getHeight()
+                        - (gameGridPane.getPadding().getTop() + gameGridPane.getPadding().getBottom());
+
+                availableWidth -= gameGridPane.getHgap() * (grid.getCols() - 1);
+                availableHeight -= gameGridPane.getVgap() * (grid.getRows() - 1);
+
+                double cardWidth = Math.min(
+                        availableWidth / grid.getCols(),
+                        availableHeight / (grid.getRows() * CARD_RATIO)
+                );
+                double cardHeight = cardWidth * CARD_RATIO;
+
+                // Mettre à jour la taille de toutes les cartes
+                for (Node node : gameGridPane.getChildren()) {
+                    if (node instanceof AnchorPane) {
+                        AnchorPane card = (AnchorPane) node;
+                        card.setPrefWidth(cardWidth);
+                        card.setPrefHeight(cardHeight);
+                        card.setMaxWidth(cardWidth);
+                        card.setMaxHeight(cardHeight);
+                        card.setMinWidth(0);
+                        card.setMinHeight(0);
+
+
+                        if (!card.getChildren().isEmpty() && card.getChildren().get(0) instanceof ImageView) {
+                            ImageView imgView = (ImageView) card.getChildren().get(0);
+
+                            // Préserver le ratio de l'image pour ne pas la déformer
+                            imgView.setPreserveRatio(true);
+
+
+                            imgView.fitWidthProperty().bind(card.widthProperty());
+
+                            // Pour être sûr que l'ImageView occupe toute la place disponible
+                            AnchorPane.setTopAnchor(imgView, 0.0);
+                            AnchorPane.setBottomAnchor(imgView, 0.0);
+                            AnchorPane.setLeftAnchor(imgView, 0.0);
+                            AnchorPane.setRightAnchor(imgView, 0.0);
+
+                        }
+                    }
+                }
+            });
+        };
+
+        mainPane.widthProperty().addListener(sizeListener);
+        mainPane.heightProperty().addListener(sizeListener);
+
 
 // Configurer le GridPane
         for (int i = 0; i < grid.getCols(); i++) {
@@ -189,7 +272,7 @@ public class MasterModeGameController {
                     FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/imageCardStyle.fxml"));
                     AnchorPane cardRoot = loader.load();
                     ImageCardController imageCardController = loader.getController();
-                    imageCardController.setCardImage(grid.getCell(i, j));
+                    imageCardController.setCardImage(grid.getImageCell(i, j));
 
                     GridPane.setHalignment(cardRoot, HPos.CENTER);
                     GridPane.setValignment(cardRoot, VPos.CENTER);
@@ -206,7 +289,11 @@ public class MasterModeGameController {
     public void onPlayerTurnClicked() {
 
         String hintText = hintToSend.getText();
-        System.out.println("countToSend.getValue() = " + countToSend.getValue());
+        if(!WordChecker.isValidWord(hintText)){
+            PopupUtil.basicInformation("L'indice est invalide !");
+            return;
+        }
+        //System.out.println("countToSend.getValue() = " + countToSend.getValue());
         Integer count = countToSend.getValue();
 
         if (hintText.isEmpty() || count == null) {
@@ -253,7 +340,12 @@ public class MasterModeGameController {
         GameGrid grid = game.getGrid();
         for (int i = 0; i < grid.getRows(); i++) {
             for (int j = 0; j < grid.getCols(); j++) {
-                GameCard card = grid.getCell(i, j);
+                CardType type = null;
+                if (game.isWordModeOn()) {
+                    type = grid.getCell(i, j).getCardType();
+                } else {
+                    type = grid.getImageCell(i, j).getCardType();
+                }
                 Label label = new Label();
                 label.setPrefSize(50, 50);
 
@@ -299,7 +391,7 @@ public class MasterModeGameController {
                 -fx-padding: 5;
             """;
 
-                switch (InterfaceConfiguration.getShared().getStringColorBasedOnCardType(card.getCardType())) {
+                switch (InterfaceConfiguration.getShared().getStringColorBasedOnCardType(type)) {
                     case "blue":
                         cardStyle = blueCardStyle;
                         break;
@@ -391,6 +483,17 @@ public class MasterModeGameController {
                 PopupUtil.basicInformation("Failed to save the game.");
             }
         }
+    }
+
+    @FXML
+    public void onBackToMenuClicked() {
+        // stop hourglass if present, remove all observers
+        Hourglass currentHourglass = game.getHourglass();
+        if (currentHourglass != null) {
+            currentHourglass.stop();
+        }
+        game.getObservators().clear();
+        mainApp.setSceneContent(views.MainMenuView.create(mainApp));
     }
 
 }

@@ -8,13 +8,11 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.geometry.VPos;
 import javafx.scene.Node;
 import javafx.scene.control.*;
-import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.ColumnConstraints;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.RowConstraints;
+import javafx.scene.layout.*;
 import javafx.stage.FileChooser;
 import javafx.util.Pair;
 import model.*;
@@ -41,10 +39,14 @@ public class DuoPlayerModeGameController {
     }
 
     @FXML
+    MenuItem saveMenuEntry;
+
+
+    @FXML
     TextField hintToSend;
 
     @FXML
-    ComboBox<Integer> amountOfWords;
+    ComboBox<Integer> countToSend;
 
     @FXML
     AnchorPane mainPane;
@@ -63,7 +65,8 @@ public class DuoPlayerModeGameController {
 
     @FXML
     public void initialize() {
-        //hourglassImageView.setImage(new Image(getClass().getResource("/assets/sablier.jpg").toString()));
+        // en duo pas de sauvegarde
+        saveMenuEntry.setDisable(true);
 
         DuoGameGrid grid = game.getGrid();
         GridPane gameGridPane = new GridPane();
@@ -135,7 +138,7 @@ public class DuoPlayerModeGameController {
         Platform.runLater(() -> sizeListener.changed(null, null, mainPane.getWidth()));
 
         for (int i = 1; i <= grid.getRows() * grid.getCols(); i++) {
-            amountOfWords.getItems().add(i);
+            countToSend.getItems().add(i);
         }
 
         game.notifyObservers();
@@ -177,8 +180,8 @@ public class DuoPlayerModeGameController {
     @FXML
     public void onHintSend() {
         String hintText = hintToSend.getText();
-        System.out.println("countToSend.getValue() = " + amountOfWords.getValue());
-        Integer count = amountOfWords.getValue();
+        //System.out.println("countToSend.getValue() = " + countToSend.getValue());
+        Integer count = countToSend.getValue();
 
         if (hintText.isEmpty() || count == null) {
             PopupUtil.basicInformation("Veuillez entrer un indice et un nombre de mots à deviner.");
@@ -204,6 +207,8 @@ public class DuoPlayerModeGameController {
         }
 
         Integer verified = game.onPlayerClicked(row, col);
+        game.notifyObservers();
+
         if (verified != null && verified == 0) {
             // La carte est mal choisie, et elle est neutre pour la personne qui l'avait sélectionnée
 //            PopupUtil.showAcceptDialog("Mauvais choix", "La carte était neutre, le tour est consommé !", "La personne qui joue change.", confirmed1 -> {
@@ -223,7 +228,6 @@ public class DuoPlayerModeGameController {
                 }
             }
         }
-        game.notifyObservers();
     }
 
     /**
@@ -259,7 +263,7 @@ public class DuoPlayerModeGameController {
     }
 
     public void onDisplayKeyClicked() {
-        List<List<CardType>> key = game.getActiveKey();
+        /*List<List<CardType>> key = game.getActiveKey();
         Dialog<Void> dialog = new Dialog<>();
         dialog.setTitle("Clé du jeu");
         dialog.setHeaderText("Affichage de la clé du jeu");
@@ -283,8 +287,135 @@ public class DuoPlayerModeGameController {
         }
 
         dialog.getDialogPane().setContent(gridPane);
+        dialog.showAndWait();*/
+
+        Dialog<Void> dialog = new Dialog<>();
+        dialog.setTitle("Clé du jeu");
+
+        dialog.setHeaderText(null);
+
+        // Créer un Label personnalisé pour le header
+        Label headerLabel = new Label("Affichage de la clé du jeu");
+        headerLabel.setStyle("""
+        -fx-font-family: "Codename Coder Free 4F";
+        -fx-font-size: 16px;
+        -fx-text-fill: #2C3E50;
+        -fx-font-weight: bold;
+        -fx-padding: 10;
+        -fx-background-color: #ECF0F1;
+        -fx-border-color: #BDC3C7;
+        -fx-border-width: 0 0 1 0; /* Ligne inférieure */
+    """);
+
+        // Créer la grille
+        GridPane gridPane = new GridPane();
+        gridPane.setHgap(10);
+        gridPane.setVgap(10);
+        gridPane.setPadding(new Insets(20, 20, 20, 20)); // Ajouter des marges autour de la grille
+        gridPane.setAlignment(Pos.CENTER); // Centrer la grille
+
+        List<List<CardType>> key = game.getActiveKey();
+        DuoGameGrid grid = game.getGrid();
+        for (int i = 0; i < grid.getRows(); i++) {
+            for (int j = 0; j < grid.getCols(); j++) {
+                Label label = new Label();
+                label.setPrefSize(50, 50);
+
+                String cardStyle = "";
+
+
+
+                String greenCardStyle = """
+                -fx-border-color: #d2ff7e;
+                -fx-background-color: #9bf929;
+                -fx-border-width: 10;
+                -fx-border-radius: 5;
+                -fx-background-radius: 10;
+                -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 0);
+                -fx-padding: 5;
+            """;
+
+                String whiteCardStyle = """
+                -fx-border-color: #F7E0C4;
+                -fx-background-color: #F4D8B5;
+                -fx-border-width: 10;
+                -fx-border-radius: 5;
+                -fx-background-radius: 10;
+                -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 0);
+                -fx-padding: 5;
+            """;
+
+                String blackCardStyle = """
+                -fx-border-color: #949494;
+                -fx-background-color: #5D5D5D;
+                -fx-border-width: 10;
+                -fx-border-radius: 5;
+                -fx-background-radius: 10;
+                -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 0);
+                -fx-padding: 5;
+            """;
+
+                switch (InterfaceConfiguration.getShared().getStringColorBasedOnCardType(key.get(i).get(j))) {
+                    case "green":
+                        cardStyle = greenCardStyle;
+                        break;
+
+                    case "white":
+                        cardStyle = whiteCardStyle;
+                        break;
+                    case "black":
+                        cardStyle = blackCardStyle;
+                }
+
+                label.setStyle(cardStyle);
+                gridPane.add(label, j, i);
+            }
+        }
+
+        // Ajouter un conteneur principal
+        VBox contentBox = new VBox(10);
+        contentBox.setPadding(new Insets(20)); // Marges autour du contenu
+        contentBox.setAlignment(Pos.CENTER); // Centrer tout le contenu
+        contentBox.getChildren().addAll(headerLabel, gridPane);
+
+        dialog.getDialogPane().setContent(contentBox);
+
+        ButtonType closeButtonType = new ButtonType("Fermer", ButtonBar.ButtonData.CANCEL_CLOSE);
+        dialog.getDialogPane().getButtonTypes().addAll(closeButtonType);
+
+        String defaultStyle = """
+        -fx-font-family: "Codename Coder Free 4F";
+        -fx-text-fill: black;
+        -fx-border: 2px;
+        -fx-cursor: pointer;
+        -fx-border-radius: 8px;
+        -fx-background-color: rgba(0, 0, 0, 0.1);
+    """;
+        String hoverStyle = """
+        -fx-font-family: "Codename Coder Free 4F";
+        -fx-text-fill: black;
+        -fx-border: 2px;
+        -fx-cursor: hand;
+        -fx-border-radius: 8px;
+        -fx-background-color: rgba(0, 0, 0, 0.2);
+    """;
+
+        dialog.getDialogPane().lookupButton(closeButtonType).setStyle(defaultStyle);
+        dialog.getDialogPane().lookupButton(closeButtonType).setOnMouseEntered(event ->
+                dialog.getDialogPane().lookupButton(closeButtonType).setStyle(hoverStyle)
+        );
+        dialog.getDialogPane().lookupButton(closeButtonType).setOnMouseExited(event ->
+                dialog.getDialogPane().lookupButton(closeButtonType).setStyle(defaultStyle)
+        );
+
         dialog.showAndWait();
 
+    }
+
+    @FXML
+    public void onBackToMenuClicked() {
+        game.getObservators().clear();
+        mainApp.setSceneContent(views.MainMenuView.create(mainApp));
     }
 
 }
