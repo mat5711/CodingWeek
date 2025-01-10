@@ -29,8 +29,8 @@
             </VBox>
             <VBox alignment="CENTER" prefWidth="145.0">
                <children>
-                  <Label text="Tour de" />
-                  <Label fx:id="currentTurn" >
+                  <Label text="Tour de :" />
+                  <Label fx:id="currentTurn">
                      <font>
                         <Font size="20.0" />
                      </font>

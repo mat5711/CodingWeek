@@ -245,7 +245,7 @@ public class DuoGame extends Observable implements Serializable {
         if (wasAssassinChosen) {
 
             System.out.println("isGameOver -> assassin");
-            return new GameOverResult(true, "Un assassin a été trouvé !  Les joueurs perdent");
+            return new GameOverResult(true, "L'assassin a eu raison de vous");
         } else if (grid.allGreenCardsChecked(1)) {
             System.out.println("isGameOver -> équipe 1");
             return new GameOverResult(true, "L'équipe 1 a trouvé tous ses mots !");

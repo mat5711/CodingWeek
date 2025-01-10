@@ -833,3 +833,12 @@ Menu collection picker
      */
     -fx-fit-to-width: true;
 }
+
+.list-cell{
+    -fx-font-family: "Codename Coder Free 4F";
+}
+
+/* S’applique aux cellules qui sont vides (quand la liste réutilise des cellules vides) */
+#hintHistory .list-cell:empty {
+    -fx-background-color: #F4D8B5;
+}
