@@ -223,7 +223,7 @@ public class PlayerModeGameController {
 
     @FXML
     public void onEndTurnClicked() {
-        System.out.println("PlayerModeGameController.onEndTurnClicked");
+       // System.out.println("PlayerModeGameController.onEndTurnClicked");
         Hourglass currentHourglass = game.getHourglass();
         if (currentHourglass != null) {
             currentHourglass.pause();
@@ -236,7 +236,7 @@ public class PlayerModeGameController {
                 if (game.isGameOver() != null) {
                     return;
                 }
-                System.out.println("PlayerModeGameController.onEndTurnClicked and checked");
+               // System.out.println("PlayerModeGameController.onEndTurnClicked and checked");
                 game.switchPlayingTeam();
                 game.spyTurn(true);
                 MasterModeGameView masterModeGameView = new MasterModeGameView(mainApp, game);

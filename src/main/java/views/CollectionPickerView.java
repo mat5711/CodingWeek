@@ -30,7 +30,7 @@ public class CollectionPickerView implements SubjectObserver {
     }
 
     public void update() {
-        System.out.println("CollectionPickerView.update");
+        //System.out.println("CollectionPickerView.update");
         ListView<String> wordNamesListView = (ListView<String>) root.lookup("#wordNamesListView");
         ListView<String> imageNamesListView = (ListView<String>) root.lookup("#imageNamesListView");
         wordNamesListView.getItems().clear();

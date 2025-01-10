@@ -71,7 +71,7 @@ public class DuoPlayerModeGameView implements SubjectObserver {
             // finito
             game.removeObserver(this);
             //PopupUtil.basicInformation("Fin de partie\n\n" + gameOver.message());
-            System.out.println("Fin de partie\n\n" + gameOver.message());
+            //System.out.println("Fin de partie\n\n" + gameOver.message());
             GameOverView gameOverView = new GameOverView(mainApp, gameOver.message());
             mainApp.setSceneContent(gameOverView.create());
             return;
@@ -80,7 +80,7 @@ public class DuoPlayerModeGameView implements SubjectObserver {
 
         GridPane gameGridPane = (GridPane) root.lookup("#gameGridPane");
 
-        System.out.println("DuoPlayerModeGameView.update");
+        //System.out.println("DuoPlayerModeGameView.update");
 
         // Cartes déjà jouées
 
@@ -220,7 +220,7 @@ public class DuoPlayerModeGameView implements SubjectObserver {
 
         // si c'est à l'IA de jouer, alors la faire jouer
         if (game.getAIAsSecondPlayer() && game.getNumberPlayingPlayer() == 2) {
-            System.out.println("IA joue");
+            //System.out.println("IA joue");
             game.playAsAI();
             update();
         }

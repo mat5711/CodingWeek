@@ -293,7 +293,7 @@ public class MasterModeGameController {
             PopupUtil.basicInformation("L'indice est invalide !");
             return;
         }
-        System.out.println("countToSend.getValue() = " + countToSend.getValue());
+        //System.out.println("countToSend.getValue() = " + countToSend.getValue());
         Integer count = countToSend.getValue();
 
         if (hintText.isEmpty() || count == null) {

@@ -180,7 +180,7 @@ public class DuoPlayerModeGameController {
     @FXML
     public void onHintSend() {
         String hintText = hintToSend.getText();
-        System.out.println("countToSend.getValue() = " + countToSend.getValue());
+        //System.out.println("countToSend.getValue() = " + countToSend.getValue());
         Integer count = countToSend.getValue();
 
         if (hintText.isEmpty() || count == null) {

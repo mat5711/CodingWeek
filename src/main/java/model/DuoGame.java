@@ -159,7 +159,7 @@ public class DuoGame extends Observable implements Serializable {
         } else {
             card.setIsChosen(getNumberPlayingPlayer());
         }
-        System.out.println("onPlayerClicked row = " + row + ", col = " + col + ", res = " + res);
+       // System.out.println("onPlayerClicked row = " + row + ", col = " + col + ", res = " + res);
         return res;
     }
 
@@ -179,7 +179,7 @@ public class DuoGame extends Observable implements Serializable {
      * @return
      */
     public List<List<CardType>> getActiveKey() {
-        System.out.println("getActiveKey -> playingPlayer = " + playingPlayer + " number : " + getNumberPlayingPlayer());
+       // System.out.println("getActiveKey -> playingPlayer = " + playingPlayer + " number : " + getNumberPlayingPlayer());
         return playingPlayer == firstPlayer ? grid.getFirstKey() : grid.getSecondKey();
     }
 
@@ -191,8 +191,8 @@ public class DuoGame extends Observable implements Serializable {
      * @param count
      */
     public void sendCurrentHint(String hint, int count) {
-        System.out.println("sendCurrentHint");
-        System.out.println("hint = " + hint + ", count = " + count);
+        //System.out.println("sendCurrentHint");
+        //System.out.println("hint = " + hint + ", count = " + count);
         isFirstTurn = false;
         remainingTurns--;
         if (getNumberPlayingPlayer() == 1) {
@@ -241,22 +241,22 @@ public class DuoGame extends Observable implements Serializable {
      * @return null si la partie n'est pas terminée, -1 si la partie est terminée mais qu'il n'y a pas de gagnant, 1 si l'équipe 1 a gagné, 2 si l'équipe 2 a gagné
      */
     public GameOverResult isGameOver() {
-        System.out.println("isGameOver");
+        //System.out.println("isGameOver");
         if (wasAssassinChosen) {
 
-            System.out.println("isGameOver -> assassin");
+           // System.out.println("isGameOver -> assassin");
             return new GameOverResult(true, "L'assassin a eu raison de vous");
         } else if (grid.allGreenCardsChecked(1)) {
-            System.out.println("isGameOver -> équipe 1");
+            //System.out.println("isGameOver -> équipe 1");
             return new GameOverResult(true, "L'équipe 1 a trouvé tous ses mots !");
         } else if (grid.allGreenCardsChecked(2)) {
-            System.out.println("isGameOver -> équipe 2");
+            //System.out.println("isGameOver -> équipe 2");
             return new GameOverResult(true, "L'équipe 2 a trouvé tous ses mots !");
         } else if (remainingTurns == 0) {
-            System.out.println("isGameOver -> tours finis");
+            //System.out.println("isGameOver -> tours finis");
             return new GameOverResult(true, "Vous n'avez plus de tour restant !");
         } else {
-            System.out.println("isGameOver -> rien");
+            //System.out.println("isGameOver -> rien");
             return new GameOverResult(false, null);
         }
     }

@@ -67,7 +67,7 @@ public class MasterModeGameView implements SubjectObserver {
                         if (timeRemainingLabel != null) {
                             Hourglass hourglass = game.getHourglass();
                             if (hourglass != null) {
-                                System.out.println("updated label time remaining : label = " + timeRemainingLabel + " hourglass = " + hourglass);
+                                //System.out.println("updated label time remaining : label = " + timeRemainingLabel + " hourglass = " + hourglass);
                                 int timeRemaining = hourglass.getRemainingTime();
                                 timeRemainingLabel.setText(timeRemaining + " sec");
                             }

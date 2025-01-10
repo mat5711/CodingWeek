@@ -239,15 +239,15 @@ public class GameGrid implements Serializable {
      * @return Le nombre d'agents pour l'équipe spécifiée.
      */
     private int calculateTeamAgents(int totalCards, boolean isFirstTeam) {
-        System.out.println("Total cards: " + totalCards);
-        System.out.println("Total cards * 0.3: " + totalCards * 0.3);
-        System.out.println("Floor: " + Math.floor(totalCards * 0.3));
-        System.out.println("(int)Floor: " + (int) Math.floor(totalCards * 0.3));
-        System.out.println("isFirstTeam ? 1 : 0: " + (isFirstTeam ? 1 : 0));
+       // System.out.println("Total cards: " + totalCards);
+        //System.out.println("Total cards * 0.3: " + totalCards * 0.3);
+        //System.out.println("Floor: " + Math.floor(totalCards * 0.3));
+        //System.out.println("(int)Floor: " + (int) Math.floor(totalCards * 0.3));
+        //System.out.println("isFirstTeam ? 1 : 0: " + (isFirstTeam ? 1 : 0));
         int base = (int) Math.floor(totalCards * 0.3);
         int bonus = (isFirstTeam ? 1 : 0);
         int total = base + bonus;
-        System.out.println("Distribution par défaut ~30%: " + total);
+        //System.out.println("Distribution par défaut ~30%: " + total);
         return total; // Distribution par défaut ~30%
     }
 
@@ -264,20 +264,7 @@ public class GameGrid implements Serializable {
     }
 
 
-    /**
-     * Affiche toutes les cartes de la grille avec leurs informations,
-     * y compris le mot associé, le type de carte, et sa position (row, col).
-     */
-    public void displayCards() {
-        System.out.println("Cartes dans la grille :");
-        for (int row = 0; row < rows; row++) {
-            for (int col = 0; col < cols; col++) {
-                GameCard card = getCell(row, col);
-                System.out.printf("Carte [%d, %d]: Word='%s', Type=%s%n",
-                        row, col, card.getWord(), card.getCardType());
-            }
-        }
-    }
+
 
 
     public List<List<GameCard>> getGrid() {

@@ -46,7 +46,7 @@ public class ImageCardController {
                 throw new RuntimeException(e);
             }
 
-            System.out.println(image);
+            //System.out.println(image);
             guessCard.setImage(image);
         });
 

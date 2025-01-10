@@ -41,7 +41,7 @@ public class ImageListEditorView implements SubjectObserver {
     }
 
     public void update() {
-        System.out.println("ImagelistEditorView.update");
+       // System.out.println("ImagelistEditorView.update");
     }
 
     public Parent create() {

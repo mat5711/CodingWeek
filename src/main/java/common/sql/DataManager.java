@@ -211,7 +211,7 @@ public class DataManager extends Observable {
 
                     // Sauvegarder les relations avec les images
                     saveImageRelations(listId, imageList.getImageIds());
-                    System.out.println("Saved " + imageList.getImageIds().size() + " images");
+                    //System.out.println("Saved " + imageList.getImageIds().size() + " images");
                     notifyObservers();
                 });
             } catch (Exception e) {
@@ -473,9 +473,9 @@ public class DataManager extends Observable {
     public <T> List<T> fetch(Class<T> cls) {
         if (!ImageList.class.equals(cls)) {
 
-            System.out.println("Fetching objects of class: " + cls.getName());
+            //System.out.println("Fetching objects of class: " + cls.getName());
 
-            System.out.println(Arrays.toString(cls.getAnnotations()));
+            //System.out.println(Arrays.toString(cls.getAnnotations()));
             if (!isPersistentModel(cls)) {
                 throw new IllegalArgumentException("In fetch method, Class must be marked with @PersistentModel.\n This class: " + cls.getSimpleName());
             }

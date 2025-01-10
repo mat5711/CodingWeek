@@ -27,7 +27,7 @@ public class LLMClient {
         }
         this.apiKey = prop.getProperty("GEMINI_KEY");
         if (this.apiKey == null) {
-            System.out.println("API key not found in .env file");
+            //System.out.println("API key not found in .env file");
         }
     }
 
@@ -71,7 +71,7 @@ public class LLMClient {
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 
         // show response
-        System.out.println(response.body());
+       // System.out.println(response.body());
 
         /*
         {"choices":[{"finish_reason":"stop","index":0,"message":{"content":"COULEUR;3\n","role":"assistant"}}],"created":1736432094,"model":"gemini-1.5-flash","object":"chat.completion","usage":{"completion_tokens":6,"prompt_tokens":98,"total_tokens":104}}

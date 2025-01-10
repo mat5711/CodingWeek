@@ -188,7 +188,7 @@ public class Game extends Observable implements Serializable {
      * S'il n'y a pas de sablier associé au type de player actuel, ne rien faire
      */
     private void runHourglass(boolean hasModeChanged) {
-        System.out.println("Game.runHourglass");
+       // System.out.println("Game.runHourglass");
         isTimeElapsed = false;
 
         if (hasModeChanged && hourglass != null) {
@@ -200,7 +200,7 @@ public class Game extends Observable implements Serializable {
         } else {
             hourglass = parameters.getHourglassPlayer();
         }
-        System.out.println("Game.runHourglass: hourglass = " + hourglass);
+        //System.out.println("Game.runHourglass: hourglass = " + hourglass);
         if (hourglass == null) {
             return;
         }
@@ -274,7 +274,7 @@ public class Game extends Observable implements Serializable {
                 blueTeam.lose();
             }
         } else {
-            System.out.println("Game.endGame: no winner ni draw-> mais game over quand même");
+           // System.out.println("Game.endGame: no winner ni draw-> mais game over quand même");
 
         }
 
@@ -304,7 +304,7 @@ public class Game extends Observable implements Serializable {
 
 
             if (isAssassinPresent && grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen() != null) {
-                System.out.println("Game.isGameOver: assassin = " + grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen());
+               // System.out.println("Game.isGameOver: assassin = " + grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen());
                 return grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen() == 1 ? new GameOverResult(redTeam, false, "L'assassin a eu raison de l'équipe " + blueTeam.getColor(), false) : new GameOverResult(blueTeam, false, "L'assassin a eu raison de l'équipe " + redTeam.getColor(), false);
             } else if (remainingCardsBlue == 0) {
                 return new GameOverResult(blueTeam, false, "L'équipe " + blueTeam.getColor() + " a trouvé toutes ses cartes !", true);
@@ -322,7 +322,7 @@ public class Game extends Observable implements Serializable {
 
 
             if (isAssassinPresent && grid.getGameImageCardsByType(CardType.ASSASSIN).get(0).getIsChosen() != null) {
-                System.out.println("Game.isGameOver: assassin = " + grid.getGameImageCardsByType(CardType.ASSASSIN).get(0).getIsChosen());
+                //System.out.println("Game.isGameOver: assassin = " + grid.getGameImageCardsByType(CardType.ASSASSIN).get(0).getIsChosen());
                 return grid.getGameImageCardsByType(CardType.ASSASSIN).get(0).getIsChosen() == 1 ? new GameOverResult(redTeam, false, "L'assassin a eu raison de l'équipe " + blueTeam.getId(), false) : new GameOverResult(blueTeam, false, "L'assassin a eu raison de l'équipe " + redTeam.getId(), false);
             } else if (remainingCardsBlue == 0) {
                 return new GameOverResult(blueTeam, false, "L'équipe " + blueTeam.getColor() + " a trouvé toutes ses cartes !", true);

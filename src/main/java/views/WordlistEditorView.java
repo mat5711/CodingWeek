@@ -41,7 +41,7 @@ public class WordlistEditorView implements SubjectObserver {
     }
 
     public void update() {
-        System.out.println("WordlistEditorView.update");
+        //System.out.println("WordlistEditorView.update");
     }
 
     public Parent create() {

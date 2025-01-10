@@ -189,20 +189,6 @@ public class DuoGameGrid implements Serializable {
     }
 
 
-    /**
-     * Affiche toutes les cartes de la grille avec leurs informations,
-     * y compris le mot associé, le type de carte, et sa position (row, col).
-     */
-    public void displayCards() {
-        System.out.println("Cartes dans la grille :");
-        for (int row = 0; row < rows; row++) {
-            for (int col = 0; col < cols; col++) {
-                DuoGameCard card = getCell(row, col);
-                System.out.printf("Carte [%d, %d]: Word='%s', Type=%s%n",
-                        row, col, card.getWord());
-            }
-        }
-    }
 
 
     public List<List<DuoGameCard>> getGrid() {
@@ -256,7 +242,7 @@ public class DuoGameGrid implements Serializable {
      * @return
      */
     public boolean allGreenCardsChecked(int playerNumber) {
-        System.out.println("allGreenCardsChecked");
+       // System.out.println("allGreenCardsChecked");
         boolean res = true;
         for (int i = 0; i < rows; i++) {
             for (int j = 0; j < cols; j++) {

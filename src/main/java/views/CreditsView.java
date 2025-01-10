@@ -10,7 +10,7 @@ import gameInterface.MainApp;
 public class CreditsView implements SubjectObserver {
 
     public void update() {
-        System.out.println("CreditsView.update");
+        //System.out.println("CreditsView.update");
     }
 
     public static Parent create(MainApp mainApp) {

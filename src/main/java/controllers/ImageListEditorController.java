@@ -68,11 +68,11 @@ public class ImageListEditorController extends CollectionListEditorController {
 
     @FXML
     public void initialize() {
-        System.out.println("initialize begin");
-        System.out.println("Début de l'initialisation");
-        System.out.println("ImageList title: " + imageList.getTitle());
-        System.out.println("ImageList ID: " + imageList.getImageIds());
-        System.out.println("--------------------------------------------");
+       // System.out.println("initialize begin");
+//        System.out.println("Début de l'initialisation");
+//        System.out.println("ImageList title: " + imageList.getTitle());
+//        System.out.println("ImageList ID: " + imageList.getImageIds());
+//        System.out.println("--------------------------------------------");
 
 
 
@@ -85,15 +85,15 @@ public class ImageListEditorController extends CollectionListEditorController {
             List<Long> ids = DataManager.getInstance().getImageIdsFromTitle(imageList.getTitle()); //TODO  <3
             //TODO <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3
 
-            System.out.println("initialize ids" + ids);
+            //System.out.println("initialize ids" + ids);
 
 
 
 
             for (Long id : ids) {
-                System.out.println("id " + id);
+                //System.out.println("id " + id);
                 //System.out.println("ImageList ID: " + imageList.getImageIds().getFirst());
-                System.out.println("if = " + imageList.getImageIds().contains(id));
+                //System.out.println("if = " + imageList.getImageIds().contains(id));
 
 
 
@@ -152,11 +152,11 @@ public class ImageListEditorController extends CollectionListEditorController {
                         currentIds.add(id);
                     }
                 }
-                System.out.println("Ids before merge: " + currentIds);
+                //System.out.println("Ids before merge: " + currentIds);
 
-                System.out.println("<3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3");
+                //System.out.println("<3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3");
                 List<Long> oldsIds = DataManager.getInstance().getImageIdsFromTitle(imageList.getTitle());
-                System.out.println("<3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3");
+                //System.out.println("<3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3");
 
 
                 List<Long> mergedIds = new ArrayList<>(oldsIds);
@@ -168,7 +168,7 @@ public class ImageListEditorController extends CollectionListEditorController {
 
                 imageList.setImageIds(mergedIds);
 
-                System.out.println("Ids after merged" + imageList.getImageIds());
+                //System.out.println("Ids after merged" + imageList.getImageIds());
 
 
 
@@ -195,8 +195,8 @@ public class ImageListEditorController extends CollectionListEditorController {
     @FXML
     void onRemoveButtonClicked(ActionEvent event) {
         ImageView selectedTextField = listContainer.getSelectionModel().getSelectedItem();
-        System.out.println("URL: " + selectedTextField.getImage());
-        System.out.println("ID: " + imageViewToId.get(selectedTextField));
+       // System.out.println("URL: " + selectedTextField.getImage());
+        // System.out.println("ID: " + imageViewToId.get(selectedTextField));
         try{
             DataManager.getInstance().deleteImage(imageViewToId.get(selectedTextField));
         } catch (SQLException e) {

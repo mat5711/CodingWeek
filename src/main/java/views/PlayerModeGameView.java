@@ -67,7 +67,7 @@ public class PlayerModeGameView implements SubjectObserver {
                         if (timeRemainingLabel != null) {
                             Hourglass hourglass = game.getHourglass();
                             if (hourglass != null) {
-                                System.out.println("updated label time remaining : label = " + timeRemainingLabel + " hourglass = " + hourglass);
+                                //System.out.println("updated label time remaining : label = " + timeRemainingLabel + " hourglass = " + hourglass);
                                 int timeRemaining = hourglass.getRemainingTime();
                                 timeRemainingLabel.setText(timeRemaining + " sec");
                             }
@@ -150,7 +150,7 @@ public class PlayerModeGameView implements SubjectObserver {
 
         GridPane gameGridPane = (GridPane) root.lookup("#gameGridPane");
 
-        System.out.println("PlayerModeGameView.update");
+        //System.out.println("PlayerModeGameView.update");
 
         // Cartes déjà jouées
 

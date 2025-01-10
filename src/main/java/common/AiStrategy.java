@@ -29,7 +29,7 @@ public class AiStrategy {
     }
 
     public void setJustReceivedHint(boolean b) {
-        System.out.println("setJustReceivedHint " + b);
+        //System.out.println("setJustReceivedHint " + b);
         justReceivedHint = b;
     }
 
@@ -68,7 +68,7 @@ public class AiStrategy {
 
     public AiAction act() {
         AiAction action = actionToDo();
-        System.out.println(action.action());
+        //System.out.println(action.action());
         switch (action.action()) {
             case "transformHint" -> {
                 transformHint();
@@ -90,14 +90,14 @@ public class AiStrategy {
      * Transforme l'indice reçu en une liste de cartes sur lesquelles cliquer
      */
     public void transformHint() {
-        System.out.println("transformHint");
+        //System.out.println("transformHint");
         justReceivedHint = false;
         cardsToClickOn = new ArrayList<>();
         List<String> currentAvailableStrings = game.getGrid().getAvailableStrings();
         String prompt = "Tu es un joueur dans le jeu Code Names. Ton rôle est de trouver un ENSEMBLE DE MOTS (exemple : 'mot1;mot2;mot3' | autre exemple : 'mot1') parmi une liste de mot en trouvant ceux qui sont le plus proches de l'indice donné. Tu dois trouver AU MAXIMUM " + receivedHintCount + " mots. L'INDICE est : " + receivedHint + ". Et tu dois choisir parmi les mots suivants : " + currentAvailableStrings;
         try {
             String response = client.sendPrompt(prompt);
-            System.out.println("response = " + response);
+            //System.out.println("response = " + response);
             String[] words = response.split(";");
             // clean the response
             words[words.length - 1] = words[words.length - 1].replace("\n", "");
@@ -135,7 +135,7 @@ public class AiStrategy {
         String prompt = "Tu es un joueur dans le jeu Code Names. Ton rôle est de donner un INDICE et un NOMBRE DE MOTS (au format : INDICE;NOMBRE, exemple : 'voiture;3', il est TRES IMPORTANT que tu respectes ce format avec les points virgules intermédiaires) à trouver parmi une liste de mot en trouvant ceux qui sont le plus proches de l'indice donné. Trouve l'indice qui permet donc de représenter le plus de mots de la liste SANS QUE CE MOT APPARTIENNE A CELLE CI. Tu dois créer l'indice et le nombre de mot grâce aux mots suivants : " + currentAvailableStrings;
         try {
             String response = client.sendPrompt(prompt);
-            System.out.println("response = " + response);
+            //System.out.println("response = " + response);
             // {"content":"Altitude;2\n","role":"assistant"}
             String[] words = response.split(";");
             // clean the response
