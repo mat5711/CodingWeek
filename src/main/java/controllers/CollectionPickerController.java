@@ -125,6 +125,7 @@ public class CollectionPickerController {
             System.out.println("imageTitle: " + taggedImageListTitle);
             String imageListTitle = removeTag(taggedImageListTitle);
             ImageList imagelist = getImageListFromTitle(imageListTitle);
+            assert imagelist != null;
             ImageDataManager.getInstance().delete(ImageList.class, imagelist.getId());
         }
     }
