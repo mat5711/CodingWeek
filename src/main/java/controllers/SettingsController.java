@@ -241,6 +241,11 @@ public class SettingsController {
         List<Player> bluePlayersPlayers = getPlayerInList(bluePlayerListView);
         List<Player> redPlayersPlayers = getPlayerInList(redPlayerListView);
 
+        if (bluePlayersSpies.isEmpty() || redPlayersSpies.isEmpty() || bluePlayersPlayers.isEmpty() || redPlayersPlayers.isEmpty()) {
+            PopupUtil.basicInformation("Il doit y avoir au moins un joueur dans chaque équipe, et un espion dans chaque équipe !");
+            return;
+        }
+
         // set all spies to have their boolean to true
         bluePlayersPlayers.forEach(player -> player.setSpymaster(false));
         redPlayersPlayers.forEach(player -> player.setSpymaster(false));

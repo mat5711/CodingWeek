@@ -20,6 +20,8 @@ Les instructions sur l'organisation et les attendus de la semaine se trouve dans
 
 ### Mode normal
 
+![img_5.png](img_5.png)
+
 C'est le code names que tout le monde connaît :
 - 2 équipes
 - Au moins 1 espion par équipe
@@ -28,6 +30,8 @@ C'est le code names que tout le monde connaît :
 Ce mode de jeu assez relax peut être sauvegardé dans un fichier, et restauré n'importe quand !
 
 ### Mode images
+
+![img_4.png](img_4.png)
 
 C'est la même chose mais avec des images à la place des mots.
 
@@ -74,6 +78,10 @@ Le panneau de gauche affiche des informations sur la partie actuelle. Par exempl
 Les espsions peuvent savoir quels mots ils doivent faire deviner en affichant la carte clé.
 ![img_3.png](img_3.png)
 
+Les espions doivent ensuite envoyer un indice aux joueurs, qui va s'afficher dans l'historique des indices à droite.
+![img_6.png](img_6.png)
+
+Ensuite les joueurs cliquent sur les cartes qu'ils pensent être associées
 
 # Utilisation
 
