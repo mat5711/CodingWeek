@@ -1,6 +1,7 @@
 package controllers;
 
 import common.PopupUtil;
+import common.WordChecker;
 import gameInterface.MainApp;
 import javafx.application.Platform;
 import javafx.beans.value.ChangeListener;
@@ -212,6 +213,10 @@ public class MasterModeGameController {
     public void onPlayerTurnClicked() {
 
         String hintText = hintToSend.getText();
+        if(!WordChecker.isValidWord(hintText)){
+            PopupUtil.basicInformation("L'indice est invalide !");
+            return;
+        }
         System.out.println("countToSend.getValue() = " + countToSend.getValue());
         Integer count = countToSend.getValue();
 
