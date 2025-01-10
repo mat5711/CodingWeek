@@ -94,7 +94,7 @@ public class AiStrategy {
         justReceivedHint = false;
         cardsToClickOn = new ArrayList<>();
         List<String> currentAvailableStrings = game.getGrid().getAvailableStrings();
-        String prompt = "Tu es un joueur dans le jeu Code Names. Ton rôle est de trouver un ENSEMBLE DE MOTS (exemple : 'mot1;mot2;mot3' | autre exemple : 'mot1') parmi une liste de mot en trouvant ceux qui sont le plus proches de l'indice donné. Tu dois trouver AU MAXIMUM " + receivedHintCount + " mots. L'INDICE est : " + receivedHint + ". Et tu dois choisir parmi les mots suivants : " + currentAvailableStrings;
+        String prompt = "Tu es un joueur dans le jeu Code Names. Ton rôle est de trouver un ENSEMBLE DE MOTS (exemple : 'mot1;mot2;mot3' | autre exemple : 'mot1', il est TRES IMPORTANT que tu respectes ce format avec les points virgules intermédiaires) parmi une liste de mot en trouvant ceux qui sont le plus proches de l'indice donné. Tu dois trouver AU MAXIMUM " + receivedHintCount + " mots. L'INDICE est : " + receivedHint + ". Et tu dois choisir parmi les mots suivants : " + currentAvailableStrings;
         try {
             String response = client.sendPrompt(prompt);
             System.out.println("response = " + response);
