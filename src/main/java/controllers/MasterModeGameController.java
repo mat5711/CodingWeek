@@ -11,6 +11,11 @@ import javafx.geometry.Pos;
 import javafx.geometry.VPos;
 import javafx.scene.Node;
 import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.Dialog;
+import javafx.scene.control.Label;
+import javafx.scene.control.MenuItem;
+import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.stage.FileChooser;
@@ -18,6 +23,7 @@ import model.*;
 import views.PlayerModeGameView;
 import javafx.geometry.Insets;
 
+import java.awt.*;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -58,6 +64,7 @@ public class MasterModeGameController {
     @FXML
     Button sendToPlayersButton;
 
+    /*
     @FXML
     public void initialize() {
         // si il y a un sablier, on ne peut pas sauvegarder
@@ -116,6 +123,75 @@ public class MasterModeGameController {
                 }
             });
         };
+
+     */
+
+    @FXML
+    public void initialize() {
+        // si il y a un sablier, on ne peut pas sauvegarder
+        saveMenuEntry.setDisable(game.getParameters().getReflexionTimeIntPlayer() != null || game.getParameters().getReflexionTimeIntSpy() != null);
+        //hourglassImageView.setImage(new Image(getClass().getResource("/assets/sablier.jpg").toString()));
+
+        GameGrid grid = game.getGrid();
+        GridPane gameGridPane = new GridPane();
+        gameGridPane.setId("gameGridPane");
+
+// Ratio hauteur/largeur souhaité pour les cartes
+        final double CARD_RATIO = 0.75; // par ex. height = width * 0.75
+
+// Listener pour le redimensionnement
+        ChangeListener<Number> sizeListener = (obs, oldVal, newVal) -> {
+            Platform.runLater(() -> {
+                double availableWidth = mainPane.getWidth()
+                        - (gameGridPane.getPadding().getLeft() + gameGridPane.getPadding().getRight());
+                double availableHeight = mainPane.getHeight()
+                        - (gameGridPane.getPadding().getTop() + gameGridPane.getPadding().getBottom());
+
+                availableWidth -= gameGridPane.getHgap() * (grid.getCols() - 1);
+                availableHeight -= gameGridPane.getVgap() * (grid.getRows() - 1);
+
+                double cardWidth = Math.min(
+                        availableWidth / grid.getCols(),
+                        availableHeight / (grid.getRows() * CARD_RATIO)
+                );
+                double cardHeight = cardWidth * CARD_RATIO;
+
+                // Mettre à jour la taille de toutes les cartes
+                for (Node node : gameGridPane.getChildren()) {
+                    if (node instanceof AnchorPane) {
+                        AnchorPane card = (AnchorPane) node;
+                        card.setPrefWidth(cardWidth);
+                        card.setPrefHeight(cardHeight);
+                        card.setMaxWidth(cardWidth);
+                        card.setMaxHeight(cardHeight);
+                        card.setMinWidth(0);
+                        card.setMinHeight(0);
+
+
+                        if (!card.getChildren().isEmpty() && card.getChildren().get(0) instanceof ImageView) {
+                            ImageView imgView = (ImageView) card.getChildren().get(0);
+
+                            // Préserver le ratio de l'image pour ne pas la déformer
+                            imgView.setPreserveRatio(true);
+
+
+                            imgView.fitWidthProperty().bind(card.widthProperty());
+
+                            // Pour être sûr que l'ImageView occupe toute la place disponible
+                            AnchorPane.setTopAnchor(imgView, 0.0);
+                            AnchorPane.setBottomAnchor(imgView, 0.0);
+                            AnchorPane.setLeftAnchor(imgView, 0.0);
+                            AnchorPane.setRightAnchor(imgView, 0.0);
+
+                        }
+                    }
+                }
+            });
+        };
+
+        mainPane.widthProperty().addListener(sizeListener);
+        mainPane.heightProperty().addListener(sizeListener);
+
 
 // Configurer le GridPane
         for (int i = 0; i < grid.getCols(); i++) {
