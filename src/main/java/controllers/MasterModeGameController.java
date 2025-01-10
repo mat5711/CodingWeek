@@ -189,7 +189,10 @@ public class MasterModeGameController {
                     FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/imageCardStyle.fxml"));
                     AnchorPane cardRoot = loader.load();
                     ImageCardController imageCardController = loader.getController();
-                    imageCardController.setCardImage(grid.getCell(i, j));
+
+
+
+                    imageCardController.setCardImage(grid.getImageCell(i, j));
 
                     GridPane.setHalignment(cardRoot, HPos.CENTER);
                     GridPane.setValignment(cardRoot, VPos.CENTER);
