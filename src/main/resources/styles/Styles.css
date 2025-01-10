@@ -879,3 +879,9 @@ Menu collection picker
 .button{
     -fx-font-family: "Codename Coder Free 4F";
 }
+
+
+
+#hintHistory .list-cell:empty {
+    -fx-background-color: #F4D8B5;
+}
