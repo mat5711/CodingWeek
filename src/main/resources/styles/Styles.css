@@ -833,3 +833,41 @@ Menu collection picker
      */
     -fx-fit-to-width: true;
 }
+
+
+#gameWonPage{
+    -fx-font-family: "Codename Coder Free 4F";
+    -fx-background-image: url("/image/gameWon2.jpg"); /* Assurez-vous que le chemin est correct */
+    -fx-background-size: cover;
+    -fx-background-repeat: no-repeat; /* Empêche la répétition de l'image */
+    -fx-background-position: center center; /* Centre l'image */
+}
+
+#gameWonController{
+    -fx-background-color: rgba(0, 0, 0, 0.52);
+    -fx-text-fill: #f1f0e2;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+
+#gameWonController .label{
+    -fx-text-fill: #f1f0e2;
+}
+
+#gameWonController .button{
+    -fx-text-fill: #0c0b0b;
+    -fx-border: 2px;
+    -fx-cursor: pointer;
+    -fx-border-radius: 8px;
+    -fx-background-color: rgba(255, 255, 255, 0.67);
+}
+
+#gameWonController .button:hover{
+    -fx-text-fill: #f1f0e2;
+    -fx-border: 2px;
+    -fx-cursor: hand;
+    -fx-border-radius: 8px;
+    -fx-background-color: rgba(0, 0, 0, 0.2);
+
+}

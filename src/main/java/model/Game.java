@@ -281,9 +281,9 @@ public class Game extends Observable implements Serializable {
             System.out.println("Game.isGameOver: assassin = " + grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen());
             return grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen() == 1 ? new GameOverResult(redTeam, false, "L'assassin a eu raison de l'équipe " + blueTeam.getId(), false) : new GameOverResult(blueTeam, false, "L'assassin a eu raison de l'équipe " + redTeam.getId(), false);
         } else if (remainingCardsBlue == 0) {
-            return new GameOverResult(blueTeam, false, "L'équipe " + blueTeam.getId() + " a trouvé toutes ses cartes !", false);
+            return new GameOverResult(blueTeam, false, "L'équipe " + blueTeam.getColor() + " a trouvé toutes ses cartes !", true);
         } else if (remainingCardsRed == 0) {
-            return new GameOverResult(redTeam, false, "L'équipe " + redTeam.getId() + " a trouvé toutes ses cartes !", false);
+            return new GameOverResult(redTeam, false, "L'équipe " + redTeam.getColor() + " a trouvé toutes ses cartes !", true);
         }
         //    return 2;
         //} else if (grid.getCardByTeam(2).size() == 0) {
