@@ -27,12 +27,12 @@ public class CollectionPickerController {
 
     private DataManager dataManager;
 
-    private ImageDataManager imageDataManager;
+    private DataManager imageDataManager;
 
     public CollectionPickerController(MainApp mainApp) {
         this.mainApp = mainApp;
         dataManager = DataManager.getInstance();
-        imageDataManager = ImageDataManager.getInstance();
+        imageDataManager = DataManager.getInstance();
     }
 
 
@@ -146,7 +146,7 @@ public class CollectionPickerController {
             System.out.println("imageTitle: " + taggedImageListTitle);
             String imageListTitle = removeTag(taggedImageListTitle);
             ImageList imagelist = getImageListFromTitle(imageListTitle);
-            ImageDataManager.getInstance().delete(ImageList.class, imagelist.getId());
+            DataManager.getInstance().delete(ImageList.class, imagelist.getId());
         }
     }
 

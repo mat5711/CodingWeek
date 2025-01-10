@@ -155,6 +155,31 @@ public class PlayerModeGameView implements SubjectObserver {
 
                 }
             }
+        }
+
+            for (List<GameImageCard> rowImage : game.getGrid().getImagesGrid()) {
+                for (GameImageCard gameCard : rowImage) {
+                    if (gameCard.getIsChosen() != null) {
+                        int rowNumber = gameCard.getRow();
+                        int colNumber = gameCard.getCol();
+                        // change the color of the border of the button
+
+
+                        String color = InterfaceConfiguration.getShared().getStringColorBasedOnCardType(gameCard.getCardType());
+                        String cardClass = color + "-card";
+
+
+                        Node button = gameGridPane.getChildren().get(rowNumber * game.getGrid().getCols() + colNumber);
+
+                        // Effacez toutes les classes CSS existantes et ajoutez la nouvelle classe
+                        button.getStyleClass().removeAll("red-card", "blue-card"); // Retirer d'autres classes si nécessaire
+                        button.getStyleClass().add(cardClass);
+
+//                    String newColor = InterfaceConfiguration.getShared().getStringColorBasedOnCardType(gameCard.getCardType());
+//                    gameGridPane.getChildren().get(rowNumber * game.getGrid().getCols() + colNumber).setStyle("-fx-border-color: "+newColor+";");
+
+                    }
+                }
 
             // mettre à jour joueur actuel
             Label currentTurnLabel = (Label) root.lookup("#currentTurn");
@@ -221,15 +246,27 @@ public class PlayerModeGameView implements SubjectObserver {
             int blueAgents = game.getGrid().getBlueAgents();
             int redAgents = game.getGrid().getRedAgents();
 
-            int revealedBlue = game.getGrid().getRevealedCards(CardType.BLUE_AGENT).size();
-            int revealedRed = game.getGrid().getRevealedCards(CardType.RED_AGENT).size();
+            if (game.isWordModeOn()) {
 
-            Platform.runLater(
-                    () -> {
-                        amountRemainingCards1.setText(blueAgents - revealedBlue + "");
-                        amountRemainingCards2.setText(redAgents - revealedRed + "");
-                    }
-            );
+                int revealedBlue = game.getGrid().getRevealedCards(CardType.BLUE_AGENT).size();
+                int revealedRed = game.getGrid().getRevealedCards(CardType.RED_AGENT).size();
+                Platform.runLater(
+                        () -> {
+                            amountRemainingCards1.setText(blueAgents - revealedBlue + "");
+                            amountRemainingCards2.setText(redAgents - revealedRed + "");
+                        }
+                );
+            } else {
+                int revealedBlue = game.getGrid().getRevealedImageCards(CardType.BLUE_AGENT).size();
+                int revealedRed = game.getGrid().getRevealedImageCards(CardType.RED_AGENT).size();
+
+                Platform.runLater(
+                        () -> {
+                            amountRemainingCards1.setText(blueAgents - revealedBlue + "");
+                            amountRemainingCards2.setText(redAgents - revealedRed + "");
+                        }
+                );
+            }
 
 
         }
