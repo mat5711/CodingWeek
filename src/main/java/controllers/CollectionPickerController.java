@@ -105,7 +105,11 @@ public class CollectionPickerController {
      * @return Le nom sans le tag d'une collection
      */
     private String removeTag(String taggedTitle){
-        return taggedTitle.substring(taggedTitle.indexOf(' ') + 1);
+        System.out.println("Tagged title" + taggedTitle);
+        String out =  taggedTitle.substring(taggedTitle.indexOf(' ') + 1);
+        System.out.println("tranformation :" + out);
+        return out;
+
     }
 
     @FXML

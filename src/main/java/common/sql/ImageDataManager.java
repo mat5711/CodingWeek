@@ -4,8 +4,10 @@ import model.ImageList;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -94,6 +96,11 @@ public class ImageDataManager extends DataManager {
             return;
         }
 
+//        if (true) {
+//            super.save(object);
+//            return;
+//        }
+
         ImageList imageList = (ImageList) object;
         try {
             executeInTransaction(() -> {
@@ -115,6 +122,9 @@ public class ImageDataManager extends DataManager {
             throw new RuntimeException("Failed to save ImageList", e);
         }
     }
+
+
+
 
     private void saveImageRelations(Long listId, List<Long> imageIds) throws SQLException {
         // Supprimer les anciennes relations
@@ -154,6 +164,8 @@ public class ImageDataManager extends DataManager {
             throw new RuntimeException("Failed to find ImageList by id", e);
         }
     }
+
+
 
     private void loadImageIds(ImageList imageList) throws SQLException {
         List<Long> imageIds = new ArrayList<>();
@@ -221,6 +233,24 @@ public class ImageDataManager extends DataManager {
         return imageIds;
     }
 
+    public List<Long> getImageIdsFromTitle(String title) throws SQLException {
+        List<Long> imageIds = new ArrayList<>();
+
+        String query = """
+        SELECT ii.image_id
+        FROM imagelist il
+        JOIN imagelist_imagepaths ii ON il.id = ii.parent_id
+        WHERE il.title = ?
+    """;
+
+        ResultSet rs = executeQuery(query, title);
+        while (rs.next()) {
+            imageIds.add(rs.getLong("image_id"));
+        }
+
+        return imageIds;
+    }
+
     /**
      * Récupère toutes les imagelists
      * @return Les imageslists
@@ -230,6 +260,46 @@ public class ImageDataManager extends DataManager {
             return fetch(ImageList.class);
         } catch (Exception e) {
             throw new RuntimeException("Failed to fetch all ImageLists", e);
+        }
+    }
+
+    @Override
+    public <T> List<T> fetch(Class<T> cls) {
+        if (!ImageList.class.equals(cls)) {
+            return super.fetch(cls);
+        }
+
+        try {
+            List<T> results = new ArrayList<>();
+            String query = "SELECT * FROM " + cls.getSimpleName().toLowerCase();
+
+            try (Statement stmt = DriverManager.getConnection("jdbc:sqlite:data/data.db").createStatement();
+                 ResultSet rs = stmt.executeQuery(query)) {
+
+                while (rs.next()) {
+                    ImageList imageList = new ImageList();
+                    loadMainObject(imageList, rs);
+
+                    // Charger les IDs des images associées
+                    List<Long> imageIds = new ArrayList<>();
+                    ResultSet imageRs = executeQuery(
+                            "SELECT image_id FROM imagelist_imagepaths WHERE parent_id = ? ORDER BY id",
+                            imageList.getId()
+                    );
+
+                    while (imageRs.next()) {
+                        imageIds.add(imageRs.getLong("image_id"));
+                    }
+
+                    imageList.setImageIds(imageIds);
+                    results.add((T) imageList);
+                }
+            }
+
+            return results;
+
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to fetch ImageLists", e);
         }
     }
 

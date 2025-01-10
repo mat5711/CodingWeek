@@ -19,6 +19,7 @@ public class ImageList {
     private String title;
 
     // La liste contiendra les identifiants des images dans la table images
+
     private List<Long> imageIds;
 
 

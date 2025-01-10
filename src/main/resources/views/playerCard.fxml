@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<AnchorPane xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" prefHeight="150.0" prefWidth="200.0">
+    <children>
+        <Label fx:id="nameLabel" layoutX="10.0" layoutY="10.0" text="Nom du joueur" />
+        <Label fx:id="teamLabel" layoutX="10.0" layoutY="40.0" text="Équipe" />
+        <Label fx:id="gamesPlayedLabel" layoutX="10.0" layoutY="70.0" text="Parties jouées: 0" />
+        <Label fx:id="gamesWonAsSpyLabel" layoutX="10.0" layoutY="100.0" text="Gagnées comme espion: 0" />
+        <Label fx:id="gamesWonAsPlayerLabel" layoutX="10.0" layoutY="130.0" text="Gagnées comme joueur: 0" />
+    </children>
+</AnchorPane>
