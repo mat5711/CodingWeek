@@ -199,9 +199,8 @@ public class ImageDataManager extends DataManager {
                         "DELETE FROM imagelist WHERE id = ?",
                         id
                 );
-                System.out.println("DKBJQZOEJFOQJZSVNOK");
-                notifyObservers();
             });
+            notifyObservers();
             return true;
         } catch (Exception e) {
             throw new RuntimeException("Failed to delete ImageList", e);

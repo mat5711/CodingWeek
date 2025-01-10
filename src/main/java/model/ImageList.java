@@ -35,9 +35,7 @@ public class ImageList {
     public String getTitle() { return title; }
     public void setTitle(String title) { this.title = title; }
 
-    public List<Long> getImageIds() {
-        System.out.println("TEST: " + imageIds);
-        return imageIds; }
+    public List<Long> getImageIds() {return imageIds; }
     public void setImageIds(List<Long> imageIds) { this.imageIds = new ArrayList<>(imageIds); }
 
     // Méthode utilitaire pour ajouter une image

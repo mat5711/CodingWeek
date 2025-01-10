@@ -16,6 +16,7 @@ import javafx.scene.layout.GridPane;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import model.ImageList;
+import model.WordList;
 
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -133,57 +134,72 @@ public class ImageListEditorController extends CollectionListEditorController {
         }
     }
 
+    private boolean alreadyContainThisTitle(){
+        if(justCreated){
+            List<WordList> wordlists = DataManager.getInstance().getWordLists();
+            for(WordList wordList : wordlists){
+                if(wordList.getTitle().equals(titleField.getText())){
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     @FXML
     void onSaveButtonClicked(ActionEvent event) throws SQLException {
-        System.out.println("Title: "+ imageList.getTitle());
-        System.out.println("imageList ids: "+ imageList.getImageIds());
-
-        if(titleField.getText() != null) {
-            imageList.setTitle(titleField.getText());
-
-            // S'assurer que la liste des IDs correspond aux images affichées
-            List<Long> currentIds = new ArrayList<>();
-            for (ImageView imageView : listContainer.getItems()) {
-                Long id = imageViewToId.get(imageView);
-                if (id != null) {
-                    currentIds.add(id);
-                }
-            }
-
-            System.out.println("Ids before merge: " + currentIds);
-
-            System.out.println("<3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3");
-            List<Long> oldsIds = ImageDataManager.getInstance().getImageIdsFromTitle(imageList.getTitle());
-            System.out.println("<3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3");
-
-
-            List<Long> mergedIds = new ArrayList<>(oldsIds);
-            for (Long id : currentIds) {
-                if (!mergedIds.contains(id)) {
-                    mergedIds.add(id);
-                }
-            }
-
-            imageList.setImageIds(mergedIds);
-
-            System.out.println("Ids after merged" + imageList.getImageIds());
-
-
-
-
-
-            try {
-                ImageDataManager.getInstance().save(imageList);
-                showSuccessAlert("Sauvegarde réussie", "La liste d'images a été sauvegardée avec succès.");
-            } catch (Exception e) {
-                e.printStackTrace();
-                showErrorAlert("Erreur de sauvegarde", e.getMessage());
-            }
-
-
-        } else {
-            System.out.println("textfield text is null");
+        if(alreadyContainThisTitle()){
+           showAlertInvalidTitle();
         }
+        else{
+            if(titleField.getText() != null) {
+                imageList.setTitle(titleField.getText());
+
+                // S'assurer que la liste des IDs correspond aux images affichées
+                List<Long> currentIds = new ArrayList<>();
+                for (ImageView imageView : listContainer.getItems()) {
+                    Long id = imageViewToId.get(imageView);
+                    if (id != null) {
+                        currentIds.add(id);
+                    }
+                }
+
+                System.out.println("Ids before merge: " + currentIds);
+
+                System.out.println("<3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3");
+                List<Long> oldsIds = ImageDataManager.getInstance().getImageIdsFromTitle(imageList.getTitle());
+                System.out.println("<3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3 <3");
+
+
+                List<Long> mergedIds = new ArrayList<>(oldsIds);
+                for (Long id : currentIds) {
+                    if (!mergedIds.contains(id)) {
+                        mergedIds.add(id);
+                    }
+                }
+
+                imageList.setImageIds(mergedIds);
+
+                System.out.println("Ids after merged" + imageList.getImageIds());
+
+
+
+
+
+                try {
+                    ImageDataManager.getInstance().save(imageList);
+                    showSuccessAlert("Sauvegarde réussie", "La liste d'images a été sauvegardée avec succès.");
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    showErrorAlert("Erreur de sauvegarde", e.getMessage());
+                }
+
+
+            } else {
+                System.out.println("textfield text is null");
+            }
+        }
+
 
 
     }
