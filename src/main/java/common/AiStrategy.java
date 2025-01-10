@@ -132,7 +132,7 @@ public class AiStrategy {
         List<String> currentAvailableStrings = game.getGrid().getGreenStringsByNumberNotRevealed(2);
         // retirer ceux qui sont déjà découverts
 
-        String prompt = "Tu es un joueur dans le jeu Code Names. Ton rôle est de donner un INDICE et un NOMBRE DE MOTS (au format : INDICE;NOMBRE, exemple : 'voiture;3') à trouver parmi une liste de mot en trouvant ceux qui sont le plus proches de l'indice donné. Trouve l'indice qui permet donc de représenter le plus de mots de la liste SANS QUE CE MOT APPARTIENNE A CELLE CI. Tu dois créer l'indice et le nombre de mot grâce aux mots suivants : " + currentAvailableStrings;
+        String prompt = "Tu es un joueur dans le jeu Code Names. Ton rôle est de donner un INDICE et un NOMBRE DE MOTS (au format : INDICE;NOMBRE, exemple : 'voiture;3', il est TRES IMPORTANT que tu respectes ce format avec les points virgules intermédiaires) à trouver parmi une liste de mot en trouvant ceux qui sont le plus proches de l'indice donné. Trouve l'indice qui permet donc de représenter le plus de mots de la liste SANS QUE CE MOT APPARTIENNE A CELLE CI. Tu dois créer l'indice et le nombre de mot grâce aux mots suivants : " + currentAvailableStrings;
         try {
             String response = client.sendPrompt(prompt);
             System.out.println("response = " + response);

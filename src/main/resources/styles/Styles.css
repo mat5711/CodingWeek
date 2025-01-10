@@ -318,8 +318,8 @@
 
 
 .white-card {
-    -fx-border-color: #F7E0C4;
-    -fx-background-color: #F4D8B5;
+    -fx-border-color: #e8e8dc;
+    -fx-background-color: #dad4cc;
     -fx-border-width: 10;
     -fx-border-radius: 5;
     -fx-background-radius: 10;
@@ -870,4 +870,12 @@ Menu collection picker
     -fx-border-radius: 8px;
     -fx-background-color: rgba(0, 0, 0, 0.2);
 
+}
+
+.list-view{
+    -fx-font-family: "Codename Coder Free 4F";
+}
+
+.button{
+    -fx-font-family: "Codename Coder Free 4F";
 }
