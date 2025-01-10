@@ -1,5 +1,6 @@
 package controllers;
 
+import common.PopupUtil;
 import common.sql.DataManager;
 import common.sql.services.ImageListService;
 import javafx.animation.ScaleTransition;
@@ -256,15 +257,25 @@ public class SettingsController {
 
         //Récupération des champs pour les envoyer dans GameParameters lorsqu'on appuie sur le bouton Next
         String gridSizeText = this.sizeOfGrid.getValue();
+
         String themeListText = this.themeList.getValue();
+        if (themeListText == null) {
+            PopupUtil.basicInformation("Choisissez un thème.");
+            return;
+        }
 
         boolean checkBoxClickedSpy = this.timeLimitSpy.isSelected();
         boolean checkBoxClickedPlayer = this.timeLimitPlayer.isSelected();
 
 
+        int gridSizeInt = 3;
+        try {
+            gridSizeInt = Integer.parseInt(gridSizeText);
 
-        int numberPlayersInt = Integer.parseInt("3"); // à changer en récupérant le nombre dans chaque list view
-        int gridSizeInt = Integer.parseInt(gridSizeText);
+        } catch (Exception e) {
+            PopupUtil.basicInformation("Entrez une taille de grille valide.");
+            return;
+        }
 
 
         Integer reflexionTimeIntSpy = null;
@@ -282,7 +293,7 @@ public class SettingsController {
         }
 
 
-        GameParameters parameters = new GameParameters(numberPlayersInt, gridSizeInt, themeListText, checkBoxClickedSpy,
+        GameParameters parameters = new GameParameters(gridSizeInt, themeListText, checkBoxClickedSpy,
                 checkBoxClickedPlayer, reflexionTimeIntSpy, reflexionTimeIntPlayer, hourglassSpy, hourglassPlayer
         ,wordMode, bluePlayers, redPlayers);
         Game game = new Game(parameters);
