@@ -132,21 +132,40 @@ public class Game extends Observable implements Serializable {
     * @return null si carte mal choisie, 1/2 selon que l'équipe 1/2 a le droit de continuer a jouer
      */
     public Integer onPlayerClicked(int row, int col) {
-        GameCard card = grid.getCell(row, col);
-        notifyObservers();
+        if (isWordModeOn()) {
 
-        if (card == null) {
-            throw new RuntimeException("Cellule vide en position " + row + ", " + col);
+            GameCard card = grid.getCell(row, col);
+            notifyObservers();
+
+            if (card == null) {
+                throw new RuntimeException("Cellule vide en position " + row + ", " + col);
+            }
+
+            if (card.getIsChosen() != null) {
+                return -1;
+            }
+
+            // renvoie null (carte mal choisie) si la carte est mal choisie ET que ce n'est pas un neutral
+            Integer verify = card.verify(playingTeam) == null  ? null : playingTeam.getId();
+            notifyObservers();
+            return verify;
+        } else {
+            GameImageCard card = grid.getImageCell(row, col);
+            notifyObservers();
+
+            if (card == null) {
+                throw new RuntimeException("Cellule vide en position " + row + ", " + col);
+            }
+
+            if (card.getIsChosen() != null) {
+                return -1;
+            }
+
+            // renvoie null (carte mal choisie) si la carte est mal choisie ET que ce n'est pas un neutral
+            Integer verify = card.verify(playingTeam) == null  ? null : playingTeam.getId();
+            notifyObservers();
+            return verify;
         }
-
-        if (card.getIsChosen() != null) {
-            return -1;
-        }
-
-        // renvoie null (carte mal choisie) si la carte est mal choisie ET que ce n'est pas un neutral
-        Integer verify = card.verify(playingTeam) == null  ? null : playingTeam.getId();
-        notifyObservers();
-        return verify;
     }
 
 
@@ -273,23 +292,43 @@ public class Game extends Observable implements Serializable {
      * @return null si la partie n'est pas terminée, -1 si la partie est terminée mais qu'il n'y a pas de gagnant, 1 si l'équipe 1 a gagné, 2 si l'équipe 2 a gagné
      */
     public GameOverResult isGameOver() {
+        if (wordMode) {
 
-        int revealedBlue = grid.getRevealedCards(CardType.BLUE_AGENT).size();
-        int revealedRed = grid.getRevealedCards(CardType.RED_AGENT).size();
+            int revealedBlue = grid.getRevealedCards(CardType.BLUE_AGENT).size();
+            int revealedRed = grid.getRevealedCards(CardType.RED_AGENT).size();
 
-        int remainingCardsBlue = grid.getBlueAgents() - revealedBlue;
-        int remainingCardsRed = grid.getRedAgents() - revealedRed;
+            int remainingCardsBlue = grid.getBlueAgents() - revealedBlue;
+            int remainingCardsRed = grid.getRedAgents() - revealedRed;
 
-        boolean isAssassinPresent = grid.getCardByType(CardType.ASSASSIN).size() > 0;
+            boolean isAssassinPresent = grid.getCardByType(CardType.ASSASSIN).size() > 0;
 
 
-        if (isAssassinPresent && grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen() != null) {
-            System.out.println("Game.isGameOver: assassin = " + grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen());
-            return grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen() == 1 ? new GameOverResult(redTeam, false, "L'assassin a eu raison de l'équipe " + blueTeam.getId(), false) : new GameOverResult(blueTeam, false, "L'assassin a eu raison de l'équipe " + redTeam.getId(), false);
-        } else if (remainingCardsBlue == 0) {
-            return new GameOverResult(blueTeam, false, "L'équipe " + blueTeam.getColor() + " a trouvé toutes ses cartes !", true);
-        } else if (remainingCardsRed == 0) {
-            return new GameOverResult(redTeam, false, "L'équipe " + redTeam.getColor() + " a trouvé toutes ses cartes !", true);
+            if (isAssassinPresent && grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen() != null) {
+                System.out.println("Game.isGameOver: assassin = " + grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen());
+                return grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen() == 1 ? new GameOverResult(redTeam, false, "L'assassin a eu raison de l'équipe " + blueTeam.getId(), false) : new GameOverResult(blueTeam, false, "L'assassin a eu raison de l'équipe " + redTeam.getId(), false);
+            } else if (remainingCardsBlue == 0) {
+                return new GameOverResult(blueTeam, false, "L'équipe " + blueTeam.getColor() + " a trouvé toutes ses cartes !", true);
+            } else if (remainingCardsRed == 0) {
+                return new GameOverResult(redTeam, false, "L'équipe " + redTeam.getColor() + " a trouvé toutes ses cartes !", true);
+            }
+        } else {
+            int revealedBlue = grid.getRevealedImageCards(CardType.BLUE_AGENT).size();
+            int revealedRed = grid.getRevealedImageCards(CardType.RED_AGENT).size();
+
+            int remainingCardsBlue = grid.getBlueAgents() - revealedBlue;
+            int remainingCardsRed = grid.getRedAgents() - revealedRed;
+
+            boolean isAssassinPresent = grid.getCardByType(CardType.ASSASSIN).size() > 0;
+
+
+            if (isAssassinPresent && grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen() != null) {
+                System.out.println("Game.isGameOver: assassin = " + grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen());
+                return grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen() == 1 ? new GameOverResult(redTeam, false, "L'assassin a eu raison de l'équipe " + blueTeam.getId(), false) : new GameOverResult(blueTeam, false, "L'assassin a eu raison de l'équipe " + redTeam.getId(), false);
+            } else if (remainingCardsBlue == 0) {
+                return new GameOverResult(blueTeam, false, "L'équipe " + blueTeam.getColor() + " a trouvé toutes ses cartes !", true);
+            } else if (remainingCardsRed == 0) {
+                return new GameOverResult(redTeam, false, "L'équipe " + redTeam.getColor() + " a trouvé toutes ses cartes !", true);
+            }
         }
         //    return 2;
         //} else if (grid.getCardByTeam(2).size() == 0) {

@@ -8,7 +8,10 @@ import model.Observable;
 import model.WordList;
 
 import java.io.File;
+import java.io.IOException;
 import java.lang.reflect.Field;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.sql.*;
 import java.util.Date;
 import java.util.*;
@@ -34,6 +37,7 @@ public class DataManager extends Observable {
         super();
         this.cache = new HashMap<>();
         initializeDatabase();
+        initializeImageTables();
     }
 
 
@@ -50,7 +54,7 @@ public class DataManager extends Observable {
             }
 
             // Connexion SQLite
-            connection = DriverManager.getConnection("jdbc:sqlite:data/data.db");
+            connection = DriverManager.getConnection("jdbc:sqlite:data/data.db?busy_timeout=5000");
         } catch (SQLException e) {
             throw new RuntimeException("Failed to initialize database", e);
         }
@@ -150,131 +154,201 @@ public class DataManager extends Observable {
      * @throws IllegalArgumentException Si l'objet n'est pas annoté avec @PersistentModel.
      */
     public <T> void save(T object) {
-        if (!isPersistentModel(object.getClass())) {
-            throw new IllegalArgumentException("Object must be marked with @PersistentModel");
-        }
+        if (!(object instanceof ImageList)) {
+            if (!isPersistentModel(object.getClass())) {
+                throw new IllegalArgumentException("Object must be marked with @PersistentModel");
+            }
 
-        try {
-            Class<?> cls = object.getClass();
-            createTableIfNotExists(cls);
+            try {
+                Class<?> cls = object.getClass();
+                createTableIfNotExists(cls);
 
-            connection.setAutoCommit(false);
+                connection.setAutoCommit(false);
 
-            // Gestion de l'objet principal
-            Long objectId = saveMainObject(object);
+                // Gestion de l'objet principal
+                Long objectId = saveMainObject(object);
 
-            // Gestion des collections
-            for (Field field : cls.getDeclaredFields()) {
-                if (Collection.class.isAssignableFrom(field.getType())) {
-                    field.setAccessible(true);
-                    Collection<?> collection = (Collection<?>) field.get(object);
-                    saveCollection(objectId, collection, cls.getSimpleName(), field.getName());
+                // Gestion des collections
+                for (Field field : cls.getDeclaredFields()) {
+                    if (Collection.class.isAssignableFrom(field.getType())) {
+                        field.setAccessible(true);
+                        Collection<?> collection = (Collection<?>) field.get(object);
+                        saveCollection(objectId, collection, cls.getSimpleName(), field.getName());
+                    }
+                }
+
+                connection.commit();
+
+                // Mise à jour du cache
+                updateCache(object);
+
+            } catch (Exception e) {
+                try {
+                    connection.rollback();
+                } catch (SQLException ex) {
+                    throw new RuntimeException("Failed to rollback", ex);
+                }
+                throw new RuntimeException("Failed to save object", e);
+            } finally {
+                try {
+                    connection.setAutoCommit(true);
+                } catch (SQLException e) {
+                    throw new RuntimeException("Failed to restore autocommit", e);
                 }
             }
-
-            connection.commit();
-
-            // Mise à jour du cache
-            updateCache(object);
-
-        } catch (Exception e) {
+        } else {
+            ImageList imageList = (ImageList) object;
             try {
-                connection.rollback();
-            } catch (SQLException ex) {
-                throw new RuntimeException("Failed to rollback", ex);
-            }
-            throw new RuntimeException("Failed to save object", e);
-        } finally {
-            try {
-                connection.setAutoCommit(true);
-            } catch (SQLException e) {
-                throw new RuntimeException("Failed to restore autocommit", e);
+                executeInTransaction(() -> {
+                    // Sauvegarder l'objet principal
+                    Long listId = null;
+                    try {
+                        listId = saveMainObject(imageList);
+                    } catch (Exception e) {
+                        throw new RuntimeException(e);
+                    }
+                    imageList.setId(listId);
+
+                    // Sauvegarder les relations avec les images
+                    saveImageRelations(listId, imageList.getImageIds());
+                    System.out.println("Saved " + imageList.getImageIds().size() + " images");
+                    notifyObservers();
+                });
+            } catch (Exception e) {
+                throw new RuntimeException("Failed to save ImageList", e);
             }
         }
     }
-
 
 
     /**
      * Récupère un objet de la base de données par son identifiant.
+     *
      * @param cls La classe du modèle de données.
-     * @param id L'identifiant de l'objet.
+     * @param id  L'identifiant de l'objet.
      * @param <T> Le type de l'objet.
      * @return L'objet trouvé ou null si non trouvé.
      */
     public <T> T findById(Class<T> cls, Long id) {
-        validatePersistentModel(cls);
+        if (!ImageList.class.equals(cls)) {
 
-        try {
-            String query = "SELECT * FROM " + cls.getSimpleName().toLowerCase() + " WHERE id = ?";
-            try (PreparedStatement pstmt = connection.prepareStatement(query)) {
-                pstmt.setLong(1, id);
-                ResultSet rs = pstmt.executeQuery();
+            validatePersistentModel(cls);
+
+            try {
+                String query = "SELECT * FROM " + cls.getSimpleName().toLowerCase() + " WHERE id = ?";
+                try (PreparedStatement pstmt = connection.prepareStatement(query)) {
+                    pstmt.setLong(1, id);
+                    ResultSet rs = pstmt.executeQuery();
+
+                    if (rs.next()) {
+                        T object = cls.getDeclaredConstructor().newInstance();
+                        loadMainObject(object, rs);
+                        loadCollections(object);
+                        return object;
+                    }
+                }
+            } catch (Exception e) {
+                throw new RuntimeException("Failed to find object by id: " + e.getMessage(), e);
+            }
+
+            return null;
+        } else {
+            try {
+                ImageList imageList = (ImageList) cls.getDeclaredConstructor().newInstance();
+
+                ResultSet rs = executeQuery(
+                        "SELECT * FROM imagelist WHERE id = ?",
+                        id
+                );
 
                 if (rs.next()) {
-                    T object = cls.getDeclaredConstructor().newInstance();
-                    loadMainObject(object, rs);
-                    loadCollections(object);
-                    return object;
+                    loadMainObject(imageList, rs);
+                    loadImageIds(imageList);
+                    return (T) imageList;
                 }
-            }
-        } catch (Exception e) {
-            throw new RuntimeException("Failed to find object by id: " + e.getMessage(), e);
-        }
 
-        return null;
+                return null;
+            } catch (Exception e) {
+                throw new RuntimeException("Failed to find ImageList by id", e);
+            }
+        }
     }
 
     /**
      * Supprime un objet de la base de données par son identifiant.
+     *
      * @param cls La classe du modèle de données.
-     * @param id L'identifiant de l'objet.
+     * @param id  L'identifiant de l'objet.
      * @return true si l'objet a été supprimé, false sinon.
      */
     public <T> boolean delete(Class<T> cls, Long id) {
-        validatePersistentModel(cls);
+        if (!ImageList.class.equals(cls)) {
 
-        try {
-            connection.setAutoCommit(false);
+            validatePersistentModel(cls);
 
-            // Delete collections first
-            Field[] fields = cls.getDeclaredFields();
-            for (Field field : fields) {
-                if (Collection.class.isAssignableFrom(field.getType())) {
-                    String tableName = cls.getSimpleName().toLowerCase() + "_" + field.getName().toLowerCase();
-                    String deleteQuery = "DELETE FROM " + tableName + " WHERE parent_id = ?";
-                    try (PreparedStatement pstmt = connection.prepareStatement(deleteQuery)) {
-                        pstmt.setLong(1, id);
-                        pstmt.executeUpdate();
+            try {
+                connection.setAutoCommit(false);
+
+                // Delete collections first
+                Field[] fields = cls.getDeclaredFields();
+                for (Field field : fields) {
+                    if (Collection.class.isAssignableFrom(field.getType())) {
+                        String tableName = cls.getSimpleName().toLowerCase() + "_" + field.getName().toLowerCase();
+                        String deleteQuery = "DELETE FROM " + tableName + " WHERE parent_id = ?";
+                        try (PreparedStatement pstmt = connection.prepareStatement(deleteQuery)) {
+                            pstmt.setLong(1, id);
+                            pstmt.executeUpdate();
+                        }
                     }
                 }
+
+                // Delete main object
+                String deleteQuery = "DELETE FROM " + cls.getSimpleName().toLowerCase() + " WHERE id = ?";
+                try (PreparedStatement pstmt = connection.prepareStatement(deleteQuery)) {
+                    pstmt.setLong(1, id);
+                    int affectedRows = pstmt.executeUpdate();
+
+                    connection.commit();
+                    notifyObservers();
+                    return affectedRows > 0;
+                }
+
+            } catch (Exception e) {
+                try {
+                    connection.rollback();
+                } catch (SQLException ex) {
+                    throw new RuntimeException("Failed to rollback transaction", ex);
+                }
+                throw new RuntimeException("Failed to delete object: " + e.getMessage(), e);
+            } finally {
+                try {
+                    connection.setAutoCommit(true);
+                } catch (SQLException e) {
+                    throw new RuntimeException("Failed to restore autocommit", e);
+                }
             }
+        } else {
 
-            // Delete main object
-            String deleteQuery = "DELETE FROM " + cls.getSimpleName().toLowerCase() + " WHERE id = ?";
-            try (PreparedStatement pstmt = connection.prepareStatement(deleteQuery)) {
-                pstmt.setLong(1, id);
-                int affectedRows = pstmt.executeUpdate();
-
-                connection.commit();
+            try {
+                executeInTransaction(() -> {
+                    // Supprimer d'abord les relations avec les images
+                    executeUpdate(
+                            "DELETE FROM imagelist_imagepaths WHERE parent_id = ?",
+                            id
+                    );
+                    // Ensuite supprimer l'ImageList elle-même
+                    executeUpdate(
+                            "DELETE FROM imagelist WHERE id = ?",
+                            id
+                    );
+                });
                 notifyObservers();
-                return affectedRows > 0;
-            }
-
-        } catch (Exception e) {
-            try {
-                connection.rollback();
-            } catch (SQLException ex) {
-                throw new RuntimeException("Failed to rollback transaction", ex);
-            }
-            throw new RuntimeException("Failed to delete object: " + e.getMessage(), e);
-        } finally {
-            try {
-                connection.setAutoCommit(true);
-            } catch (SQLException e) {
-                throw new RuntimeException("Failed to restore autocommit", e);
+                return true;
+            } catch (Exception e) {
+                throw new RuntimeException("Failed to delete ImageList", e);
             }
         }
+
     }
 
 
@@ -395,39 +469,75 @@ public class DataManager extends Observable {
     }
 
 
-
     // Récupération des objets
     public <T> List<T> fetch(Class<T> cls) {
-        System.out.println("Fetching objects of class: " + cls.getName());
-        System.out.println(Arrays.toString(cls.getAnnotations()));
-        if (!isPersistentModel(cls)) {
-            throw new IllegalArgumentException("In fetch method, Class must be marked with @PersistentModel.\n This class: " + cls.getSimpleName());
-        }
+        if (!ImageList.class.equals(cls)) {
 
-        try {
-            createTableIfNotExists(cls);
+            System.out.println("Fetching objects of class: " + cls.getName());
 
-            List<T> results = new ArrayList<>();
-            String query = "SELECT * FROM " + cls.getSimpleName().toLowerCase();
-
-            try (Statement stmt = connection.createStatement();
-                 ResultSet rs = stmt.executeQuery(query)) {
-
-                while (rs.next()) {
-                    T object = cls.getDeclaredConstructor().newInstance();
-                    loadMainObject(object, rs);
-                    loadCollections(object);
-                    results.add(object);
-                }
+            System.out.println(Arrays.toString(cls.getAnnotations()));
+            if (!isPersistentModel(cls)) {
+                throw new IllegalArgumentException("In fetch method, Class must be marked with @PersistentModel.\n This class: " + cls.getSimpleName());
             }
 
-            // Mise à jour du cache
-            cache.put(cls, new ArrayList<>(results));
+            try {
+                createTableIfNotExists(cls);
 
-            return results;
+                List<T> results = new ArrayList<>();
+                String query = "SELECT * FROM " + cls.getSimpleName().toLowerCase();
 
-        } catch (Exception e) {
-            throw new RuntimeException("Failed to fetch objects", e);
+                try (Statement stmt = connection.createStatement();
+                     ResultSet rs = stmt.executeQuery(query)) {
+
+                    while (rs.next()) {
+                        T object = cls.getDeclaredConstructor().newInstance();
+                        loadMainObject(object, rs);
+                        loadCollections(object);
+                        results.add(object);
+                    }
+                }
+
+                // Mise à jour du cache
+                cache.put(cls, new ArrayList<>(results));
+
+                return results;
+
+            } catch (Exception e) {
+                throw new RuntimeException("Failed to fetch objects", e);
+            }
+        } else {
+            try {
+                List<T> results = new ArrayList<>();
+                String query = "SELECT * FROM " + cls.getSimpleName().toLowerCase();
+
+                try (Statement stmt = DriverManager.getConnection("jdbc:sqlite:data/data.db").createStatement();
+                     ResultSet rs = stmt.executeQuery(query)) {
+
+                    while (rs.next()) {
+                        ImageList imageList = new ImageList();
+                        loadMainObject(imageList, rs);
+
+                        // Charger les IDs des images associées
+                        List<Long> imageIds = new ArrayList<>();
+                        ResultSet imageRs = executeQuery(
+                                "SELECT image_id FROM imagelist_imagepaths WHERE parent_id = ? ORDER BY id",
+                                imageList.getId()
+                        );
+
+                        while (imageRs.next()) {
+                            imageIds.add(imageRs.getLong("image_id"));
+                        }
+
+                        imageList.setImageIds(imageIds);
+                        results.add((T) imageList);
+                    }
+                }
+
+                return results;
+
+            } catch (Exception e) {
+                throw new RuntimeException("Failed to fetch ImageLists", e);
+            }
         }
     }
 
@@ -586,4 +696,172 @@ public class DataManager extends Observable {
             throw new RuntimeException("Failed to fetch all ImageLists", e);
         }
     }
+
+
+    /// ghiulrgelbgvrelf bvtrjhv trbjlhv btrjb trvjhbv tr
+    private void initializeImageTables() {
+        try {
+            // also create
+            /*
+            CREATE TABLE imagelist (id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT);
+CREATE TABLE imagelist_imageids (id INTEGER PRIMARY KEY AUTOINCREMENT, parent_id INTEGER, value TEXT, FOREIGN KEY(parent_id) REFERENCES imagelist(id));
+             */
+            executeUpdate("CREATE TABLE IF NOT EXISTS imagelist (" +
+                    "id INTEGER PRIMARY KEY AUTOINCREMENT," +
+                    "title TEXT NOT NULL)");
+
+            executeUpdate("CREATE TABLE IF NOT EXISTS imagelist_imageids (" +
+                    "id INTEGER PRIMARY KEY AUTOINCREMENT," +
+                    "parent_id INTEGER," +
+                    "value TEXT," +
+                    "FOREIGN KEY(parent_id) REFERENCES imagelist(id))");
+
+            executeUpdate(
+                    "CREATE TABLE IF NOT EXISTS images (" +
+                            "id INTEGER PRIMARY KEY AUTOINCREMENT," +
+                            "filename TEXT NOT NULL," +
+                            "data BLOB NOT NULL," +
+                            "size INTEGER NOT NULL," +
+                            "mime_type TEXT NOT NULL," +
+                            "upload_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP)"
+            );
+
+            executeUpdate(
+                    "CREATE TABLE IF NOT EXISTS imagelist_imagepaths (" +
+                            "id INTEGER PRIMARY KEY AUTOINCREMENT," +
+                            "parent_id INTEGER," +
+                            "image_id INTEGER," +
+                            "FOREIGN KEY(parent_id) REFERENCES imagelist(id)," +
+                            "FOREIGN KEY(image_id) REFERENCES images(id))"
+            );
+        } catch (SQLException e) {
+            throw new RuntimeException("Failed to create image tables", e);
+        }
+    }
+
+    public Long saveImage(Path imagePath) throws IOException, SQLException {
+        if (!Files.exists(imagePath)) {
+            throw new IOException("Image file not found: " + imagePath);
+        }
+
+        String fileName = imagePath.getFileName().toString().toLowerCase();
+//        if (!fileName.endsWith(".png")) {
+//            throw new IOException("Only PNG files are supported");
+//        }
+
+        byte[] imageData = Files.readAllBytes(imagePath);
+
+        executeInTransaction(() -> {
+            executeUpdate(
+                    "INSERT INTO images (filename, data, size, mime_type) VALUES (?, ?, ?, ?)",
+                    fileName, imageData, imageData.length, "image/png"
+            );
+        });
+        notifyObservers();
+        ResultSet rs = executeQuery("SELECT last_insert_rowid()");
+        if (rs.next()) {
+            notifyObservers();
+            return rs.getLong(1);
+        }
+        throw new SQLException("Failed to get generated image ID");
+    }
+
+    public StoredImage getImage(Long imageId) throws SQLException {
+        ResultSet rs = executeQuery("SELECT * FROM images WHERE id = ?", imageId);
+        if (rs.next()) {
+            return new StoredImage(
+                    rs.getBytes("data"),
+                    rs.getString("filename")
+            );
+        }
+        return null;
+    }
+
+
+
+    private void saveImageRelations(Long listId, List<Long> imageIds) throws SQLException {
+        // Supprimer les anciennes relations
+        executeUpdate("DELETE FROM imagelist_imagepaths WHERE parent_id = ?", listId);
+
+        // Ajouter les nouvelles relations
+        for (Long imageId : imageIds) {
+            executeUpdate(
+                    "INSERT INTO imagelist_imagepaths (parent_id, image_id) VALUES (?, ?)",
+                    listId, imageId
+            );
+        }
+    }
+
+
+
+    private void loadImageIds(ImageList imageList) throws SQLException {
+        List<Long> imageIds = new ArrayList<>();
+        ResultSet rs = executeQuery(
+                "SELECT image_id FROM imagelist_imagepaths WHERE parent_id = ? ORDER BY id",
+                imageList.getId()
+        );
+
+        while (rs.next()) {
+            imageIds.add(rs.getLong("image_id"));
+        }
+
+        imageList.setImageIds(imageIds);
+    }
+
+
+    public void deleteImage(Long imageId) throws SQLException {
+        executeInTransaction(() -> {
+            // Supprimer d'abord les références dans les listes
+            executeUpdate(
+                    "DELETE FROM imagelist_imagepaths WHERE image_id = ?",
+                    imageId
+            );
+
+            // Ensuite supprimer l'image elle-même
+            executeUpdate(
+                    "DELETE FROM images WHERE id = ?",
+                    imageId
+            );
+        });
+    }
+
+    public List<Long> getAllImageIds() throws SQLException {
+        List<Long> imageIds = new ArrayList<>();
+        ResultSet rs = executeQuery("SELECT id FROM images");
+        while (rs.next()) {
+            imageIds.add(rs.getLong("id"));
+        }
+        return imageIds;
+    }
+
+    public List<Long> getImageIdsFromTitle(String title) throws SQLException {
+        List<Long> imageIds = new ArrayList<>();
+
+        String query = """
+        SELECT ii.image_id
+        FROM imagelist il
+        JOIN imagelist_imagepaths ii ON il.id = ii.parent_id
+        WHERE il.title = ?
+    """;
+
+        ResultSet rs = executeQuery(query, title);
+        while (rs.next()) {
+            imageIds.add(rs.getLong("image_id"));
+        }
+
+        return imageIds;
+    }
+
+    /**
+     * Récupère toutes les imagelists
+     * @return Les imageslists
+     */
+    public List<ImageList> getAllImageLists(){
+        try{
+            return fetch(ImageList.class);
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to fetch all ImageLists", e);
+        }
+    }
+
 }

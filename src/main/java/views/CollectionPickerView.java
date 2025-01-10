@@ -17,7 +17,7 @@ public class CollectionPickerView implements SubjectObserver {
 
     private DataManager dataManager = DataManager.getInstance();
 
-    private ImageDataManager imageDataManager = ImageDataManager.getInstance();
+    private DataManager imageDataManager = DataManager.getInstance();
 
     /**
      * Le parent
@@ -26,7 +26,6 @@ public class CollectionPickerView implements SubjectObserver {
 
     public CollectionPickerView(MainApp mainApp) {
         DataManager.getInstance().addObserver(this);
-        ImageDataManager.getInstance().addObserver(this);
         root = SceneLoader.loadFXML("collectionPicker.fxml", new CollectionPickerController(mainApp));
     }
 

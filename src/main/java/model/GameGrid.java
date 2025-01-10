@@ -6,6 +6,7 @@ import common.sql.ImageDataManager;
 import java.io.Serializable;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 
@@ -154,7 +155,7 @@ public class GameGrid implements Serializable {
 
         int neutrals = calculateNeutrals(totalCards);
 
-        List<Long> ids = ImageDataManager.getInstance().getImageIdsFromTitle(thematic);
+        List<Long> ids = DataManager.getInstance().getImageIdsFromTitle(thematic);
 
 
         if (ids.size() < totalCards) {
@@ -320,17 +321,6 @@ public class GameGrid implements Serializable {
         return cards;
     }
 
-    public List<GameCard> getWellPlacedCardsByTeam(Team team) {
-        List<GameCard> cards = new ArrayList<>();
-        for (List<GameCard> row : grid) {
-            for (GameCard card : row) {
-                if (card.getIsChosen() != null && card.getIsChosen() == team.getId() && card.getCardType() == team.getTeamColor()) {
-                    cards.add(card);
-                }
-            }
-        }
-        return cards;
-    }
 
     /**
      * Retourne toutes les cartes d'une équipe donnée
@@ -379,4 +369,15 @@ public class GameGrid implements Serializable {
     }
 
 
+    public List<GameImageCard> getRevealedImageCards(CardType type) {
+        List<GameImageCard> revealedCards = new ArrayList<>();
+        for (List<GameImageCard> row : imagesGrid) {
+            for (GameImageCard card : row) {
+                if (card.getIsChosen() != null && card.getCardType() == type) {
+                    revealedCards.add(card);
+                }
+            }
+        }
+        return revealedCards;
+    }
 }
