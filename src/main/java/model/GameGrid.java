@@ -99,7 +99,7 @@ public class GameGrid implements Serializable {
 
     private void distributeCards() {
         if(isWordModeOn){
-            initializeWordCards();
+            distributeWordCards();
         } else{
             distributeImageCards();
         }
@@ -140,6 +140,7 @@ public class GameGrid implements Serializable {
 
         Collections.shuffle(gameWordCards);
 
+        this.gameCards = gameWordCards;
 
 
     }
