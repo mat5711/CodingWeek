@@ -26,6 +26,7 @@ import views.MasterModeGameView;
 
 import javafx.util.Duration;
 
+import javax.xml.crypto.Data;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -298,6 +299,16 @@ public class SettingsController {
             hourglassPlayer = new Hourglass(reflexionTimeIntPlayer * 1000);
         }
 
+        int count = 0;
+        if (wordMode) {
+            count = WordListService.getWordListByTitle(themeListText).getWords().size();
+        } else {
+            count = ImageListService.getImageListByTitle(themeListText).getImageIds().size();
+        }
+        if (gridSizeInt * gridSizeInt > count) {
+            PopupUtil.basicInformation("La taille de la grille est trop grande pour le thème choisi.");
+            return;
+        }
 
         GameParameters parameters = new GameParameters(gridSizeInt, themeListText, checkBoxClickedSpy,
                 checkBoxClickedPlayer, reflexionTimeIntSpy, reflexionTimeIntPlayer, hourglassSpy, hourglassPlayer

@@ -121,6 +121,7 @@ public class GameGrid implements Serializable {
         List<String> words = getWordListByTitle().getWords();
 
         if (words.size() < totalCards) {
+
             throw new IllegalStateException("Pas assez de mots disponibles pour remplir la grille !");
         }
 

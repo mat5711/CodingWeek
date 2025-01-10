@@ -73,7 +73,6 @@ De même, les joueurs peuvent customiser le jeu en créant des listes d'images p
 ## Déroulement d'une partie
 
 Le panneau de gauche affiche des informations sur la partie actuelle. Par exemple ici les rouges commencent.
-![img_2.png](img_2.png)
 
 Les espsions peuvent savoir quels mots ils doivent faire deviner en affichant la carte clé.
 ![img_3.png](img_3.png)
