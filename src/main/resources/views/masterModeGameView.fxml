@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
@@ -114,6 +115,9 @@
       </MenuBar>
    </top>
    <right>
-      <ListView fx:id="hintHistory" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
+      <ListView fx:id="hintHistory" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <BorderPane.margin>
+            <Insets bottom="7.0" right="10.0" top="16.0" />
+         </BorderPane.margin></ListView>
    </right>
 </BorderPane>
