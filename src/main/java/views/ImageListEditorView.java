@@ -28,7 +28,7 @@ public class ImageListEditorView implements SubjectObserver {
      */
     public ImageListEditorView(MainApp mainApp){
         ImageList il = new ImageList();
-        root = SceneLoader.loadFXML("collectionListEditor.fxml", new ImageListEditorController(mainApp, il, true));
+        root = SceneLoader.loadFXML("imageListEditor.fxml", new ImageListEditorController(mainApp, il, true));
     }
 
     /**
@@ -37,7 +37,7 @@ public class ImageListEditorView implements SubjectObserver {
      */
     public ImageListEditorView(MainApp mainApp, ImageList imageList){
         this.imageList = imageList;
-        root = SceneLoader.loadFXML("collectionListEditor.fxml", new ImageListEditorController(mainApp, imageList, false));
+        root = SceneLoader.loadFXML("imageListEditor.fxml", new ImageListEditorController(mainApp, imageList, false));
     }
 
     public void update() {

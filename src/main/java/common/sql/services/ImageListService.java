@@ -13,11 +13,11 @@ import java.util.List;
  * Utilise le gestionnaire de données {@link ImageDataManager} pour interagir avec la base de données.
  */
 public class ImageListService {
-    private static ImageDataManager imageManager = ImageDataManager.shared();
+    private static ImageDataManager imageManager = ImageDataManager.getInstance();
 
 
     public ImageListService() {
-        imageManager = ImageDataManager.shared();
+        imageManager = ImageDataManager.getInstance();
     }
 
     /**

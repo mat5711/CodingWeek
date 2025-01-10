@@ -9,6 +9,7 @@ import gameInterface.MainApp;
 import javafx.application.Platform;
 import javafx.scene.Node;
 import javafx.scene.Parent;
+import javafx.scene.control.ListView;
 import javafx.scene.layout.GridPane;
 import model.*;
 import javafx.scene.control.Label;
@@ -74,6 +75,15 @@ public class PlayerModeGameView implements SubjectObserver {
                 }
             };
             game.getParameters().getHourglassPlayer().setTickingTask(updateTimeRemainingLabel, 500);
+        }
+
+        // l'historique des indices
+        ListView<String> hintHistory = (ListView<String>) root.lookup("#hintHistory");
+        if (hintHistory != null) {
+            Platform.runLater(() -> {
+                hintHistory.getItems().clear();
+                hintHistory.getItems().addAll(game.getHintHistory());
+            });
         }
 
 
@@ -168,19 +178,19 @@ public class PlayerModeGameView implements SubjectObserver {
 
 
         // Mettre à jour l'indice et le nombre de mot à deviner
-        Label hintLabel = (Label) root.lookup("#hintLabel");
-        if (hintLabel != null) {
-            Platform.runLater(() -> hintLabel.setText(game.getCurrentHint()));
-        } else {
-            System.out.println("Label hintLabel not found");
-        }
+//        Label hintLabel = (Label) root.lookup("#hintLabel");
+//        if (hintLabel != null) {
+//            Platform.runLater(() -> hintLabel.setText(game.getCurrentHint()));
+//        } else {
+//            System.out.println("Label hintLabel not found");
+//        }
 
-        Label amountOfWords = (Label) root.lookup("#amountOfWords");
-        if (amountOfWords != null) {
-            Platform.runLater(() -> amountOfWords.setText(game.getCurrentHintCount() + ""));
-        } else {
-            System.out.println("Label amountOfWords not found");
-        }
+//        Label amountOfWords = (Label) root.lookup("#amountOfWords");
+//        if (amountOfWords != null) {
+//            Platform.runLater(() -> amountOfWords.setText(game.getCurrentHintCount() + ""));
+//        } else {
+//            System.out.println("Label amountOfWords not found");
+//        }
 
         // mettre à jour l'affichage du temps restant
         Hourglass hourglass = game.getHourglass();
@@ -224,6 +234,8 @@ public class PlayerModeGameView implements SubjectObserver {
 
         }
     }
+
+
 
     public Parent create() {
         return root;

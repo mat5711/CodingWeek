@@ -9,6 +9,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.geometry.HPos;
 import javafx.geometry.VPos;
 import javafx.scene.Node;
+import javafx.scene.control.MenuItem;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
@@ -44,10 +45,15 @@ public class PlayerModeGameController {
     ImageView hourglassImageView;
 
     @FXML
+    MenuItem saveMenuEntry;
+
+    @FXML
     AnchorPane mainPane;
 
     @FXML
     public void initialize() {
+        // si il y a un sablier, on ne peut pas sauvegarder
+        saveMenuEntry.setDisable(game.getParameters().getReflexionTimeIntPlayer() != null || game.getParameters().getReflexionTimeIntSpy() != null);
         //hourglassImageView.setImage(new Image(getClass().getResource("/assets/sablier.jpg").toString()));
 
         GameGrid grid = game.getGrid();
@@ -169,7 +175,7 @@ public class PlayerModeGameController {
                     FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/imageCardStyle.fxml"));
                     AnchorPane cardRoot = loader.load();
                     ImageCardController imageCardController = loader.getController();
-                    imageCardController.setCardImage(grid.getCell(i, j));
+                    imageCardController.setCardImage(grid.getImageCell(i, j));
 
                     GridPane.setHalignment(cardRoot, HPos.CENTER);
                     GridPane.setValignment(cardRoot, VPos.CENTER);
@@ -287,6 +293,17 @@ public class PlayerModeGameController {
                 PopupUtil.basicInformation("Failed to save the game.");
             }
         }
+    }
+
+    @FXML
+    public void onBackToMenuClicked() {
+        // stop hourglass if present, remove all observers
+        Hourglass currentHourglass = game.getHourglass();
+        if (currentHourglass != null) {
+            currentHourglass.stop();
+        }
+        game.getObservators().clear();
+        mainApp.setSceneContent(views.MainMenuView.create(mainApp));
     }
 
 }

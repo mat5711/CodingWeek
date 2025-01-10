@@ -69,6 +69,11 @@ public class Game extends Observable implements Serializable {
      */
     private final boolean wordMode;
 
+    /**
+     *  Historique des indices donnés
+     */
+    private List<String> hintHistory;
+
     public Game(GameParameters parameters) {
         super();
         Team blueTeam = new Team("Blue team", parameters.getBluePlayers(), CardType.BLUE_AGENT);
@@ -77,6 +82,7 @@ public class Game extends Observable implements Serializable {
         this.redTeam = redTeam;
 
         teams = new ArrayList<>(List.of(blueTeam, redTeam));
+        hintHistory = new ArrayList<>();
 
 
 
@@ -211,7 +217,7 @@ public class Game extends Observable implements Serializable {
     public void setCurrentHint(String hint, int count) {
         currentHint = hint;
         currentHintCount = count;
-        notifyObservers();
+        hintHistory.add(0,"Pour l'équipe " + getPlayingTeam().getId() + " : " + hint + " (" + count + ")");
     }
 
     public String getCurrentHint() {
@@ -281,9 +287,9 @@ public class Game extends Observable implements Serializable {
             System.out.println("Game.isGameOver: assassin = " + grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen());
             return grid.getCardByType(CardType.ASSASSIN).get(0).getIsChosen() == 1 ? new GameOverResult(redTeam, false, "L'assassin a eu raison de l'équipe " + blueTeam.getId(), false) : new GameOverResult(blueTeam, false, "L'assassin a eu raison de l'équipe " + redTeam.getId(), false);
         } else if (remainingCardsBlue == 0) {
-            return new GameOverResult(blueTeam, false, "L'équipe " + blueTeam.getId() + " a trouvé toutes ses cartes !", false);
+            return new GameOverResult(blueTeam, false, "L'équipe " + blueTeam.getColor() + " a trouvé toutes ses cartes !", true);
         } else if (remainingCardsRed == 0) {
-            return new GameOverResult(redTeam, false, "L'équipe " + redTeam.getId() + " a trouvé toutes ses cartes !", false);
+            return new GameOverResult(redTeam, false, "L'équipe " + redTeam.getColor() + " a trouvé toutes ses cartes !", true);
         }
         //    return 2;
         //} else if (grid.getCardByTeam(2).size() == 0) {
@@ -317,5 +323,9 @@ public class Game extends Observable implements Serializable {
      */
     public final boolean isWordModeOn(){
         return wordMode;
+    }
+
+    public List<String> getHintHistory() {
+        return hintHistory;
     }
 }

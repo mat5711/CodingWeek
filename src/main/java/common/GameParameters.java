@@ -30,11 +30,10 @@ public class GameParameters implements Serializable {
      */
     private boolean wordMode;
 
-    public GameParameters(int numberPlayersInt, int gridSizeInt, String themeListText, boolean checkBoxClickedSpy,
+    public GameParameters(int gridSizeInt, String themeListText, boolean checkBoxClickedSpy,
                           boolean checkBoxClickedPlayer, Integer reflexionTimeIntSpy, Integer reflexionTimeIntPlayer,
                           Hourglass hourglassSpy, Hourglass hourglassPlayer, boolean wordMode,
                           List<Player> bluePlayers, List<Player> redPlayers) {
-        this.numberPlayersInt = numberPlayersInt;
         this.gridSizeInt = gridSizeInt;
         this.themeListText = themeListText;
         this.checkBoxClickedSpy = checkBoxClickedSpy;
