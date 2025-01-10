@@ -55,15 +55,33 @@ public class WordlistEditorController extends CollectionListEditorController{
         amountOfItemsLabel.setText(wordListListView.getItems().size() + " words");
     }
 
+    private boolean alreadyContainThisTitle(){
+        if(justCreated){
+            List<WordList> wordlists = DataManager.getInstance().getWordLists();
+            for(WordList wordList : wordlists){
+                if(wordList.getTitle().equals(titleField.getText())){
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     @FXML
     void onSaveButtonClicked(ActionEvent event) {
-        wordList.setTitle(titleField.getText());
-        ArrayList<String> words = new ArrayList<>();
-        for(TextField textField : wordListListView.getItems()) {
-            words.add(textField.getText());
+        String title = titleField.getText();
+        if(alreadyContainThisTitle()){
+            showAlertInvalidTitle();
         }
-        wordList.setWords(words);
-        DataManager.getInstance().save(wordList);
+        else{
+            wordList.setTitle(titleField.getText());
+            ArrayList<String> words = new ArrayList<>();
+            for(TextField textField : wordListListView.getItems()) {
+                words.add(textField.getText());
+            }
+            wordList.setWords(words);
+            DataManager.getInstance().save(wordList);
+        }
     }
 
     @FXML
