@@ -3,8 +3,11 @@
 
 ![img.png](src/main/resources/assets/banner.png/img.png)
 
+# Vidéo du rendu
 
-Les instructions sur l'organisation et les attendus de la semaine se trouve dans le fichier [INSTRUCTIONS.md](./INSTRUCTIONS.md).
+[![Rendu](https://img.youtube.com/vi/UsKWp8rFVQw/0.jpg)](https://www.youtube.com/watch?v=UsKWp8rFVQw)
+
+(Cliquer dessus pour aller sur youtube)
 
 # Avancement
 
